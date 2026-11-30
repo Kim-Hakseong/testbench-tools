@@ -12,7 +12,7 @@
   "frame-workbench": "2026-11-07",
   "can-frame-decoder": "2026-08-21",
   "mc-protocol-decoder": "2026-08-21",
-  "ieee-754-float": "2026-08-21",
+  "ieee-754-float": "2026-11-24",
   "hex-to-ascii": "2026-08-21",
   "ascii-to-hex": "2026-08-21",
   "number-base-converter": "2026-08-21",

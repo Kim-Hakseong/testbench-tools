@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tools/thermocouple-calculator/" },
   title: "Thermocouple Calculator — mV to Temperature Chart & Formula (K, J, T, R, S, ITS-90)",
   description:
-    "Free thermocouple calculator for types K, J, T, E, N, R, S and B: millivolts to temperature with cold-junction compensation on the NIST ITS-90 reference functions, plus mV-to-°C charts for types K, J, T and the Pt-Rh types R and S, and the mV output range of all eight types. 100% in your browser.",
+    "Free thermocouple calculator for types K, J, T, E, N, R, S and B: millivolts to temperature with cold-junction compensation on the NIST ITS-90 reference functions, plus mV charts in °C and °F for types K, J, T, a chart for the Pt-Rh types R and S, the mV output range of all eight types, and the millivolts to inject when checking an instrument with a mV source. 100% in your browser.",
   openGraph: { url: "/tools/thermocouple-calculator/",
     images: ["/og/thermocouple-calculator.png"], siteName: "TestBench.tools",
     title: "Thermocouple Calculator — mV to °C chart, types K, J, T, E, N, R, S, B",
-    description: "mV ↔ °C on the NIST ITS-90 reference functions, with cold-junction compensation, type K/J/T and R/S reference charts, and the mV range of each type.",
+    description: "mV ↔ °C on the NIST ITS-90 reference functions, with cold-junction compensation, type K/J/T charts in °C and °F, an R/S chart, the mV range of each type, and mV-source injection values.",
     type: "website",
   },
 };
@@ -60,6 +60,14 @@ const FAQS: FaqItem[] = [
     a: "The same place as the K, J and T rows: the reference tables of NIST Monograph 175 (Burns, Scroger, Strouse, Croarkin and Guthrie, 1993) — table 3.3.3 for type R and 4.3.3 for type S, reference junctions at 0 °C. The voltage bounds in the mV output range table are read from the approximate-inverse blocks of the NIST ITS-90 Thermocouple Database (SRD 60). Nothing on this page is interpolated between table rows; the rows are the temperatures the source tables print.",
   },
   {
+    q: "Is there a type K thermocouple mV chart in Fahrenheit?",
+    a: "Yes — the Fahrenheit chart on this page relabels the same NIST rows. With the reference junction at 32 °F, type K produces 0 mV at 32 °F, 1.0002 mV at 77 °F, 4.0962 mV at 212 °F, 12.2086 mV at 572 °F, 20.6443 mV at 932 °F, 41.2756 mV at 1832 °F and 54.8864 mV at 2501.6 °F, the top of the published range. The voltages are identical to the °C chart because only the label changes. For a Fahrenheit temperature between rows, convert it with (°F − 32) × 5/9 and enter the result in the calculator, which works in °C.",
+  },
+  {
+    q: "What millivolt value do I inject to simulate a thermocouple temperature?",
+    a: "The table voltage for the target temperature minus the table voltage for the temperature of the instrument's terminals. For type K with terminals at 25 °C (77 °F), simulating 300 °C means 12.2086 − 1.0002 = 11.2084 mV, not 12.2086 mV. The instrument's own cold-junction compensation adds the 1.0002 mV back, so injecting the full table value makes it read high by roughly the terminal temperature. Only when compensation is switched off, or the reference is set to 0 °C, do you inject the table value unchanged.",
+  },
+  {
     q: "Is my data uploaded?",
     a: "No. Every calculation runs in your browser.",
   },
@@ -81,8 +89,10 @@ export default function Page() {
           the number you actually want. Reference: type K at 100 °C produces
           4.0962 mV with the cold junction at 0 °C. Further down the page are
           mV-to-°C charts taken from the NIST reference tables — types K, J and
-          T, then the Pt-Rh types R and S — and a table of the mV output range
-          each of the eight types covers.
+          T, then the same rows labelled in °F, then the Pt-Rh types R and S —
+          a table of the mV output range each of the eight types covers, and
+          the millivolts to inject when you check an instrument with a mV
+          source instead of a real thermocouple.
         </AnswerBox>
 
         <Section title="How it works">
@@ -173,9 +183,55 @@ export default function Page() {
             temperature is not the sensitivity you get at the top of the
             range. Type J is printed to
             1 µV rather than 0.01 µV above 760 °C in the source tables, so the
-            800, 1000 and 1200 °C rows carry one fewer digit. Types R and S are
-            charted in the next section; E, N and B are in the calculator above
-            but not charted here.
+            800, 1000 and 1200 °C rows carry one fewer digit. The same rows are
+            relabelled in °F in the next section and types R and S are charted
+            after that; E, N and B are in the calculator above but not charted
+            here.
+          </p>
+        </Section>
+
+        <Section title="Type K, J and T mV chart in Fahrenheit">
+          <p>
+            The same rows as the chart above with the temperature label
+            converted by <code>°F = °C × 9/5 + 32</code>. The voltages do not
+            change — a thermocouple has no idea which scale you read it in —
+            so the reference junction for every figure below is 32 °F, the
+            same ice point as 0 °C. The rows sit at uneven Fahrenheit values
+            because they are the temperatures the NIST tables print in °C;
+            nothing here is interpolated to round °F numbers.
+          </p>
+          <ParamsTable
+            rows={[
+              { name: "−454 °F (−270 °C)", value: "K · −6.4577 mV" },
+              { name: "−328 °F (−200 °C)", value: "K · −5.8914 mV", note: "T · −5.6030 mV" },
+              { name: "−148 °F (−100 °C)", value: "K · −3.5536 mV", note: "J · −4.6325 mV · T · −3.3786 mV" },
+              { name: "32 °F (0 °C)", value: "K · 0.0000 mV", note: "J · 0.0000 mV · T · 0.0000 mV — reference junction" },
+              { name: "77 °F (25 °C)", value: "K · 1.0002 mV", note: "typical cold junction" },
+              { name: "212 °F (100 °C)", value: "K · 4.0962 mV", note: "J · 5.2689 mV · T · 4.2785 mV" },
+              { name: "392 °F (200 °C)", value: "K · 8.1385 mV", note: "J · 10.7787 mV · T · 9.2881 mV" },
+              { name: "572 °F (300 °C)", value: "K · 12.2086 mV", note: "T · 14.8619 mV" },
+              { name: "752 °F (400 °C)", value: "K · 16.3971 mV", note: "J · 21.8481 mV · T · 20.8720 mV — top of type T" },
+              { name: "932 °F (500 °C)", value: "K · 20.6443 mV" },
+              { name: "1112 °F (600 °C)", value: "K · 24.9055 mV", note: "J · 33.1024 mV" },
+              { name: "1472 °F (800 °C)", value: "K · 33.2754 mV", note: "J · 45.494 mV" },
+              { name: "1832 °F (1000 °C)", value: "K · 41.2756 mV", note: "J · 57.953 mV" },
+              { name: "2192 °F (1200 °C)", value: "—", note: "J · 69.553 mV — top of type J" },
+              { name: "2372 °F (1300 °C)", value: "K · 52.4103 mV" },
+              { name: "2501.6 °F (1372 °C)", value: "K · 54.8864 mV", note: "top of type K" },
+            ]}
+          />
+          <p>
+            The one place Fahrenheit goes wrong in thermocouple work is the
+            difference between a temperature and a temperature{" "}
+            <em>difference</em>. A reading converts with the 32 offset; a span,
+            an error or a sensitivity converts with the 9/5 factor alone. So
+            type K&apos;s 4.0962 mV over 0–100 °C is 4.0962 mV over a 180 °F
+            span, about 22.8 µV per °F against 41.0 µV per °C, and the
+            24 °C the worked example reads low without compensation is about
+            44 °F low — not 24 × 9/5 + 32. The calculator above takes its
+            cold-junction temperature in °C: a terminal block at 77 °F goes in
+            as <code>(77 − 32) × 5/9 = 25</code>, and that 25 °C is what
+            contributes the 1.0002 mV in the table.
           </p>
         </Section>
 
@@ -274,6 +330,47 @@ export default function Page() {
             −4.3451 mV — but NIST publishes no inverse below −200 °C for them,
             and none below 250 °C for type B, so this calculator refuses those
             voltages rather than extrapolating a plausible-looking number.
+          </p>
+        </Section>
+
+        <Section title="Checking an instrument with a mV source">
+          <p>
+            Calibrating or loop-checking a thermocouple input usually means
+            replacing the sensor with a millivolt source and seeing what the
+            instrument displays. That is the calculator&apos;s main mode run
+            backwards: the instrument will add the emf of its own terminal
+            temperature to whatever arrives, so the voltage to inject is the
+            table value for the target minus the table value for the terminals,{" "}
+            <code>E_inject = E(t_target) − E(t_terminal)</code>. This assumes
+            the source is wired to the input with plain copper leads, so the
+            only reference junction is the instrument&apos;s terminal block,
+            and that the instrument&apos;s cold-junction compensation is on.
+          </p>
+          <ParamsTable
+            rows={[
+              { name: "100 °C (212 °F)", value: "inject 3.0960 mV", note: "4.0962 − 1.0002" },
+              { name: "300 °C (572 °F)", value: "inject 11.2084 mV", note: "12.2086 − 1.0002" },
+              { name: "500 °C (932 °F)", value: "inject 19.6441 mV", note: "20.6443 − 1.0002" },
+              { name: "1000 °C (1832 °F)", value: "inject 40.2754 mV", note: "41.2756 − 1.0002" },
+              { name: "Conditions", value: "type K · terminals at 25 °C (77 °F)", note: "E(25 °C) = 1.0002 mV" },
+            ]}
+          />
+          <p>
+            Two mistakes show up on the bench. Injecting the full table value —
+            4.0962 mV for 100 °C — into an instrument whose terminals sit at
+            25 °C is the worked example above: it displays about 124.3 °C,
+            high by roughly the terminal temperature, and the input looks
+            faulty when it is not. The quieter one is doing the correction in
+            degrees instead of millivolts. For the 300 °C row, reading
+            11.2084 mV straight off a 0 °C table gives 275.80 °C, and adding
+            the 25 °C terminal temperature to that lands on 300.80 °C,
+            0.80 °C high. Type K is nearly linear over that span, which is why
+            the shortcut survives a quick check and then reappears as a
+            calibration offset. If the instrument&apos;s compensation is
+            switched off or its reference is set to 0 °C, the subtraction
+            disappears and the table value is injected as printed. For any
+            other terminal temperature or type, the °C → mV direction above
+            gives both terms.
           </p>
         </Section>
 
