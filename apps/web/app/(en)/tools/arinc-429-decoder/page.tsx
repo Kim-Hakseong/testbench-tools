@@ -40,6 +40,14 @@ const FAQS: FaqItem[] = [
     a: "Both occupy the same bits, but they are read differently. BNR treats bits 11-29 as one signed two's-complement number with bit 29 as the sign, so its meaning needs a full-scale range to become units. BCD splits the same span into five digit subfields — bits 29-27 (3 bits, 0-7), then 26-23, 22-19, 18-15 and 14-11 (4 bits, 0-9) — so the largest BCD value is 79999 and the sign lives in the SSM instead of the data field. A nibble above 9 in any of the lower four subfields means the word is not valid BCD; the 3-bit top digit cannot overflow that way.",
   },
   {
+    q: "What does SDI 11 mean on an ARINC 429 word?",
+    a: "That bits 10 and 9 are both set, which this decoder shows as SDI 3. In the hex word it is the mask 0x00000300, so (word >> 8) & 0x3 returns 3. Which unit that code identifies is not fixed by the word format — it is assigned per parameter in the interface control document, and some parameters use bits 9-10 as extra data bits rather than as an SDI. Changing the SDI by one bit also flips the parity bit, so the same parameter with SDI 00 and SDI 01 differs in the first hex digit as well as the third from the right.",
+  },
+  {
+    q: "How is an ARINC 429 label coded in octal?",
+    a: "As three octal digits packed into eight bits, grouped 2-3-3: the first digit is two bits (0-3) and the other two are three bits each (0-7), so labels run from 000 to 377. Label 205 is 10 000 101, which is 0x85. Those eight bits sit in bits 1-8 of the word either directly or bit-reversed — 0x85 or 0xA1 for label 205 — depending on which end of the label field is taken as the most significant bit.",
+  },
+  {
     q: "Why do I have to enter the full-scale range myself?",
     a: "Because a BNR field carries no units. The 19 data bits are a signed two's-complement number whose meaning comes from the parameter's full-scale range, published in the equipment's interface control document. The decoder gives you the raw signed value and applies whatever scale you supply.",
   },
@@ -67,7 +75,9 @@ export default function Page() {
           published sources disagree — plus the SDI, the SSM read for your data
           format, the BNR and BCD views of the data field, and an odd-parity
           check on bit 32. Reference: <code>0xE00640A1</code> decodes field by
-          field with valid parity. Below the tool, the SSM table lists all four
+          field with valid parity. Below the tool, the SDI table shows where
+          bits 9 and 10 sit in the hex word, the octal label section shows how
+          three digits pack into eight bits, the SSM table lists all four
           codes under the BNR, BCD and discrete readings, and the BCD subfield
           map shows which bits hold which digit.
         </AnswerBox>
@@ -98,13 +108,15 @@ export default function Page() {
           <DataWell>
             0xE00640A1 → 32 bits, bit 32 first
             <br />
-            P 1 · SSM 11 · data 0000000011001000000 · SDI 10 · label 10100001
+            P 1 · SSM 11 · data 0000000000110010000 · SDI 00 · label 10100001
             <br />
             parity <span className="text-ok">valid</span> (odd across all 32 bits)
             <br />
             label reads one way as 205, the other as 241
             <br />
-            BNR 512 full scale → <span className="text-ok">268</span>
+            BNR raw 400 → at 512 full scale 400 × 512 / 2¹⁸ = <span className="text-ok">0.78125</span>
+            <br />
+            data field 0x21800 (bits 28, 23 and 22 set) at 512 full scale → <span className="text-ok">268</span> (GE Figure 7)
           </DataWell>
         </Section>
 
@@ -114,7 +126,7 @@ export default function Page() {
           <ParamsTable
             rows={[
               { name: "Bits 1–8", value: "Label", note: "octal, bit order contested" },
-              { name: "Bits 9–10", value: "SDI", note: "source/destination" },
+              { name: "Bits 9–10", value: "SDI", note: "source/destination · hex mask 0x00000300" },
               { name: "Bits 11–29", value: "Data", note: "BNR or BCD" },
               { name: "Bit 29", value: "BNR sign", note: "1 = negative" },
               { name: "Bits 30–31", value: "SSM", note: "meaning follows the format" },
@@ -129,6 +141,83 @@ export default function Page() {
             the Holt HI-35850 datasheet. Label assignments and equipment IDs are
             deliberately not published here — they live in the paid specification
             and in per-aircraft interface control documents.
+          </p>
+        </Section>
+
+        <Section title="SDI — bits 9 and 10, and where they sit in the hex word">
+          <p>
+            The source/destination identifier is the two bits between the label
+            and the data field. The decoder reports it as a number,
+            <code> (bit 10 &lt;&lt; 1) | bit 9</code>, so an SDI your ICD writes
+            as <code>11</code> shows here as 3, <code>10</code> as 2 and
+            <code> 01</code> as 1. In the 32-bit hex word those two bits are
+            the mask <code>0x00000300</code> — the low half of the third hex
+            digit from the right — so <code>(word &gt;&gt; 8) &amp; 0x3</code>
+            {" "}pulls the SDI out of a capture without decoding anything else.
+          </p>
+          <ParamsTable
+            rows={[
+              { name: "SDI 00", value: "0xE00640A1", note: "bit 10 = 0, bit 9 = 0 · decoder shows 0 · parity bit 1" },
+              { name: "SDI 01", value: "0x600641A1", note: "bit 10 = 0, bit 9 = 1 · decoder shows 1 · parity bit 0" },
+              { name: "SDI 10", value: "0x600642A1", note: "bit 10 = 1, bit 9 = 0 · decoder shows 2 · parity bit 0" },
+              { name: "SDI 11", value: "0xE00643A1", note: "bit 10 = 1, bit 9 = 1 · decoder shows 3 · parity bit 1" },
+            ]}
+          />
+          <p className="mt-3">
+            All four rows are the same word — label 205, data 400, SSM 11 — with
+            only the SDI changed. The third digit from the right steps 0, 1, 2,
+            3 as expected, but the first digit moves too: setting one SDI bit
+            adds a 1 to the word, so the odd-parity bit in bit 32 has to flip
+            and the leading <code>E</code> becomes <code>6</code>. Two words in
+            a capture that differ in both of those digits and nowhere else are
+            the same parameter under two SDI codes, not a corrupted frame. A
+            second reference: label 213 with SDI 10, zero data and SSM 00
+            builds to <code>0x000002D1</code>.
+          </p>
+          <p className="mt-3">
+            What a given code stands for — which unit sent the word, or which
+            one it is meant for — is defined per parameter in the interface
+            control document and is not tabulated here, for the same reason the
+            label meanings are not. One caution when reading the SDI card: some
+            parameters carry no SDI and extend the data field down over bits
+            9–10 instead. The word itself does not say which, and this decoder
+            always shows bits 9–10 as SDI and bits 11–29 as data, so for such a
+            parameter the SDI value is really the two lowest data bits.
+          </p>
+        </Section>
+
+        <Section title="Octal label coding — three digits in eight bits">
+          <p>
+            A label is written as three octal digits but stored in eight bits,
+            so the digits are not equal in width: the first holds two bits and
+            runs 0–3, the other two hold three bits and run 0–7. That is why
+            labels stop at 377 and why a label such as 400 does not exist. The
+            eight bits then go into bits 1–8 of the word either as they stand
+            or bit-reversed, depending on which end your documentation calls
+            the most significant.
+          </p>
+          <ParamsTable
+            rows={[
+              { name: "Label 205", value: "10 000 101 = 0x85", note: "label octet 0xA1 with MSB at bit 1 · 0x85 with MSB at bit 8" },
+              { name: "Label 213", value: "10 001 011 = 0x8B", note: "label octet 0xD1 with MSB at bit 1 · 0x8B with MSB at bit 8" },
+              { name: "Label 005", value: "00 000 101 = 0x05", note: "label octet 0xA0 with MSB at bit 1 · 0x05 with MSB at bit 8" },
+              { name: "Label 377", value: "11 111 111 = 0xFF", note: "label octet 0xFF either way" },
+            ]}
+          />
+          <p className="mt-3">
+            The label octet is the last two hex digits of the word, which is
+            why <code>0xE00640A1</code> ends in <code>A1</code> for label 205
+            under the MSB-at-bit-1 reading. Going the other way, split the
+            octet into bits, reverse them if your convention needs it, and
+            group them 2-3-3 from the left: <code>A1</code> is
+            {" "}<code>10100001</code>, reversed <code>10000101</code>, grouped
+            {" "}<code>10 000 101</code>, read 205. Skip the reversal and the
+            same octet groups as <code>10 100 001</code>, read 241.
+          </p>
+          <p className="mt-3 text-sm text-mute">
+            The 213 → D1 pair is the example Holt and Wikipedia both publish;
+            the 005 pattern is the one GE tabulates in its discrete-word table,
+            where it is read with the MSB at bit 8.
           </p>
         </Section>
 
