@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CATEGORIES, TOOLS } from "@/content/tools-meta";
 import { CATEGORY_ACCENT, CATEGORY_GLOW } from "@/lib/category-style";
 import { UsageBeacon } from "@/components/tool/UsageBeacon";
+import { AppCard } from "./AppCard";
 import { NextStep } from "./NextStep";
 
 type ShellLocale = "en" | "ko";
@@ -48,6 +49,7 @@ export function ToolShell({
           <UsageBeacon slug={slug}>{children}</UsageBeacon>
         </div>
         <NextStep slug={slug} locale={locale} />
+        {!ko && <AppCard slug={slug} />}
       </div>
     </article>
   );
