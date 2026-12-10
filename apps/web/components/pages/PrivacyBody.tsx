@@ -1,4 +1,5 @@
 import { PRIVACY, type SiteLocale } from "@/content/i18n";
+import { CB } from "@/content/custom-build";
 
 export function PrivacyBody({ locale }: { locale: SiteLocale }) {
   const t = PRIVACY[locale];
@@ -13,6 +14,12 @@ export function PrivacyBody({ locale }: { locale: SiteLocale }) {
             <p className="mt-2">{s.body}</p>
           </div>
         ))}
+        {(locale === "en" || locale === "ko") && (
+          <div>
+            <h2 className="tb-display pt-2 text-2xl">{CB[locale].privacy.heading}</h2>
+            <p className="mt-2">{CB[locale].privacy.body}</p>
+          </div>
+        )}
         <h2 className="tb-display pt-2 text-2xl">{t.contactHeading}</h2>
         <p>
           {t.contactBefore}

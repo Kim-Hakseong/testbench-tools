@@ -1,4 +1,5 @@
 import { CONTACT, type SiteLocale } from "@/content/i18n";
+import { CustomBuildForm } from "./CustomBuildForm";
 
 export function ContactBody({ locale }: { locale: SiteLocale }) {
   const t = CONTACT[locale];
@@ -17,6 +18,7 @@ export function ContactBody({ locale }: { locale: SiteLocale }) {
         </p>
         <p>{t.priority}</p>
       </div>
+      {(locale === "en" || locale === "ko") && <CustomBuildForm locale={locale} />}
     </div>
   );
 }
