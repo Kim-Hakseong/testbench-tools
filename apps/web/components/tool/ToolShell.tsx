@@ -3,6 +3,7 @@ import { CATEGORIES, TOOLS } from "@/content/tools-meta";
 import { CATEGORY_ACCENT, CATEGORY_GLOW } from "@/lib/category-style";
 import { UsageBeacon } from "@/components/tool/UsageBeacon";
 import { AppCard } from "./AppCard";
+import { CustomBuildCta } from "./CustomBuildCta";
 import { NextStep } from "./NextStep";
 
 type ShellLocale = "en" | "ko";
@@ -50,6 +51,7 @@ export function ToolShell({
         </div>
         <NextStep slug={slug} locale={locale} />
         {!ko && <AppCard slug={slug} />}
+        <CustomBuildCta slug={slug} locale={locale} />
       </div>
     </article>
   );
