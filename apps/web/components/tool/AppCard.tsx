@@ -39,7 +39,7 @@ export function AppCard({ slug }: { slug: string }) {
         {entry.text}{" "}
         <a
           href={`/go/${entry.key}?src=${slug}`}
-          rel="noopener"
+          rel="nofollow noopener"
           className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
         >
           {entry.name} on the App Store →
