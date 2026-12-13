@@ -15,6 +15,14 @@ const SLUGS = {
     "custom-crc",
     "ntc-thermistor-calculator",
     "crc-identifier",
+    "pt100-calculator",
+    "mil-1553-command-word",
+    "plc-analog-scaling",
+    "hex-srec-bin",
+    "q-format",
+    "endianness-converter",
+    "can-bit-timing",
+    "bcd-converter",
   ]),
   ko: new Set(["adc-calculator", "pt100-calculator"]),
 };
@@ -32,7 +40,7 @@ export function CustomBuildCta({ slug, locale }: { slug: string; locale: "en" | 
       <p className="mt-2 text-[14px]">
         <a
           href={`/hire/go?src=${slug}&lang=${locale}`}
-          rel="noopener"
+          rel="nofollow noopener"
           className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
         >
           {t.toolLink}
