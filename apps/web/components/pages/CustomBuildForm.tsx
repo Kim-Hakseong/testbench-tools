@@ -38,7 +38,7 @@ export function CustomBuildForm({ locale }: { locale: "en" | "ko" }) {
         </div>
         <label className="block">
           {l.name}
-          <input type="text" name="name" required maxLength={100} className={input} />
+          <input type="text" name="name" maxLength={100} className={input} />
         </label>
         <label className="block">
           {l.email}
@@ -54,7 +54,7 @@ export function CustomBuildForm({ locale }: { locale: "en" | "ko" }) {
         </label>
         <label className="block">
           {l.format}
-          <input type="text" name="format" required maxLength={500} className={input} />
+          <input type="text" name="format" maxLength={500} className={input} />
         </label>
         <label className="block">
           {l.sample}
