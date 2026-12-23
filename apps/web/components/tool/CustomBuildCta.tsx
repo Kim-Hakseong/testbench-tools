@@ -40,6 +40,13 @@ export function CustomBuildCta({ slug, locale }: { slug: string; locale: "en" | 
       <p className="mt-2 max-w-2xl text-[13px] leading-snug text-mute">
         {report?.note ?? `${t.notOffered} ${t.delivery}`} {t.operator}
       </p>
+      {report && (
+        <p className="mt-2 text-[14px]">
+          <a href={report.sampleHref} className="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
+            {report.sample}
+          </a>
+        </p>
+      )}
       <p className="mt-2 text-[14px]">
         <a
           href={`/hire/go?src=${slug}&lang=${locale}`}

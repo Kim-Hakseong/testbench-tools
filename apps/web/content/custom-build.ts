@@ -13,6 +13,8 @@ export const CB = {
       core: "Need this as a written report? Send us your parts list and operating conditions, and we prepare a MIL-HDBK-217F Notice 2 part stress prediction with every factor and its handbook page listed.",
       note: "It is a calculation from the handbook, not a test result or a certification. If your list has parts we cannot model, we tell you before any work starts.",
       link: "Ask about a report →",
+      sample: "See a sample report (PDF, 16 pages, fictional board)",
+      sampleHref: "/samples/mtbf-prediction-report-sample.pdf",
     },
     notOffered:
       "Not offered: connecting to live equipment, on-site installation or commissioning, VeriStand or TestStand system integration, or anything that needs hardware to verify.",
