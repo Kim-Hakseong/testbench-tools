@@ -48,7 +48,7 @@ export function stepHref(id: StepId, locale: Locale): string {
 
 export function NextStep({ slug, locale = "en" }: { slug: string; locale?: Locale }) {
   const tool = TOOLS.find((t) => t.slug === slug);
-  if (!tool) return null;
+  if (!tool || slug === "gs1-barcode-decoder") return null; // Nothing larger of ours reads barcodes.
   const id = nextStepFor(slug, tool.category);
   const step: Step = STEPS[id];
   return (

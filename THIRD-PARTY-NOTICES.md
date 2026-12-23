@@ -45,6 +45,14 @@ that folder). They are used by tests only and are not part of the website.
 `apps/web/public/samples/sample-shop.accdb` is ours; its people, companies and
 orders are made up.
 
+## GS1 application identifiers
+
+`packages/engine/src/gs1table.ts` is made from the GS1 Barcode Syntax
+Dictionary, Copyright GS1 AISBL, Apache License 2.0
+(github.com/gs1/gs1-syntax-dictionary). Changed: reduced to the columns this
+site needs. The code that uses it is ours. GS1 is a registered trademark of
+GS1 AISBL; this site is not affiliated with GS1.
+
 ## Trademarks
 
 Microsoft Access, Excel, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
