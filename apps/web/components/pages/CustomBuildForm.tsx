@@ -19,6 +19,7 @@ export function CustomBuildForm({ locale }: { locale: "en" | "ko" }) {
       <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-body">
         <p className="text-ink">{t.core}</p>
         <p>{t.accepts}</p>
+        <p>{t.alsoReports}</p>
         <p>{t.notOffered}</p>
         <p>{t.delivery}</p>
         <p>{t.operator}</p>

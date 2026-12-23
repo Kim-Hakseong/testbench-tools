@@ -17,12 +17,16 @@ const GROUPS: [string, string][] = [
   ["diode-", "Diodes"],
   ["transistor-", "Transistors"],
   ["ic-", "Microcircuits"],
+  ["memory-", "Memories"],
   ["coil-", "Coils"],
   ["connector-", "Connectors"],
+  ["relay-", "Relays"],
+  ["switch-", "Switches"],
 ];
 
 const FACTOR_LABEL: Record<string, string> = {
-  piQ: "Quality", piC: "Construction", piA: "Application", piK: "Mating cycles", piSR: "Series resistance",
+  piQ: "Quality", piC: "Contacts", piL: "Load type", piCYC: "Cycling class", piF: "Construction and use",
+  A1: "Programming cycles over life", piECC: "Error correction", piA: "Application", piK: "Mating cycles", piSR: "Series resistance",
   C1: "Die complexity", C2: "Package", piS: "Stress",
 };
 
@@ -43,8 +47,9 @@ const optionsOf = (f: Mtbf217Factor) => Object.keys(f.levels ?? f.equations ?? {
 function startValue(f: Mtbf217Factor): string {
   if (f.equation?.kind === "arrhenius") return "40";
   if (f.equation?.max === 1) return "0.5";
-  if (f.equations) return "16";
-  if (f.name === "piL") return "2";
+  const known: Record<string, string> = { C2: "16", piL: f.equations ? "0.5" : "2", piCYC: "1", life: "10000", B1size: "65536" };
+  if (known[f.name]) return known[f.name];
+  if (f.equation?.min) return String(f.equation.min);
   return "0.1";
 }
 

@@ -23,6 +23,7 @@ const SLUGS = {
     "endianness-converter",
     "can-bit-timing",
     "bcd-converter",
+    "mtbf-calculator",
   ]),
   ko: new Set(["adc-calculator", "pt100-calculator"]),
 };
@@ -30,12 +31,14 @@ const SLUGS = {
 export function CustomBuildCta({ slug, locale }: { slug: string; locale: "en" | "ko" }) {
   if (!SLUGS[locale].has(slug)) return null;
   const t = CB[locale];
+  // The MTBF calculator offers a written report instead of a custom tool (English page only).
+  const report = slug === "mtbf-calculator" ? CB.en.report : null;
   return (
     <aside className="mt-4 rounded-card border border-line-soft bg-surface p-4" data-custom-build-cta={slug}>
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">{t.heading}</div>
-      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-body">{t.core}</p>
+      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">{report?.heading ?? t.heading}</div>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-body">{report?.core ?? t.core}</p>
       <p className="mt-2 max-w-2xl text-[13px] leading-snug text-mute">
-        {t.notOffered} {t.delivery} {t.operator}
+        {report?.note ?? `${t.notOffered} ${t.delivery}`} {t.operator}
       </p>
       <p className="mt-2 text-[14px]">
         <a
@@ -43,7 +46,7 @@ export function CustomBuildCta({ slug, locale }: { slug: string; locale: "en" | 
           rel="nofollow noopener"
           className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
         >
-          {t.toolLink}
+          {report?.link ?? t.toolLink}
         </a>
       </p>
     </aside>

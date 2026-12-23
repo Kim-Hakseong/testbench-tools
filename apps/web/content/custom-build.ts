@@ -6,6 +6,14 @@ export const CB = {
     core: "We can build a tool like this for your own file format or protocol. Send us a sample file or the spec.",
     accepts:
       "We build software that can be made and verified from sample files or spec documents alone: file converters and viewers, protocol frame decoders and builders, data clean-up and analysis scripts, automatic test reports, and virtual devices (simulators). Small jobs welcome.",
+    alsoReports:
+      "We also prepare reliability prediction reports (MIL-HDBK-217F Notice 2, part stress) from your parts list and operating conditions.",
+    report: {
+      heading: "Prediction reports",
+      core: "Need this as a written report? Send us your parts list and operating conditions, and we prepare a MIL-HDBK-217F Notice 2 part stress prediction with every factor and its handbook page listed.",
+      note: "It is a calculation from the handbook, not a test result or a certification. If your list has parts we cannot model, we tell you before any work starts.",
+      link: "Ask about a report →",
+    },
     notOffered:
       "Not offered: connecting to live equipment, on-site installation or commissioning, VeriStand or TestStand system integration, or anything that needs hardware to verify.",
     delivery: "Delivered as a single file that runs in your browser, or as a desktop tool. Your data never leaves your computer.",
@@ -39,6 +47,7 @@ export const CB = {
     core: "이 도구 같은 것을 귀사 파일 형식·프로토콜에 맞춰 만들어 드립니다. 샘플 파일이나 규격 문서를 보내 주세요.",
     accepts:
       "샘플 파일이나 규격 문서만으로 만들고 검증할 수 있는 소프트웨어를 만듭니다: 전용 파일 변환기·뷰어, 프로토콜 프레임 디코더·빌더, 데이터 정리·분석 스크립트, 시험 성적서 자동 생성, 가상 장치(시뮬레이터). 작은 작업도 받습니다.",
+    alsoReports: "부품 목록과 사용 조건을 받아 신뢰성 예측 보고서(MIL-HDBK-217F Notice 2, 부품 스트레스 분석)도 작성합니다.",
     notOffered: "받지 않는 일: 실장비 연동, 현장 설치·시운전, VeriStand·TestStand 시스템 통합, 하드웨어가 있어야 검증되는 작업.",
     delivery: "브라우저에서 바로 도는 단일 파일 또는 데스크톱 도구로 납품합니다. 데이터는 귀사 컴퓨터 밖으로 나가지 않습니다.",
     operator: "운영: TECHSENSE. 영업일 3일 이내에 회신합니다.",

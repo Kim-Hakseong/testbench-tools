@@ -3,11 +3,11 @@
 // The models live in mtbf217-data.json, exported from the RAM Toolkit's
 // spec/217f-models.md, where every equation is tested against the handbook's
 // printed tables. Nothing here is a handbook constant: this file only knows the
-// three equation shapes and how a model is multiplied out.
+// four equation shapes and how a model is multiplied out.
 import data from "./mtbf217-data.json";
 
 export interface Mtbf217Equation {
-  kind: "arrhenius" | "power" | "exp";
+  kind: "arrhenius" | "power" | "exp" | "exp-power";
   a?: number;
   b?: number;
   n?: number;
@@ -74,6 +74,8 @@ function evaluate(e: Mtbf217Equation, x: number): number | string {
       return a * Math.pow(x / (e.div ?? 1), e.n ?? 1) + (e.add ?? 0);
     case "exp":
       return a * Math.exp(b * x);
+    case "exp-power":
+      return a * Math.exp(Math.pow(x / (e.div ?? 1), e.n ?? 1));
   }
 }
 
@@ -88,7 +90,9 @@ export function mtbf217Part(part: Mtbf217Part): Mtbf217Result {
     const known = Object.hasOwn(factor.levels ?? factor.equations ?? {}, level);
     if (factor.levels) {
       const value = known ? factor.levels[level] : undefined;
-      if (value === undefined) return { ok: false, error: `${factor.name}: choose a level` };
+      if (value === undefined) {
+        return { ok: false, error: level ? `${factor.name}: the handbook gives no value for "${level}"` : `${factor.name}: choose a level` };
+      }
       v[factor.name] = value;
       continue;
     }
