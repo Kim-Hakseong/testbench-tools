@@ -3,7 +3,8 @@
 // The models live in mtbf217-data.json, exported from the RAM Toolkit's
 // spec/217f-models.md, where every equation is tested against the handbook's
 // printed tables. Nothing here is a handbook constant: this file only knows the
-// four equation shapes and how a model is multiplied out.
+// four equation shapes, how a model is multiplied out, and the one model that is
+// not a product (surface mount solder joints, section 16.2).
 import data from "./mtbf217-data.json";
 
 export interface Mtbf217Equation {
@@ -13,6 +14,8 @@ export interface Mtbf217Equation {
   n?: number;
   div?: number;
   add?: number;
+  /** Subtracted from the input before dividing, in the power forms. */
+  sub?: number;
   tref?: number;
   min?: number;
   max?: number;
@@ -39,6 +42,8 @@ export interface Mtbf217Family {
   base: number;
   factors: Mtbf217Factor[];
   sum?: string[][];
+  /** Section 16.2: cycles to failure instead of a product of factors. steps are [upper limit or null, ECF]. */
+  surfaceMount?: { a: number; div: number; n: number; steps: [number | null, number][] };
 }
 
 export const MTBF217_FAMILIES = data as unknown as Mtbf217Family[];
@@ -67,16 +72,42 @@ function evaluate(e: Mtbf217Equation, x: number): number | string {
   if (e.high && x >= e.high[0]) return e.high[1];
   const a = e.a ?? 1;
   const b = e.b ?? 0;
+  const scaled = (x - (e.sub ?? 0)) / (e.div ?? 1);
   switch (e.kind) {
     case "arrhenius":
       return a * Math.exp(-b * (1 / (x + 273) - 1 / (e.tref ?? 298)));
     case "power":
-      return a * Math.pow(x / (e.div ?? 1), e.n ?? 1) + (e.add ?? 0);
+      return a * Math.pow(scaled, e.n ?? 1) + (e.add ?? 0);
     case "exp":
       return a * Math.exp(b * x);
     case "exp-power":
-      return a * Math.exp(Math.pow(x / (e.div ?? 1), e.n ?? 1));
+      return a * Math.exp(Math.pow(scaled, e.n ?? 1));
   }
+}
+
+/** The weakest surface mount device stands for the whole board. piE is the environment's temperature swing here. */
+function surfaceMount(m: NonNullable<Mtbf217Family["surfaceMount"]>, of: (name: string) => number): Mtbf217Result {
+  const dT = of("piE");
+  const strain = Math.abs(of("alphaS") * dT - of("alphaCC") * (dT + of("Trise"))) * 1e-6;
+  // Worked as 1 / Nf, so that no strain gives a rate of zero instead of a division by zero.
+  const perCycle = Math.pow((of("d") / (m.div * of("h"))) * strain, m.n) / (m.a * of("piLC"));
+  const perHour = perCycle * of("CR");
+  const ratio = of("years") * 8760 * perHour;
+  const ecf = m.steps.find(([limit]) => limit === null || ratio <= limit)?.[1] ?? NaN;
+  return {
+    ok: true,
+    fpmh: ecf * perHour * 1e6,
+    factors: [
+      { name: "ΔT", value: dT },
+      { name: "αs", value: of("alphaS") },
+      { name: "αcc", value: of("alphaCC") },
+      { name: "strain ppm", value: strain * 1e6 },
+      { name: "πLC", value: of("piLC") },
+      { name: "CR", value: of("CR") },
+      { name: "life/αSMT", value: ratio },
+      { name: "ECF", value: ecf },
+    ],
+  };
 }
 
 /** Failure rate of one part, in failures per million hours, with every factor it used. */
@@ -104,6 +135,8 @@ export function mtbf217Part(part: Mtbf217Part): Mtbf217Result {
   }
 
   const of = (name: string) => v[name] ?? NaN;
+  if (f.surfaceMount) return surfaceMount(f.surfaceMount, of);
+
   const summed = new Set(f.sum?.flat());
   let fpmh = f.base;
   if (f.sum) fpmh *= f.sum.reduce((s, term) => s + term.reduce((p, n) => p * of(n), 1), 0);

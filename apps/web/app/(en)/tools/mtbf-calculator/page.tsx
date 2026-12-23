@@ -28,7 +28,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "What is not included?",
-    a: "Memories above 1M bits, CMOS above 60,000 gates, hybrids, RF and optoelectronic semiconductors, thyristors, transformers, circuit breakers, motors, sockets, and the printed board with its solder connections. The total covers only the parts you list, so treat it as a lower bound for the failure rate of the whole assembly.",
+    a: "Memories above 1M bits, CMOS above 60,000 gates with features below 0.8 µm (the handbook has no data for newer processes), hybrids, RF and GaAs semiconductors, tubes, motors and panel meters. The total covers only the parts you list, so treat it as a lower bound if something is missing.",
+  },
+  {
+    q: "How do I include the board and its solder joints?",
+    a: "Add one board line per board. For surface mount boards the handbook takes only the device with the largest thermal strain, usually the largest package, and lets it stand for every joint on the board. For leaded parts, enter the number of plated through holes. A board with both kinds needs both lines.",
   },
   {
     q: "Is an MTBF of 100,000 hours a promise that a unit lasts 11 years?",
@@ -69,6 +73,12 @@ export default function Page() {
             The method assumes a series system with constant failure rates: any
             listed part failing counts as a failure, and redundancy is not
             modelled.
+          </p>
+          <p>
+            Surface mount solder joints are the exception to the product form.
+            Section 16.2 estimates the thermal cycles to failure from the
+            strain between board and package, and divides an expected number of
+            failures by that life.
           </p>
         </Section>
 

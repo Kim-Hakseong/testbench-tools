@@ -4155,6 +4155,1521 @@
 "piC": 22
 },
 "fpmh": 87244636385.03671
+},
+{
+"family": "ic-vlsi-cmos",
+"levels": {
+"die": "Gate array and memory",
+"piMFG": "Non-QML or non-QPL",
+"cd0": "Constant term of piCD",
+"piE": "GF Ground Fixed",
+"piQ": "Class B",
+"piPT": "Hermetic pin grid array",
+"LEOS": "Above 1000 to 2000 V"
+},
+"values": {
+"piT": 25,
+"area": 0.05,
+"Xs": 0.8,
+"LBP": 1
+},
+"fpmh": 0.1257499657142857
+},
+{
+"family": "ic-vlsi-cmos",
+"levels": {
+"die": "Logic and custom",
+"piMFG": "QML or QPL",
+"cd0": "Constant term of piCD",
+"piE": "AIF Airborne Inhabited Fighter",
+"piQ": "Class B",
+"piPT": "Hermetic DIP",
+"LEOS": "Above 1000 to 2000 V"
+},
+"values": {
+"piT": 57.5,
+"area": 1.7,
+"Xs": 1.25,
+"LBP": 1.7
+},
+"fpmh": 0.5221355451465906
+},
+{
+"family": "ic-vlsi-cmos",
+"levels": {
+"die": "Gate array and memory",
+"piMFG": "Non-QML or non-QPL",
+"cd0": "Constant term of piCD",
+"piE": "MF Missile Flight",
+"piQ": "Class B",
+"piPT": "Nonhermetic chip carrier (surface mount)",
+"LEOS": "Above 1000 to 2000 V"
+},
+"values": {
+"piT": 110,
+"area": 3,
+"Xs": 1.25,
+"LBP": 22
+},
+"fpmh": 23.622779347403497
+},
+{
+"family": "thyristor",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25,
+"piR": 0.05,
+"piS": 0.25
+},
+"fpmh": 0.0003982556382119808
+},
+{
+"family": "thyristor",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5,
+"piR": 1.7,
+"piS": 0.55
+},
+"fpmh": 0.07004453949124072
+},
+{
+"family": "thyristor",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110,
+"piR": 22,
+"piS": 0.95
+},
+"fpmh": 0.9550454224716518
+},
+{
+"family": "opto-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.011
+},
+{
+"family": "opto-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.08286135190565543
+},
+{
+"family": "opto-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.39535870893655223
+},
+{
+"family": "opto-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.008
+},
+{
+"family": "opto-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.06026280138593122
+},
+{
+"family": "opto-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.28753360649931076
+},
+{
+"family": "opto-isolator-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.005
+},
+{
+"family": "opto-isolator-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.03766425086620702
+},
+{
+"family": "opto-isolator-photodiode",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.1797085040620692
+},
+{
+"family": "opto-isolator-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.026
+},
+{
+"family": "opto-isolator-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.19585410450427648
+},
+{
+"family": "opto-isolator-phototransistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.9344842211227599
+},
+{
+"family": "opto-isolator-photodarlington",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.026
+},
+{
+"family": "opto-isolator-photodarlington",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.19585410450427648
+},
+{
+"family": "opto-isolator-photodarlington",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.9344842211227599
+},
+{
+"family": "opto-isolator-resistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.0128
+},
+{
+"family": "opto-isolator-resistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.09642048221748997
+},
+{
+"family": "opto-isolator-resistor",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.4600537703988972
+},
+{
+"family": "opto-isolator-photodiode-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.0066
+},
+{
+"family": "opto-isolator-photodiode-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.04971681114339327
+},
+{
+"family": "opto-isolator-photodiode-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.23721522536193135
+},
+{
+"family": "opto-isolator-phototransistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.034
+},
+{
+"family": "opto-isolator-phototransistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.25611690589020775
+},
+{
+"family": "opto-isolator-phototransistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 1.2220178276220708
+},
+{
+"family": "opto-isolator-photodarlington-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.034
+},
+{
+"family": "opto-isolator-photodarlington-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.25611690589020775
+},
+{
+"family": "opto-isolator-photodarlington-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 1.2220178276220708
+},
+{
+"family": "opto-isolator-resistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.0172
+},
+{
+"family": "opto-isolator-resistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.12956502297975214
+},
+{
+"family": "opto-isolator-resistor-dual",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.6181972539735181
+},
+{
+"family": "opto-irled",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.0026
+},
+{
+"family": "opto-irled",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.019585410450427648
+},
+{
+"family": "opto-irled",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.09344842211227598
+},
+{
+"family": "opto-led",
+"levels": {
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.00046
+},
+{
+"family": "opto-led",
+"levels": {
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.0034651110796910453
+},
+{
+"family": "opto-led",
+"levels": {
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.01653318237371037
+},
+{
+"family": "opto-display-segment",
+"levels": {
+"logic": "With logic chip",
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"chars": 1,
+"piT": 25
+},
+"fpmh": 0.000946
+},
+{
+"family": "opto-display-segment",
+"levels": {
+"logic": "Without logic chip",
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"chars": 1.7,
+"piT": 57.5
+},
+"fpmh": 0.01101302695327893
+},
+{
+"family": "opto-display-segment",
+"levels": {
+"logic": "With logic chip",
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"chars": 15,
+"piT": 110
+},
+"fpmh": 0.46673892675000617
+},
+{
+"family": "opto-display-diode-array",
+"levels": {
+"logic": "With logic chip",
+"piQ": "JANTX",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"chars": 1,
+"piT": 25
+},
+"fpmh": 0.0006060000000000001
+},
+{
+"family": "opto-display-diode-array",
+"levels": {
+"logic": "Without logic chip",
+"piQ": "JANTX",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"chars": 1.7,
+"piT": 57.5
+},
+"fpmh": 0.005709900431316984
+},
+{
+"family": "opto-display-diode-array",
+"levels": {
+"logic": "With logic chip",
+"piQ": "JANTX",
+"piE": "MF Missile Flight"
+},
+"values": {
+"chars": 15,
+"piT": 110
+},
+"fpmh": 0.19286316655941269
+},
+{
+"family": "opto-laser-gaas",
+"levels": {
+"piQ": "Nonhermetic with facet coating",
+"piA": "Continuous wave",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25,
+"piI": 0.05,
+"piA": 0.25,
+"piP": 0.05
+},
+"fpmh": 1.9508828750135836
+},
+{
+"family": "opto-laser-gaas",
+"levels": {
+"piQ": "Hermetic package",
+"piA": "Pulsed",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5,
+"piI": 1.7,
+"piA": 0.55,
+"piP": 0.95
+},
+"fpmh": 951.6724744030048
+},
+{
+"family": "opto-laser-gaas",
+"levels": {
+"piQ": "Nonhermetic without facet coating",
+"piA": "Continuous wave",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 75,
+"piI": 22,
+"piA": 0.95,
+"piP": 0.95
+},
+"fpmh": 322691.953618249
+},
+{
+"family": "opto-laser-ingaas",
+"levels": {
+"piQ": "Nonhermetic with facet coating",
+"piA": "Continuous wave",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25,
+"piI": 0.05,
+"piA": 0.25,
+"piP": 0.05
+},
+"fpmh": 3.412535060008281
+},
+{
+"family": "opto-laser-ingaas",
+"levels": {
+"piQ": "Hermetic package",
+"piA": "Pulsed",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5,
+"piI": 1.7,
+"piA": 0.55,
+"piP": 0.95
+},
+"fpmh": 1664.6902416027795
+},
+{
+"family": "opto-laser-ingaas",
+"levels": {
+"piQ": "Nonhermetic without facet coating",
+"piA": "Continuous wave",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 75,
+"piI": 22,
+"piA": 0.95,
+"piP": 0.95
+},
+"fpmh": 564461.1572579279
+},
+{
+"family": "transformer-flyback",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.0972
+},
+{
+"family": "transformer-flyback",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.06583048557605595
+},
+{
+"family": "transformer-flyback",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 0.5449281776289111
+},
+{
+"family": "transformer-audio",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.252
+},
+{
+"family": "transformer-audio",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.17067162927125615
+},
+{
+"family": "transformer-audio",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 1.4127767568156957
+},
+{
+"family": "transformer-pulse-low",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.396
+},
+{
+"family": "transformer-pulse-low",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.26819827456911677
+},
+{
+"family": "transformer-pulse-low",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 2.220077760710379
+},
+{
+"family": "transformer-power",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 0.8820000000000001
+},
+{
+"family": "transformer-power",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 0.5973507024493965
+},
+{
+"family": "transformer-power",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 4.944718648854935
+},
+{
+"family": "transformer-rf",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piT": 25
+},
+"fpmh": 2.34
+},
+{
+"family": "transformer-rf",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piT": 57.5
+},
+"fpmh": 1.5848079860902358
+},
+{
+"family": "transformer-rf",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piT": 110
+},
+"fpmh": 13.1186413132886
+},
+{
+"family": "switch-circuit-breaker",
+"levels": {
+"piC": "DPST",
+"piU": "Also used as a power on/off switch",
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 28.560000000000006
+},
+{
+"family": "switch-circuit-breaker",
+"levels": {
+"piC": "3PST",
+"piU": "Not used as a power on/off switch",
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 9.18
+},
+{
+"family": "switch-circuit-breaker",
+"levels": {
+"piC": "4PST",
+"piU": "Also used as a power on/off switch",
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 714.0000000000001
+},
+{
+"family": "socket-ic",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piP": 1
+},
+"fpmh": 0.0019200000000000005
+},
+{
+"family": "socket-ic",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piP": 1.7
+},
+"fpmh": 0.0032842026071333054
+},
+{
+"family": "socket-ic",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piP": 22
+},
+"fpmh": 0.03406725813617136
+},
+{
+"family": "socket-relay",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piP": 1
+},
+"fpmh": 0.11099999999999999
+},
+{
+"family": "socket-relay",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piP": 1.7
+},
+"fpmh": 0.1898679632248942
+},
+{
+"family": "socket-relay",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piP": 22
+},
+"fpmh": 1.969513360997407
+},
+{
+"family": "socket-transistor",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piP": 1
+},
+"fpmh": 0.015300000000000001
+},
+{
+"family": "socket-transistor",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piP": 1.7
+},
+"fpmh": 0.026170989525593526
+},
+{
+"family": "socket-transistor",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piP": 22
+},
+"fpmh": 0.27147346327261557
+},
+{
+"family": "socket-tube",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"piP": 1
+},
+"fpmh": 0.033
+},
+{
+"family": "socket-tube",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"piP": 1.7
+},
+"fpmh": 0.056447232310103665
+},
+{
+"family": "socket-tube",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"piP": 22
+},
+"fpmh": 0.5855309992154453
+},
+{
+"family": "board-pth",
+"levels": {
+"hand": "Added for each hand soldered hole",
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"N1": 12,
+"N2": 12,
+"piC": 1
+},
+"fpmh": 0.01224
+},
+{
+"family": "board-pth",
+"levels": {
+"hand": "Added for each hand soldered hole",
+"piQ": "MIL-SPEC or IPC Level 3",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"N1": 340,
+"N2": 340,
+"piC": 1.7
+},
+"fpmh": 0.6936
+},
+{
+"family": "board-pth",
+"levels": {
+"hand": "Added for each hand soldered hole",
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"N1": 2500,
+"N2": 2500,
+"piC": 18
+},
+"fpmh": 17.876277768968936
+},
+{
+"family": "board-discrete-wiring",
+"levels": {
+"piC": "Discrete wiring",
+"hand": "Added for each hand soldered hole",
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"N1": 12,
+"N2": 12
+},
+"fpmh": 0.0792
+},
+{
+"family": "board-discrete-wiring",
+"levels": {
+"piC": "Discrete wiring",
+"hand": "Added for each hand soldered hole",
+"piQ": "MIL-SPEC or IPC Level 3",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"N1": 340,
+"N2": 340
+},
+"fpmh": 4.488
+},
+{
+"family": "board-discrete-wiring",
+"levels": {
+"piC": "Discrete wiring",
+"hand": "Added for each hand soldered hole",
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"N1": 2500,
+"N2": 2500
+},
+"fpmh": 82.5
+},
+{
+"family": "board-smt",
+"levels": {
+"piLC": "J or S lead",
+"alphaS": "FR-4 multilayer board",
+"alphaCC": "Ceramic",
+"CR": "Consumer",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"d": 100,
+"h": 8,
+"Trise": 0.05,
+"years": 3
+},
+"fpmh": 0.00016450132425424377
+},
+{
+"family": "board-smt",
+"levels": {
+"piLC": "Leadless",
+"alphaS": "Carbon-fiber/epoxy composite",
+"alphaCC": "Plastic",
+"CR": "Military ground",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"d": 400,
+"h": 5,
+"Trise": 1.7,
+"years": 20
+},
+"fpmh": 0.6000419084874644
+},
+{
+"family": "board-smt",
+"levels": {
+"piLC": "Gull wing",
+"alphaS": "Polyamide/glass laminate",
+"alphaCC": "Ceramic",
+"CR": "Computer",
+"piE": "GB Ground Benign"
+},
+"values": {
+"d": 740,
+"h": 3,
+"Trise": 22,
+"years": 60
+},
+"fpmh": 0.0005098661483046223
+},
+{
+"family": "joint-hand-solder",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.0026
+},
+{
+"family": "joint-hand-solder",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.0078000000000000005
+},
+{
+"family": "joint-hand-solder",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.011699999999999999
+},
+{
+"family": "joint-hand-solder-wrapped",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.00014
+},
+{
+"family": "joint-hand-solder-wrapped",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.00041999999999999996
+},
+{
+"family": "joint-hand-solder-wrapped",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.0006299999999999999
+},
+{
+"family": "joint-crimp",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.00052
+},
+{
+"family": "joint-crimp",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.0015599999999999998
+},
+{
+"family": "joint-crimp",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.0023399999999999996
+},
+{
+"family": "joint-weld",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 3e-05
+},
+{
+"family": "joint-weld",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 9e-05
+},
+{
+"family": "joint-weld",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.000135
+},
+{
+"family": "joint-solderless-wrap",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 1.36e-05
+},
+{
+"family": "joint-solderless-wrap",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 4.08e-05
+},
+{
+"family": "joint-solderless-wrap",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 6.12e-05
+},
+{
+"family": "joint-clip",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.00024
+},
+{
+"family": "joint-clip",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.00072
+},
+{
+"family": "joint-clip",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.00108
+},
+{
+"family": "joint-reflow",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.000138
+},
+{
+"family": "joint-reflow",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.000414
+},
+{
+"family": "joint-reflow",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.000621
+},
+{
+"family": "joint-spring",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.34
+},
+{
+"family": "joint-spring",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 1.02
+},
+{
+"family": "joint-spring",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 1.53
+},
+{
+"family": "joint-terminal-block",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.124
+},
+{
+"family": "joint-terminal-block",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.372
+},
+{
+"family": "joint-terminal-block",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.558
+},
+{
+"family": "misc-crystal",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"freq": 0.5
+},
+"fpmh": 0.06983079763579565
+},
+{
+"family": "misc-crystal",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"freq": 12
+},
+"fpmh": 0.3913848045841217
+},
+{
+"family": "misc-crystal",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {
+"freq": 100
+},
+"fpmh": 1.0235427804596324
+},
+{
+"family": "misc-lamp",
+"levels": {
+"piU": "Lit 10 to 90%",
+"piA": "Direct current",
+"piE": "GF Ground Fixed"
+},
+"values": {
+"volts": 0.05
+},
+"fpmh": 0.007375296039577111
+},
+{
+"family": "misc-lamp",
+"levels": {
+"piU": "Lit below 10% of operating time",
+"piA": "Alternating current",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {
+"volts": 1.7
+},
+"fpmh": 0.05869090680447835
+},
+{
+"family": "misc-lamp",
+"levels": {
+"piU": "Lit above 90%",
+"piA": "Direct current",
+"piE": "MF Missile Flight"
+},
+"values": {
+"volts": 22
+},
+"fpmh": 52.66606965587079
+},
+{
+"family": "misc-filter-ceramic-ferrite",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.1276
+},
+{
+"family": "misc-filter-ceramic-ferrite",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.19799999999999998
+},
+{
+"family": "misc-filter-ceramic-ferrite",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.4466
+},
+{
+"family": "misc-filter-lc",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.696
+},
+{
+"family": "misc-filter-lc",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 1.08
+},
+{
+"family": "misc-filter-lc",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 2.436
+},
+{
+"family": "misc-filter-lc-crystal",
+"levels": {
+"piQ": "Lower",
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 1.566
+},
+{
+"family": "misc-filter-lc-crystal",
+"levels": {
+"piQ": "MIL-SPEC",
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 2.43
+},
+{
+"family": "misc-filter-lc-crystal",
+"levels": {
+"piQ": "Lower",
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 5.481
+},
+{
+"family": "misc-fuse",
+"levels": {
+"piE": "GF Ground Fixed"
+},
+"values": {},
+"fpmh": 0.02
+},
+{
+"family": "misc-fuse",
+"levels": {
+"piE": "AIF Airborne Inhabited Fighter"
+},
+"values": {},
+"fpmh": 0.12
+},
+{
+"family": "misc-fuse",
+"levels": {
+"piE": "MF Missile Flight"
+},
+"values": {},
+"fpmh": 0.1
 }
 ]
 }
