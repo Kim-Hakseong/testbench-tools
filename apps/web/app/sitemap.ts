@@ -62,6 +62,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     urls.push({ url: `${SITE}/notes/${note.slug}/`, priority: 0.7, lastModified: notesWhen });
   }
 
+  // ひかえ帳, a Japanese app: static pages in public/, Japanese only.
+  for (const [path, priority] of [["", 0.6], ["1percent/", 0.8], ["shohizei/", 0.8], ["privacy/", 0.2]] as const) {
+    urls.push({ url: `${SITE}/apps/hikaecho/${path}`, priority, lastModified: when("__hikaecho") });
+  }
+
   // Noctra pages exist in English and Korean only.
   for (const prefix of ["", "/ko"]) {
     urls.push({ url: `${SITE}${prefix}/noctra/`, priority: 0.5, lastModified: when("__noctra") });
