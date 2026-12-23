@@ -15,5 +15,5 @@
     }
   },
   "include": ["src", "../bench-core/src", "../engine/src"],
-  "exclude": ["../**/*.test.ts", "../engine/src/testutil"]
+  "exclude": ["../**/*.test.ts", "../engine/src/testutil", "../engine/src/mtbf217.ts", "../bench-core/src/mtbf217.ts"]
 }

@@ -1,0 +1,5740 @@
+[
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "1 to 100 gates": 0.01,
+     "101 to 1000 gates": 0.02,
+     "1001 to 3000 gates": 0.04,
+     "3001 to 10000 gates": 0.08,
+     "10001 to 30000 gates": 0.16,
+     "30001 to 60000 gates": 0.29
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 4061.7384240454912,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-mos-digital",
+  "name": "Microcircuit, MOS digital gate or logic array",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "1 to 100 gates": 0.0025,
+     "101 to 1000 gates": 0.005,
+     "1001 to 3000 gates": 0.01,
+     "3001 to 10000 gates": 0.02,
+     "10001 to 30000 gates": 0.04,
+     "30001 to 60000 gates": 0.08
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 4641.986770337705,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-ttl-digital",
+  "name": "Microcircuit, bipolar digital, TTL ASTTL CML HTTL FTTL DTL ECL",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "1 to 100 gates": 0.0025,
+     "101 to 1000 gates": 0.005,
+     "1001 to 3000 gates": 0.01,
+     "3001 to 10000 gates": 0.02,
+     "10001 to 30000 gates": 0.04,
+     "30001 to 60000 gates": 0.08
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 5802.4834629221305,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-lsttl-digital",
+  "name": "Microcircuit, bipolar digital, BiCMOS LSTTL LTTL ALSTTL",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "1 to 100 transistors": 0.01,
+     "101 to 300 transistors": 0.02,
+     "301 to 1000 transistors": 0.04,
+     "1001 to 10000 transistors": 0.06
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 7543.228501798771,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-linear",
+  "name": "Microcircuit, linear, bipolar or MOS",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 8 bits": 0.14,
+     "Up to 16 bits": 0.28,
+     "Up to 32 bits": 0.56
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 4061.7384240454912,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-mos-microprocessor",
+  "name": "Microprocessor, MOS",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 8 bits": 0.06,
+     "Up to 16 bits": 0.12,
+     "Up to 32 bits": 0.24
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 4641.986770337705,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "ic-ttl-microprocessor",
+  "name": "Microprocessor, bipolar",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-3 (C1); Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3091.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "input": "reverse voltage stress ratio (applied / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 2.43,
+     "max": 1.0,
+     "low": [
+      0.3,
+      0.054
+     ]
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-general-analog",
+  "name": "Diode, general purpose analog",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.0038
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3091.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "input": "reverse voltage stress ratio (applied / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 2.43,
+     "max": 1.0,
+     "low": [
+      0.3,
+      0.054
+     ]
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-switching",
+  "name": "Diode, switching",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.001
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3091.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "input": "reverse voltage stress ratio (applied / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 2.43,
+     "max": 1.0,
+     "low": [
+      0.3,
+      0.054
+     ]
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-fast-recovery",
+  "name": "Diode, fast recovery power rectifier",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.025
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3091.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "input": "reverse voltage stress ratio (applied / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 2.43,
+     "max": 1.0,
+     "low": [
+      0.3,
+      0.054
+     ]
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-power-schottky",
+  "name": "Diode, power rectifier or Schottky power diode",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.003
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3091.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "levels": {
+     "Not applicable to this type": 1.0
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-tvs-varistor",
+  "name": "Transient suppressor or varistor",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.0013
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1925.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "levels": {
+     "Not applicable to this type": 1.0
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-current-regulator",
+  "name": "Diode, current regulator",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.0034
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1925.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piS",
+    "levels": {
+     "Not applicable to this type": 1.0
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Metallurgically bonded": 1.0,
+     "Non-metallurgically bonded or spring loaded": 2.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "diode-zener",
+  "name": "Diode, voltage regulator or reference (avalanche and Zener)",
+  "source": "MIL-HDBK-217F Notice 2 p. 6-2; 217F p. 6-3",
+  "base": 0.002
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2114.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piA",
+    "levels": {
+     "Linear amplification": 1.5,
+     "Switching": 0.7
+    }
+   },
+   {
+    "name": "piR",
+    "input": "rated power in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.37,
+     "low": [
+      0.1,
+      0.43
+     ]
+    }
+   },
+   {
+    "name": "piS",
+    "input": "voltage stress ratio (applied VCE / rated VCEO)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.045,
+     "b": 3.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "transistor-bipolar",
+  "name": "Transistor, bipolar NPN or PNP below 200 MHz",
+  "source": "MIL-HDBK-217F p. 6-6 to 6-7",
+  "base": 0.00074
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1925.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piA",
+    "levels": {
+     "Linear amplification below 2 W": 1.5,
+     "Small signal switching": 0.7,
+     "Power FET 2 to 5 W": 2.0,
+     "Power FET 5 to 50 W": 4.0,
+     "Power FET 50 to 250 W": 8.0,
+     "Power FET 250 W and up": 10.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "transistor-mosfet",
+  "name": "Transistor, Si MOSFET up to 400 MHz",
+  "source": "MIL-HDBK-217F p. 6-8",
+  "base": 0.012
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1925.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piA",
+    "levels": {
+     "Linear amplification below 2 W": 1.5,
+     "Small signal switching": 0.7,
+     "Power FET 2 to 5 W": 2.0,
+     "Power FET 5 to 50 W": 4.0,
+     "Power FET 50 to 250 W": 8.0,
+     "Power FET 250 W and up": 10.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "transistor-jfet",
+  "name": "Transistor, Si JFET up to 400 MHz",
+  "source": "MIL-HDBK-217F p. 6-8",
+  "base": 0.0045
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RC",
+  "name": "Resistor RC, fixed composition, insulated (MIL-R-11)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0017
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RCR",
+  "name": "Resistor RCR, fixed composition, insulated, est. rel. (MIL-R-39008)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0017
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RL",
+  "name": "Resistor RL, fixed film, insulated (MIL-R-22684)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RLR",
+  "name": "Resistor RLR, fixed film, insulated, est. rel. (MIL-R-39017)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RNR",
+  "name": "Resistor RNR, fixed film, est. rel. RNR RNC RNN (MIL-R-55182)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RM",
+  "name": "Resistor RM, fixed film chip, est. rel. (MIL-R-55342)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RN",
+  "name": "Resistor RN, fixed film, high stability (MIL-R-10509)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RD",
+  "name": "Resistor RD, fixed film, power type (MIL-R-11804)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RZ",
+  "name": "Resistor RZ, network, fixed film (MIL-R-83401)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0019
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RB",
+  "name": "Resistor RB, fixed wirewound, accurate (MIL-R-93)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RBR",
+  "name": "Resistor RBR, fixed wirewound, accurate, est. rel. (MIL-R-39005)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RW",
+  "name": "Resistor RW, fixed wirewound, power type (MIL-R-26)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RWR",
+  "name": "Resistor RWR, fixed wirewound, power type, est. rel. (MIL-R-39007)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RE",
+  "name": "Resistor RE, fixed wirewound, power type, chassis mounted (MIL-R-18546)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.54,
+     "b": 2.04,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RER",
+  "name": "Resistor RER, fixed wirewound, power type, chassis mounted, est. rel. (MIL-R-39009)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RTH",
+  "name": "Resistor RTH, thermistor, insulated (MIL-R-23648)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0019
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RT",
+  "name": "Resistor RT, variable wirewound, lead screw (MIL-R-27208)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RTR",
+  "name": "Resistor RTR, variable wirewound, lead screw, est. rel. (MIL-R-39015)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RR",
+  "name": "Resistor RR, variable wirewound, precision (MIL-R-12934)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RA",
+  "name": "Resistor RA, variable wirewound, low operating temperature (MIL-R-19)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RK",
+  "name": "Resistor RK, variable wirewound, semi-precision (MIL-R-39002)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RP",
+  "name": "Resistor RP, wirewound, power type (MIL-R-22)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0024
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RJ",
+  "name": "Resistor RJ, variable nonwirewound (MIL-R-22097)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RJR",
+  "name": "Resistor RJR, variable nonwirewound, est. rel. (MIL-R-39035)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 928.397354067541,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RV",
+  "name": "Resistor RV, variable composition (MIL-R-94)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RQ",
+  "name": "Resistor RQ, variable nonwirewound, precision (MIL-R-39023)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "resistor case temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2320.9933851688525,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piP",
+    "input": "power dissipation in W",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.39
+    }
+   },
+   {
+    "name": "piS",
+    "input": "power stress ratio (actual / rated)",
+    "equation": {
+     "kind": "exp",
+     "a": 0.71,
+     "b": 1.1,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 4.0,
+     "GM Ground Mobile": 16.0,
+     "NS Naval Sheltered": 12.0,
+     "NU Naval Unsheltered": 42.0,
+     "AIC Airborne Inhabited Cargo": 18.0,
+     "AIF Airborne Inhabited Fighter": 23.0,
+     "AUC Airborne Uninhabited Cargo": 31.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 63.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 37.0,
+     "ML Missile Launch": 87.0,
+     "CL Cannon Launch": 1728.0
+    }
+   }
+  ],
+  "id": "resistor-RVC",
+  "name": "Resistor RVC, variable nonwirewound (MIL-R-23285)",
+  "source": "MIL-HDBK-217F Notice 2 p. 9-1 to 9-3",
+  "base": 0.0037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CP",
+  "name": "Capacitor CP, fixed paper, DC, hermetic (MIL-C-25)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CA",
+  "name": "Capacitor CA, by-pass, paper, AC and DC, hermetic (MIL-C-12889)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CZ",
+  "name": "Capacitor CZ, feed-through CZ CZR, hermetic (MIL-C-11693)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CQ",
+  "name": "Capacitor CQ, fixed plastic or paper-plastic CQ CQR, hermetic (MIL-C-19978)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00051
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CH",
+  "name": "Capacitor CH, fixed metallized paper or plastic film, DC, hermetic (MIL-C-18312)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00037
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CHR",
+  "name": "Capacitor CHR, fixed metallized paper or plastic film (MIL-C-39022)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00051
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CFR",
+  "name": "Capacitor CFR, fixed plastic, DC, non-metal case (MIL-C-55514)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00051
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CRH",
+  "name": "Capacitor CRH, fixed supermetallized plastic film, est. rel. (MIL-C-83421)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00051
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 10.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CM",
+  "name": "Capacitor CM, fixed mica (MIL-C-5)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00076
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 10.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CMR",
+  "name": "Capacitor CMR, fixed mica, est. rel. (MIL-C-39001)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00076
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 10.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CB",
+  "name": "Capacitor CB, fixed mica, button style (MIL-C-10950)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00076
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 10.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CY",
+  "name": "Capacitor CY, fixed glass (MIL-C-11272)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00076
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 10.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CYR",
+  "name": "Capacitor CYR, fixed glass, est. rel. (MIL-C-23269)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00076
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CK",
+  "name": "Capacitor CK, fixed ceramic, general purpose (MIL-C-11015)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00099
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CKR",
+  "name": "Capacitor CKR, fixed ceramic, general purpose, est. rel. (MIL-C-39014)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00099
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CC",
+  "name": "Capacitor CC, fixed ceramic, temperature compensating CC CCR (MIL-C-20)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00099
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CDR",
+  "name": "Capacitor CDR, chip, multilayer ceramic, est. rel. (MIL-C-55681)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.002
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 17.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piSR",
+    "levels": {
+     "Above 0.8 ohm per volt": 0.66,
+     "Above 0.6 to 0.8": 1.0,
+     "Above 0.4 to 0.6": 1.3,
+     "Above 0.2 to 0.4": 2.0,
+     "Above 0.1 to 0.2": 2.7,
+     "0 to 0.1": 3.3
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CSR",
+  "name": "Capacitor CSR, fixed solid tantalum, est. rel. (MIL-C-39003)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.0004
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 17.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piSR",
+    "levels": {
+     "Above 0.8 ohm per volt": 0.66,
+     "Above 0.6 to 0.8": 1.0,
+     "Above 0.4 to 0.6": 1.3,
+     "Above 0.2 to 0.4": 2.0,
+     "Above 0.1 to 0.2": 2.7,
+     "0 to 0.1": 3.3
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CWR",
+  "name": "Capacitor CWR, tantalum chip, est. rel. (MIL-C-55365)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 5e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 17.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CL",
+  "name": "Capacitor CL, fixed nonsolid tantalum (MIL-C-3965)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.0004
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 17.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CLR",
+  "name": "Capacitor CLR, fixed nonsolid tantalum, est. rel. (MIL-C-39006)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.0004
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 17.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CRL",
+  "name": "Capacitor CRL, fixed nonsolid tantalum, tantalum cathode (MIL-C-83500)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.0004
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CU",
+  "name": "Capacitor CU, fixed aluminum oxide electrolytic CU CUR (MIL-C-39018)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00012
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.6,
+     "n": 5.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CE",
+  "name": "Capacitor CE, fixed aluminum dry electrolytic (MIL-C-62)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.00012
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.5,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CV",
+  "name": "Capacitor CV, variable ceramic trimmer (MIL-C-81)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.0079
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.5,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-PC",
+  "name": "Capacitor PC, variable piston type trimmer (MIL-C-14409)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.006
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4061.7384240454912,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.5,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CT",
+  "name": "Capacitor CT, variable air trimmer (MIL-C-92)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 7.2e-06
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "capacitor ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "capacitance in microfarads",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.09
+    }
+   },
+   {
+    "name": "piV",
+    "input": "voltage stress ratio ((DC + peak AC) / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 0.5,
+     "n": 3.0,
+     "add": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "D": 0.001,
+     "C": 0.01,
+     "S or B": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "L": 1.5,
+     "Non-established reliability": 3.0,
+     "Commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 10.0,
+     "GM Ground Mobile": 20.0,
+     "NS Naval Sheltered": 7.0,
+     "NU Naval Unsheltered": 15.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 15.0,
+     "AUC Airborne Uninhabited Cargo": 25.0,
+     "AUF Airborne Uninhabited Fighter": 30.0,
+     "ARW Airborne Rotary Winged": 40.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 20.0,
+     "ML Missile Launch": 50.0,
+     "CL Cannon Launch": 570.0
+    }
+   }
+  ],
+  "id": "capacitor-CG",
+  "name": "Capacitor CG, fixed or variable vacuum (MIL-C-23183)",
+  "source": "MIL-HDBK-217F Notice 2 p. 10-1 to 10-5",
+  "base": 0.006
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "coil-fixed",
+  "name": "Coil, fixed inductor or choke",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-3",
+  "base": 3e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "S": 0.03,
+     "R": 0.1,
+     "P": 0.3,
+     "M": 1.0,
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "coil-variable",
+  "name": "Coil, variable inductor",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-3",
+  "base": 5e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-circular",
+  "name": "Connector, circular or cylindrical, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.001
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-card-edge",
+  "name": "Connector, card edge (PCB), mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.04
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-hexagonal",
+  "name": "Connector, hexagonal, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.15
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-rack-panel",
+  "name": "Connector, rack and panel, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.021
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-rectangular",
+  "name": "Connector, rectangular, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.046
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-rf-coaxial",
+  "name": "Connector, RF coaxial, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.00041
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-telephone",
+  "name": "Connector, telephone, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.0075
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-power",
+  "name": "Connector, power, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.007
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "connector ambient plus insert temperature rise in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1624.6953696181968,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piK",
+    "levels": {
+     "0 to 0.05 matings per 1000 h": 1.0,
+     "Above 0.05 to 0.5": 1.5,
+     "Above 0.5 to 5": 2.0,
+     "Above 5 to 50": 3.0,
+     "Above 50": 4.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 1.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 3.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 8.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 490.0
+    }
+   }
+  ],
+  "id": "connector-triaxial",
+  "name": "Connector, triaxial, mated pair",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
+  "base": 0.0036
+ }
+]
