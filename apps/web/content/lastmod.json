@@ -59,6 +59,7 @@
   "arinc-429-builder": "2026-08-21",
   "tdms-to-csv": "2026-08-21",
   "tdms-viewer": "2026-08-21",
+  "mdb-viewer": "2026-12-23",
   "csv-waveform-plotter": "2026-08-21",
   "hex-file-viewer": "2026-08-21",
   "hex-srec-bin": "2026-08-21",
