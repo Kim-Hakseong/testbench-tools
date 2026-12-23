@@ -7848,5 +7848,2377 @@
   "name": "Switch, toggle",
   "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
   "base": 0.1
+ },
+ {
+  "factors": [
+   {
+    "name": "die",
+    "levels": {
+     "Logic and custom": 0.16,
+     "Gate array and memory": 0.24
+    }
+   },
+   {
+    "name": "piMFG",
+    "levels": {
+     "QML or QPL": 0.55,
+     "Non-QML or non-QPL": 2.0
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 4061.7384240454912,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "area",
+    "input": "total scribed die area in square cm",
+    "equation": {
+     "kind": "power",
+     "a": 0.64,
+     "div": 0.21,
+     "n": 1.0,
+     "max": 3.0
+    }
+   },
+   {
+    "name": "Xs",
+    "input": "feature size in microns",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 2.0,
+     "n": -2.0,
+     "min": 0.8,
+     "max": 1.25
+    }
+   },
+   {
+    "name": "cd0",
+    "levels": {
+     "Constant term of piCD": 0.36
+    }
+   },
+   {
+    "name": "LBP",
+    "input": "number of package pins",
+    "equation": {
+     "kind": "power",
+     "a": 1.72e-05,
+     "n": 1.0,
+     "add": 0.0022,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piPT",
+    "levels": {
+     "Hermetic DIP": 1.0,
+     "Hermetic pin grid array": 2.2,
+     "Hermetic chip carrier (surface mount)": 4.7,
+     "Nonhermetic DIP": 1.3,
+     "Nonhermetic pin grid array": 2.9,
+     "Nonhermetic chip carrier (surface mount)": 6.1
+    }
+   },
+   {
+    "name": "LEOS",
+    "levels": {
+     "0 to 1000 V or unknown": 0.065,
+     "Above 1000 to 2000 V": 0.053,
+     "Above 2000 to 4000 V": 0.044,
+     "Above 4000 to 16000 V": 0.029,
+     "Above 16000 V": 0.0027
+    }
+   }
+  ],
+  "id": "ic-vlsi-cmos",
+  "name": "Microcircuit, VLSI or VHSIC CMOS above 60000 gates, feature size 0.8 to 1.25 microns",
+  "source": "MIL-HDBK-217F Notice 1 p. 5-7 and 5-13 (piT); 217F p. 5-15 (piE piQ)",
+  "base": 1.0,
+  "sum": [
+   [
+    "die",
+    "piMFG",
+    "piT",
+    "area",
+    "Xs"
+   ],
+   [
+    "die",
+    "piMFG",
+    "piT",
+    "cd0"
+   ],
+   [
+    "LBP",
+    "piE",
+    "piQ",
+    "piPT"
+   ],
+   [
+    "LEOS"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 3082.0,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piR",
+    "input": "rated forward current in A RMS",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.4
+    }
+   },
+   {
+    "name": "piS",
+    "input": "blocking voltage stress ratio (applied / rated)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.9,
+     "max": 1.0,
+     "low": [
+      0.3,
+      0.1
+     ]
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 9.0,
+     "NS Naval Sheltered": 9.0,
+     "NU Naval Unsheltered": 19.0,
+     "AIC Airborne Inhabited Cargo": 13.0,
+     "AIF Airborne Inhabited Fighter": 29.0,
+     "AUC Airborne Uninhabited Cargo": 20.0,
+     "AUF Airborne Uninhabited Fighter": 43.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 320.0
+    }
+   }
+  ],
+  "id": "thyristor",
+  "name": "Thyristor, SCR or triac",
+  "source": "MIL-HDBK-217F p. 6-17 to 6-18",
+  "base": 0.0022
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-phototransistor",
+  "name": "Photodetector, phototransistor",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0055
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-photodiode",
+  "name": "Photodetector, photodiode",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.004
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-photodiode",
+  "name": "Opto-isolator, photodiode output, single",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0025
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-phototransistor",
+  "name": "Opto-isolator, phototransistor output, single",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.013
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-photodarlington",
+  "name": "Opto-isolator, photodarlington output, single",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.013
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-resistor",
+  "name": "Opto-isolator, light sensitive resistor, single",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0064
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-photodiode-dual",
+  "name": "Opto-isolator, photodiode output, dual",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0033
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-phototransistor-dual",
+  "name": "Opto-isolator, phototransistor output, dual",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.017
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-photodarlington-dual",
+  "name": "Opto-isolator, photodarlington output, dual",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.017
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-isolator-resistor-dual",
+  "name": "Opto-isolator, light sensitive resistor, dual",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0086
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-irled",
+  "name": "Emitter, infrared LED",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.0013
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-led",
+  "name": "Emitter, LED",
+  "source": "MIL-HDBK-217F p. 6-19",
+  "base": 0.00023
+ },
+ {
+  "factors": [
+   {
+    "name": "chars",
+    "input": "number of characters in the package",
+    "equation": {
+     "kind": "power",
+     "a": 0.00043,
+     "n": 1.0,
+     "min": 1.0,
+     "max": 15.0
+    }
+   },
+   {
+    "name": "logic",
+    "levels": {
+     "Without logic chip": 0.0,
+     "With logic chip": 4.3e-05
+    }
+   },
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-display-segment",
+  "name": "Alphanumeric display, segment, characters in one sealed package",
+  "source": "MIL-HDBK-217F p. 6-20",
+  "base": 1.0,
+  "sum": [
+   [
+    "chars"
+   ],
+   [
+    "logic"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "chars",
+    "input": "number of characters in the package",
+    "equation": {
+     "kind": "power",
+     "a": 0.00017,
+     "n": 1.0,
+     "add": 9e-05,
+     "min": 1.0,
+     "max": 15.0
+    }
+   },
+   {
+    "name": "logic",
+    "levels": {
+     "Without logic chip": 0.0,
+     "With logic chip": 4.3e-05
+    }
+   },
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2790.0,
+     "tref": 298.0,
+     "max": 115.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "JANTXV": 0.7,
+     "JANTX": 1.0,
+     "JAN": 2.4,
+     "Lower": 5.5,
+     "Plastic": 8.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-display-diode-array",
+  "name": "Alphanumeric display, diode array, characters in one sealed package",
+  "source": "MIL-HDBK-217F p. 6-20",
+  "base": 1.0,
+  "sum": [
+   [
+    "chars"
+   ],
+   [
+    "logic"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4635.0,
+     "tref": 298.0,
+     "max": 75.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Hermetic package": 1.0,
+     "Nonhermetic with facet coating": 1.0,
+     "Nonhermetic without facet coating": 3.3
+    }
+   },
+   {
+    "name": "piI",
+    "input": "forward peak current in A",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.68,
+     "max": 25.0
+    }
+   },
+   {
+    "name": "piA",
+    "input": "duty cycle 0 to 1 (not used for continuous wave)",
+    "equations": {
+     "Pulsed": {
+      "kind": "power",
+      "a": 1.0,
+      "n": 0.5,
+      "max": 1.0
+     },
+     "Continuous wave": {
+      "kind": "power",
+      "a": 4.4,
+      "n": 1.0,
+      "max": 1.0,
+      "low": [
+       1.0,
+       4.4
+      ]
+     }
+    }
+   },
+   {
+    "name": "piP",
+    "input": "required / rated optical power output (Pr/Ps)",
+    "equation": {
+     "kind": "power",
+     "a": 0.5,
+     "sub": 1.0,
+     "div": -1.0,
+     "n": -1.0,
+     "max": 0.95
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-laser-gaas",
+  "name": "Laser diode, GaAs/AlGaAs, forward current up to 25 A",
+  "source": "MIL-HDBK-217F p. 6-21 to 6-22",
+  "base": 3.23
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "junction temperature TJ in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 4635.0,
+     "tref": 298.0,
+     "max": 75.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Hermetic package": 1.0,
+     "Nonhermetic with facet coating": 1.0,
+     "Nonhermetic without facet coating": 3.3
+    }
+   },
+   {
+    "name": "piI",
+    "input": "forward peak current in A",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.68,
+     "max": 25.0
+    }
+   },
+   {
+    "name": "piA",
+    "input": "duty cycle 0 to 1 (not used for continuous wave)",
+    "equations": {
+     "Pulsed": {
+      "kind": "power",
+      "a": 1.0,
+      "n": 0.5,
+      "max": 1.0
+     },
+     "Continuous wave": {
+      "kind": "power",
+      "a": 4.4,
+      "n": 1.0,
+      "max": 1.0,
+      "low": [
+       1.0,
+       4.4
+      ]
+     }
+    }
+   },
+   {
+    "name": "piP",
+    "input": "required / rated optical power output (Pr/Ps)",
+    "equation": {
+     "kind": "power",
+     "a": 0.5,
+     "sub": 1.0,
+     "div": -1.0,
+     "n": -1.0,
+     "max": 0.95
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 12.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 17.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 450.0
+    }
+   }
+  ],
+  "id": "opto-laser-ingaas",
+  "name": "Laser diode, InGaAs/InGaAsP, forward current up to 25 A",
+  "source": "MIL-HDBK-217F p. 6-21 to 6-22",
+  "base": 5.65
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "transformer-flyback",
+  "name": "Transformer, flyback, below 20 V",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-1",
+  "base": 0.0054
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "transformer-audio",
+  "name": "Transformer, audio, 15 Hz to 20 kHz",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-1",
+  "base": 0.014
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "transformer-pulse-low",
+  "name": "Transformer, low power pulse, peak below 300 W and average below 5 W",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-1",
+  "base": 0.022
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "transformer-power",
+  "name": "Transformer, high power or high power pulse, peak 300 W and up or average 5 W and up",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-1",
+  "base": 0.049
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "hot spot temperature in deg C (section 11.3)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1276.5463618428687,
+     "tref": 298.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 3.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 6.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 6.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 7.0,
+     "AUF Airborne Uninhabited Fighter": 9.0,
+     "ARW Airborne Rotary Winged": 24.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 34.0,
+     "CL Cannon Launch": 610.0
+    }
+   }
+  ],
+  "id": "transformer-rf",
+  "name": "Transformer, RF, 10 kHz to 10 MHz",
+  "source": "MIL-HDBK-217F Notice 2 p. 11-1",
+  "base": 0.13
+ },
+ {
+  "factors": [
+   {
+    "name": "piC",
+    "levels": {
+     "SPST": 1.0,
+     "DPST": 2.0,
+     "3PST": 3.0,
+     "4PST": 4.0
+    }
+   },
+   {
+    "name": "piU",
+    "levels": {
+     "Not used as a power on/off switch": 1.0,
+     "Also used as a power on/off switch": 2.5
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 8.4
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 15.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 27.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 66.0
+    }
+   }
+  ],
+  "id": "switch-circuit-breaker",
+  "name": "Circuit breaker, magnetic, thermal or thermal-magnetic",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-3",
+  "base": 0.34
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "number of active contacts",
+    "equation": {
+     "kind": "exp-power",
+     "a": 1.0,
+     "sub": 1.0,
+     "div": 10.0,
+     "n": 0.39,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 0.3,
+     "Lower": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 14.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 18.0,
+     "AIC Airborne Inhabited Cargo": 8.0,
+     "AIF Airborne Inhabited Fighter": 12.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 25.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 36.0,
+     "CL Cannon Launch": 650.0
+    }
+   }
+  ],
+  "id": "socket-ic",
+  "name": "IC socket, DIP SIP chip carrier or PGA",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-3",
+  "base": 0.00064
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "number of active contacts",
+    "equation": {
+     "kind": "exp-power",
+     "a": 1.0,
+     "sub": 1.0,
+     "div": 10.0,
+     "n": 0.39,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 0.3,
+     "Lower": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 14.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 18.0,
+     "AIC Airborne Inhabited Cargo": 8.0,
+     "AIF Airborne Inhabited Fighter": 12.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 25.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 36.0,
+     "CL Cannon Launch": 650.0
+    }
+   }
+  ],
+  "id": "socket-relay",
+  "name": "Relay socket",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-3",
+  "base": 0.037
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "number of active contacts",
+    "equation": {
+     "kind": "exp-power",
+     "a": 1.0,
+     "sub": 1.0,
+     "div": 10.0,
+     "n": 0.39,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 0.3,
+     "Lower": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 14.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 18.0,
+     "AIC Airborne Inhabited Cargo": 8.0,
+     "AIF Airborne Inhabited Fighter": 12.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 25.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 36.0,
+     "CL Cannon Launch": 650.0
+    }
+   }
+  ],
+  "id": "socket-transistor",
+  "name": "Transistor socket",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-3",
+  "base": 0.0051
+ },
+ {
+  "factors": [
+   {
+    "name": "piP",
+    "input": "number of active contacts",
+    "equation": {
+     "kind": "exp-power",
+     "a": 1.0,
+     "sub": 1.0,
+     "div": 10.0,
+     "n": 0.39,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 0.3,
+     "Lower": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 14.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 18.0,
+     "AIC Airborne Inhabited Cargo": 8.0,
+     "AIF Airborne Inhabited Fighter": 12.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 25.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 14.0,
+     "ML Missile Launch": 36.0,
+     "CL Cannon Launch": 650.0
+    }
+   }
+  ],
+  "id": "socket-tube",
+  "name": "Electron tube or CRT socket",
+  "source": "MIL-HDBK-217F Notice 2 p. 15-3",
+  "base": 0.011
+ },
+ {
+  "factors": [
+   {
+    "name": "N1",
+    "input": "machine soldered plated through holes (wave, infrared or vapor phase)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "N2",
+    "input": "hand soldered plated through holes",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "piC",
+    "input": "number of circuit planes",
+    "equation": {
+     "kind": "power",
+     "a": 0.65,
+     "n": 0.63,
+     "min": 1.0,
+     "max": 18.0,
+     "low": [
+      2.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "hand",
+    "levels": {
+     "Added for each hand soldered hole": 13.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC or IPC Level 3": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 5.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 16.0,
+     "AUF Airborne Uninhabited Fighter": 28.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 500.0
+    }
+   }
+  ],
+  "id": "board-pth",
+  "name": "Printed board with plated through holes, leaded parts (one entry per board)",
+  "source": "MIL-HDBK-217F Notice 2 p. 16-1",
+  "base": 1.7e-05,
+  "sum": [
+   [
+    "N1",
+    "piC"
+   ],
+   [
+    "N2",
+    "piC"
+   ],
+   [
+    "N2",
+    "hand"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "N1",
+    "input": "machine soldered plated through holes (wave, infrared or vapor phase)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "N2",
+    "input": "hand soldered plated through holes",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "Discrete wiring": 1.0
+    }
+   },
+   {
+    "name": "hand",
+    "levels": {
+     "Added for each hand soldered hole": 13.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC or IPC Level 3": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 13.0,
+     "AIC Airborne Inhabited Cargo": 5.0,
+     "AIF Airborne Inhabited Fighter": 8.0,
+     "AUC Airborne Uninhabited Cargo": 16.0,
+     "AUF Airborne Uninhabited Fighter": 28.0,
+     "ARW Airborne Rotary Winged": 19.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 27.0,
+     "CL Cannon Launch": 500.0
+    }
+   }
+  ],
+  "id": "board-discrete-wiring",
+  "name": "Discrete wiring board, electroless plated through holes, up to 2 levels (one entry per board)",
+  "source": "MIL-HDBK-217F Notice 2 p. 16-1",
+  "base": 0.00011,
+  "sum": [
+   [
+    "N1",
+    "piC"
+   ],
+   [
+    "N2",
+    "piC"
+   ],
+   [
+    "N2",
+    "hand"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "d",
+    "input": "center of the device to its furthest solder joint in mils",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "h",
+    "input": "solder joint height in mils (8 for leaded devices)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0,
+     "min": 0.1
+    }
+   },
+   {
+    "name": "piLC",
+    "levels": {
+     "Leadless": 1.0,
+     "J or S lead": 150.0,
+     "Gull wing": 5000.0
+    }
+   },
+   {
+    "name": "alphaS",
+    "levels": {
+     "FR-4 laminate": 18.0,
+     "FR-4 multilayer board": 20.0,
+     "FR-4 multilayer board with copper clad Invar": 11.0,
+     "Ceramic multilayer board": 7.0,
+     "Copper clad Invar": 5.0,
+     "Copper clad molybdenum": 5.0,
+     "Carbon-fiber/epoxy composite": 1.0,
+     "Kevlar fiber": 3.0,
+     "Quartz fiber": 1.0,
+     "Glass fiber": 5.0,
+     "Epoxy/glass laminate": 15.0,
+     "Polyamide/glass laminate": 13.0,
+     "Polyamide/Kevlar laminate": 6.0,
+     "Polyamide/quartz laminate": 8.0,
+     "Epoxy/Kevlar laminate": 7.0,
+     "Alumina (ceramic)": 7.0,
+     "Epoxy aramid fiber": 7.0,
+     "Polyamide aramid fiber": 6.0,
+     "Epoxy-quartz": 9.0,
+     "Fiberglass Teflon laminates": 20.0,
+     "Porcelainized copper clad Invar": 7.0,
+     "Fiberglass ceramic fiber": 7.0
+    }
+   },
+   {
+    "name": "alphaCC",
+    "levels": {
+     "Plastic": 7.0,
+     "Ceramic": 6.0
+    }
+   },
+   {
+    "name": "Trise",
+    "input": "device temperature rise in deg C (thetaJC * power)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "CR",
+    "levels": {
+     "Automotive": 1.0,
+     "Consumer": 0.08,
+     "Computer": 0.17,
+     "Telecommunications": 0.0042,
+     "Commercial aircraft": 0.25,
+     "Industrial": 0.021,
+     "Military ground": 0.03,
+     "Military aircraft cargo": 0.12,
+     "Military aircraft fighter": 0.5
+    }
+   },
+   {
+    "name": "years",
+    "input": "design life in calendar years",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 7.0,
+     "GF Ground Fixed": 21.0,
+     "GM Ground Mobile": 26.0,
+     "NS Naval Sheltered": 26.0,
+     "NU Naval Unsheltered": 61.0,
+     "AIC Airborne Inhabited Cargo": 31.0,
+     "AIF Airborne Inhabited Fighter": 31.0,
+     "AUC Airborne Uninhabited Cargo": 57.0,
+     "AUF Airborne Uninhabited Fighter": 57.0,
+     "ARW Airborne Rotary Winged": 31.0,
+     "SF Space Flight": 7.0
+    }
+   }
+  ],
+  "id": "board-smt",
+  "name": "Surface mount solder joints, worst device on the board (one entry per board)",
+  "source": "MIL-HDBK-217F Notice 2 p. 16-2 to 16-4",
+  "base": 1.0,
+  "surfaceMount": {
+   "a": 3.5,
+   "div": 0.65,
+   "n": 2.26,
+   "steps": [
+    [
+     0.1,
+     0.13
+    ],
+    [
+     0.2,
+     0.15
+    ],
+    [
+     0.3,
+     0.23
+    ],
+    [
+     0.4,
+     0.31
+    ],
+    [
+     0.5,
+     0.41
+    ],
+    [
+     0.6,
+     0.51
+    ],
+    [
+     0.7,
+     0.61
+    ],
+    [
+     0.8,
+     0.68
+    ],
+    [
+     0.9,
+     0.76
+    ],
+    [
+     null,
+     1.0
+    ]
+   ]
+  }
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-hand-solder",
+  "name": "Connection not on a plated through hole or surface mount board, hand solder without wrapping",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 0.0013
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-hand-solder-wrapped",
+  "name": "Connection not on a plated through hole or surface mount board, hand solder with wrapping",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 7e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-crimp",
+  "name": "Connection not on a plated through hole or surface mount board, crimp",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 0.00026
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-weld",
+  "name": "Connection not on a plated through hole or surface mount board, weld",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 1.5e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-solderless-wrap",
+  "name": "Connection not on a plated through hole or surface mount board, solderless wrap",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 6.8e-06
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-clip",
+  "name": "Connection not on a plated through hole or surface mount board, clip termination",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 0.00012
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-reflow",
+  "name": "Connection not on a plated through hole or surface mount board, reflow solder",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 6.9e-05
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-spring",
+  "name": "Connection not on a plated through hole or surface mount board, spring contact",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 0.17
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 7.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 6.0,
+     "AUC Airborne Uninhabited Cargo": 6.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 9.0,
+     "ML Missile Launch": 24.0,
+     "CL Cannon Launch": 420.0
+    }
+   }
+  ],
+  "id": "joint-terminal-block",
+  "name": "Connection not on a plated through hole or surface mount board, terminal block",
+  "source": "MIL-HDBK-217F Notice 2 p. 17-1",
+  "base": 0.062
+ },
+ {
+  "factors": [
+   {
+    "name": "freq",
+    "input": "frequency in MHz (the table covers 0.5 to 105)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.23,
+     "min": 0.01
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.1
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 10.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 16.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 17.0,
+     "AUC Airborne Uninhabited Cargo": 22.0,
+     "AUF Airborne Uninhabited Fighter": 28.0,
+     "ARW Airborne Rotary Winged": 23.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 13.0,
+     "ML Missile Launch": 32.0,
+     "CL Cannon Launch": 500.0
+    }
+   }
+  ],
+  "id": "misc-crystal",
+  "name": "Quartz crystal",
+  "source": "MIL-HDBK-217F p. 19-1",
+  "base": 0.013
+ },
+ {
+  "factors": [
+   {
+    "name": "volts",
+    "input": "rated voltage in V",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 1.29
+    }
+   },
+   {
+    "name": "piU",
+    "levels": {
+     "Lit below 10% of operating time": 0.1,
+     "Lit 10 to 90%": 0.72,
+     "Lit above 90%": 1.0
+    }
+   },
+   {
+    "name": "piA",
+    "levels": {
+     "Alternating current": 1.0,
+     "Direct current": 3.3
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 3.0,
+     "NS Naval Sheltered": 3.0,
+     "NU Naval Unsheltered": 4.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 4.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 6.0,
+     "ARW Airborne Rotary Winged": 5.0,
+     "SF Space Flight": 0.7,
+     "MF Missile Flight": 4.0,
+     "ML Missile Launch": 6.0,
+     "CL Cannon Launch": 27.0
+    }
+   }
+  ],
+  "id": "misc-lamp",
+  "name": "Lamp, incandescent",
+  "source": "MIL-HDBK-217F p. 20-1",
+  "base": 0.074
+ },
+ {
+  "factors": [
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 6.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 9.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 11.0,
+     "SF Space Flight": 0.8,
+     "MF Missile Flight": 7.0,
+     "ML Missile Launch": 15.0,
+     "CL Cannon Launch": 120.0
+    }
+   }
+  ],
+  "id": "misc-filter-ceramic-ferrite",
+  "name": "Electronic filter, non-tunable, ceramic-ferrite construction (MIL-F-15733)",
+  "source": "MIL-HDBK-217F p. 21-1",
+  "base": 0.022
+ },
+ {
+  "factors": [
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 6.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 9.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 11.0,
+     "SF Space Flight": 0.8,
+     "MF Missile Flight": 7.0,
+     "ML Missile Launch": 15.0,
+     "CL Cannon Launch": 120.0
+    }
+   }
+  ],
+  "id": "misc-filter-lc",
+  "name": "Electronic filter, non-tunable, discrete LC components (MIL-F-15733 or MIL-F-18327 composition 1)",
+  "source": "MIL-HDBK-217F p. 21-1",
+  "base": 0.12
+ },
+ {
+  "factors": [
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 6.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 9.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 13.0,
+     "ARW Airborne Rotary Winged": 11.0,
+     "SF Space Flight": 0.8,
+     "MF Missile Flight": 7.0,
+     "ML Missile Launch": 15.0,
+     "CL Cannon Launch": 120.0
+    }
+   }
+  ],
+  "id": "misc-filter-lc-crystal",
+  "name": "Electronic filter, non-tunable, discrete LC and crystal components (MIL-F-18327 composition 2)",
+  "source": "MIL-HDBK-217F p. 21-1",
+  "base": 0.27
+ },
+ {
+  "factors": [
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 8.0,
+     "NS Naval Sheltered": 5.0,
+     "NU Naval Unsheltered": 11.0,
+     "AIC Airborne Inhabited Cargo": 9.0,
+     "AIF Airborne Inhabited Fighter": 12.0,
+     "AUC Airborne Uninhabited Cargo": 15.0,
+     "AUF Airborne Uninhabited Fighter": 18.0,
+     "ARW Airborne Rotary Winged": 16.0,
+     "SF Space Flight": 0.9,
+     "MF Missile Flight": 10.0,
+     "ML Missile Launch": 21.0,
+     "CL Cannon Launch": 230.0
+    }
+   }
+  ],
+  "id": "misc-fuse",
+  "name": "Fuse",
+  "source": "MIL-HDBK-217F p. 22-1",
+  "base": 0.01
  }
 ]

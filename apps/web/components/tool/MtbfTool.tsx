@@ -21,13 +21,22 @@ const GROUPS: [string, string][] = [
   ["coil-", "Coils"],
   ["connector-", "Connectors"],
   ["relay-", "Relays"],
-  ["switch-", "Switches"],
+  ["switch-", "Switches and circuit breakers"],
+  ["transformer-", "Transformers"],
+  ["thyristor", "Thyristors"],
+  ["opto-", "Optoelectronics"],
+  ["socket-", "Sockets"],
+  ["board-", "Boards and their solder joints"],
+  ["joint-", "Other connections"],
+  ["misc-", "Crystals, filters, fuses, lamps"],
 ];
 
 const FACTOR_LABEL: Record<string, string> = {
   piQ: "Quality", piC: "Contacts", piL: "Load type", piCYC: "Cycling class", piF: "Construction and use",
   A1: "Programming cycles over life", piECC: "Error correction", piA: "Application", piK: "Mating cycles", piSR: "Series resistance",
-  C1: "Die complexity", C2: "Package", piS: "Stress",
+  C1: "Die complexity", C2: "Package", piS: "Stress", die: "Die type", piMFG: "Manufacturing process", piPT: "Package type",
+  LEOS: "ESD threshold", logic: "Logic chip", piU: "Use", piLC: "Lead type", alphaS: "Board material", alphaCC: "Package material",
+  CR: "Equipment type (temperature cycles)",
 };
 
 const ENVIRONMENTS = Object.keys(mtbf217Family("resistor-RL")!.factors.find((f) => f.name === "piE")!.levels!);
@@ -47,7 +56,9 @@ const optionsOf = (f: Mtbf217Factor) => Object.keys(f.levels ?? f.equations ?? {
 function startValue(f: Mtbf217Factor): string {
   if (f.equation?.kind === "arrhenius") return "40";
   if (f.equation?.max === 1) return "0.5";
-  const known: Record<string, string> = { C2: "16", piL: f.equations ? "0.5" : "2", piCYC: "1", life: "10000", B1size: "65536" };
+  if (f.equation?.kind === "exp-power") return "16";
+  const known: Record<string, string> = { C2: "16", piL: f.equations ? "0.5" : "2", piCYC: "1", life: "10000", B1size: "65536",
+    N1: "200", N2: "0", d: "200", h: "8", Trise: "10", years: "10", LBP: "100", freq: "10", volts: "12", area: "0.5", Xs: "1", chars: "4" };
   if (known[f.name]) return known[f.name];
   if (f.equation?.min) return String(f.equation.min);
   return "0.1";
@@ -56,7 +67,8 @@ function startValue(f: Mtbf217Factor): string {
 /** Unknown or commercial screening is the honest default; the handbook lists it last. */
 function startLevel(f: Mtbf217Factor): string {
   const o = optionsOf(f);
-  return f.name === "piQ" ? o[o.length - 1] : o[0];
+  const known: Record<string, string> = { piLC: "Gull wing", alphaS: "FR-4 multilayer board", CR: "Industrial", piMFG: "Non-QML or non-QPL" };
+  return known[f.name] ?? (f.name === "piQ" ? o[o.length - 1] : o[0]);
 }
 
 function newRow(key: number, family: string, ref: string, qty = "1"): Row {
@@ -74,6 +86,7 @@ const START = [
   newRow(2, "capacitor-CDR", "C1-C20", "20"),
   newRow(3, "resistor-RM", "R1-R30", "30"),
   newRow(4, "connector-rectangular", "J1"),
+  newRow(5, "board-smt", "PCB1"),
 ];
 
 const fmt = (v: number) => (v === 0 ? "0" : v >= 1e-3 && v < 1e7 ? String(Number(v.toPrecision(4))) : v.toExponential(3));
