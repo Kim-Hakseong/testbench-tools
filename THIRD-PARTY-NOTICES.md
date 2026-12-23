@@ -30,9 +30,24 @@ implemented as such; the surrounding explanation is ours and is MIT licensed.
 Where a value could not be traced to a primary source, it is recorded in `spec/`
 as blocked and is deliberately not implemented.
 
+## Access database reader
+
+`packages/engine/src/mdb.ts`, `mdbquery.ts` and `mdbexport.ts` are our own code.
+They were written with the help of these open descriptions of the format:
+
+- Jackcess — Copyright Health Market Science and James Ahlborn, Apache License
+  2.0 — for the layout of saved queries and calculated columns.
+- The HACKING notes of mdbtools for the page and table layout.
+
+Three sample databases under `packages/engine/vectors/mdb/` come from Jackcess
+and Jackcess Encrypt and are under the Apache License 2.0 (text and origin in
+that folder). They are used by tests only and are not part of the website.
+`apps/web/public/samples/sample-shop.accdb` is ours; its people, companies and
+orders are made up.
+
 ## Trademarks
 
-TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Microsoft Access, Excel, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not
