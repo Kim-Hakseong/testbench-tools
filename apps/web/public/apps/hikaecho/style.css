@@ -1,0 +1,49 @@
+:root{color-scheme:light dark;--bg:#fbfcfe;--fg:#1b2330;--soft:#4c596b;--line:#d3dbe7;--card:#fff;--tint:#eaf0fa;--accent:#24529c;--on:#fff;--bad:#b3261e;--red:#c23b2c}
+@media(prefers-color-scheme:dark){:root{--bg:#11161e;--fg:#e5eaf2;--soft:#a5b1c2;--line:#303b4b;--card:#19212c;--tint:#1d2a40;--accent:#93b7f5;--on:#10203b;--bad:#ff9a90;--red:#ff9a90}}
+*{box-sizing:border-box}
+body{font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif;margin:0;color:var(--fg);background:var(--bg);overflow-wrap:anywhere;line-break:strict}
+main{max-width:760px;margin:0 auto;padding:24px 20px 72px}
+nav.path{font-size:.85rem;color:var(--soft)}nav.path a{color:inherit}
+h1{font-size:1.75rem;line-height:1.4;margin:18px 0 10px}h2{font-size:1.28rem;line-height:1.5;margin:2.8rem 0 .6rem}h3{font-size:1.03rem;line-height:1.6;margin:1.6rem 0 .3rem}
+h1,h2,h3{word-break:auto-phrase}h1,h2{text-wrap:balance}
+p,ul,ol,dl{margin:.6rem 0}li{margin:.3rem 0}ul,ol{padding-left:1.5em}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.lead{font-size:1.08rem;color:var(--soft)}.small{font-size:.86rem;color:var(--soft);line-height:1.7}
+.src{font-size:.83rem;color:var(--soft)}
+.box{background:var(--tint);border-radius:12px;padding:14px 18px;margin:1.2rem 0}.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.app{display:flex;gap:16px;align-items:center;margin-top:18px}.app h1{margin:0}.app img{border-radius:21px;flex:none}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:4px 0 12px;margin:1.4rem 0;scroll-snap-type:x proximity}
+.shots img{width:232px;height:auto;flex:none;border-radius:16px;scroll-snap-align:start}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:.9rem 0;font-size:.94rem;line-height:1.6;overflow-wrap:break-word}
+.keep{white-space:nowrap}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{word-break:auto-phrase}thead th{background:var(--tint)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px;margin:1.2rem 0;font-size:.92rem;line-height:1.65}
+.bill h3{text-align:center;letter-spacing:.5em;margin:0 0 14px;font-size:1.2rem}.bill table{font-size:.88rem}.bill th,.bill td{padding:5px 7px}
+.bill th:not(.keep){white-space:normal}.bill .head{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}.bill .head p{margin:0}.bill .sum{font-size:1.15rem;font-weight:700}
+.no{display:inline-block;min-width:1.5em;line-height:1.5em;border-radius:1em;background:var(--red);color:var(--bg);font-size:.75rem;font-weight:700;text-align:center;margin:0 .2em}
+footer{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--soft);font-size:.88rem}
+
+/* calculator */
+fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}legend{font-weight:700;font-size:.92rem;padding:0;margin-bottom:4px}
+.pick{display:flex;flex-wrap:wrap;gap:6px 18px}.pick label{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+input,select,button{font:inherit;color:inherit}input[type=radio]{accent-color:var(--accent);width:18px;height:18px;margin:0}
+#lines{list-style:none;padding:0;margin:14px 0}
+#lines li{display:grid;grid-template:"date rate" "kind kind" "amount del" "err err"/3fr 2fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px}
+#lines label{display:block;font-size:.8rem;color:var(--soft);line-height:1.5}
+#lines input,#lines select{width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px}#lines select{font-size:.94rem;text-overflow:ellipsis}
+#lines [aria-invalid=true]{border-color:var(--bad)}
+.date{grid-area:date}.kind{grid-area:kind}.amount{grid-area:amount}.amount div{display:flex;gap:6px}.amount input{text-align:right;font-variant-numeric:tabular-nums}
+.sign{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.rate{grid-area:rate;align-self:end;line-height:44px;padding-left:4px;font-weight:700}.rate small{font-weight:400;color:var(--soft)}
+.del{grid-area:del;justify-self:end;align-self:end;min-height:44px;border:0;background:none;color:var(--soft);text-decoration:underline;white-space:nowrap;padding:0 4px;cursor:pointer}
+.err{grid-area:err;margin:0;color:var(--bad);font-size:.88rem}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.buttons button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer}
+.buttons .main{background:var(--accent);color:var(--on);font-weight:700}
+#result{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}#result h2{margin-top:0}
+#result td small{display:block;color:var(--soft);font-weight:400}#result .total th,#result .total td{font-weight:700;background:var(--tint)}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:700px){h1{font-size:2.05rem}
+#lines li{grid-template:"date kind amount rate del" "err err err err err"/140px minmax(0,1fr) 164px 44px 40px;row-gap:0}.err:not([hidden]){margin-top:8px}.rate small{display:none}}

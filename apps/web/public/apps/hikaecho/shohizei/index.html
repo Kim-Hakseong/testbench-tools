@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消費税計算ツール｜1%・8%・10%混在の請求書を自動計算（インボイスの端数処理）</title>
+<meta name="description" content="税率1%・8%・10%が混在する請求書の消費税を自動計算する無料ツール。日付と品目の種類に合わせて税率を選び、インボイスのルールどおり税率ごとに1回だけ端数処理します。税込・税抜に対応し、結果はコピーできます。">
+<link rel="canonical" href="https://testbench.tools/apps/hikaecho/shohizei/">
+<meta property="og:title" content="消費税計算ツール｜1%・8%・10%混在の請求書を自動計算（インボイスの端数処理）"><meta property="og:description" content="税率1%・8%・10%が混在する請求書の消費税を自動計算する無料ツール。日付と品目の種類に合わせて税率を選び、インボイスのルールどおり税率ごとに1回だけ端数処理します。税込・税抜に対応し、結果はコピーできます。"><meta property="og:type" content="website"><meta property="og:url" content="https://testbench.tools/apps/hikaecho/shohizei/"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="ひかえ帳">
+<meta property="og:image" content="https://testbench.tools/apps/hikaecho/og-calc.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/apps/hikaecho/icon.png"><link rel="apple-touch-icon" href="/apps/hikaecho/icon.png"><link rel="stylesheet" href="/apps/hikaecho/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"消費税 1%・8%・10%混在の自動計算ツール","url":"https://testbench.tools/apps/hikaecho/shohizei/","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"インボイスの端数処理は、切り捨てでなければいけませんか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。切り上げ、切り捨て、四捨五入のどれを使うかは任意です。1枚の適格請求書につき、税率ごとに1回だけ処理します。"}},{"@type":"Question","name":"消費税額が0円になったときは、どう書きますか？","acceptedAnswer":{"@type":"Answer","text":"「0円」と書きます。たとえば税率1%で税抜88円の商品だけのときは、0.88円を切り捨てて0円です。"}},{"@type":"Question","name":"税抜の金額と税込の金額が混ざっています","acceptedAnswer":{"@type":"Answer","text":"どちらかにそろえてから入力してください。適格請求書では、税抜か税込のいずれかに統一して税率ごとに合計し、それをもとに消費税額を計算するのが原則です。"}},{"@type":"Question","name":"送料は何%で計算しますか？","acceptedAnswer":{"@type":"Answer","text":"食品を送る場合でも、別に受け取る送料は10%です。「送料込み」の商品のように送料を別に請求しないときは、商品の税率になります。"}},{"@type":"Question","name":"非課税の取引や立替金も入れられますか？","acceptedAnswer":{"@type":"Answer","text":"このツールは、消費税がかかる取引だけを計算します。非課税の取引や課税対象外の金額は入れず、請求書では別に書いてください。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ひかえ帳","item":"https://testbench.tools/apps/hikaecho/"},{"@type":"ListItem","position":2,"name":"消費税の計算ツール","item":"https://testbench.tools/apps/hikaecho/shohizei/"}]}</script>
+</head><body><main>
+<nav class="path" aria-label="現在の位置"><a href="/apps/hikaecho/">ひかえ帳</a> › 消費税の計算ツール</nav>
+<h1>消費税 1%・8%・10%混在の自動計算ツール</h1>
+<p class="lead">日付と種類に合わせて税率を選び、税率ごとの対象金額と消費税額を計算します。端数処理は、インボイスのルールどおり税率ごとに1回です。</p>
+<p class="small">計算はブラウザーの中だけで行います。入力した内容は送信も保存もしません。</p>
+<noscript><p class="box">このツールを使うには、JavaScriptを有効にしてください。</p></noscript>
+<form id="calc" autocomplete="off">
+<fieldset><legend>入力する金額</legend><div class="pick"><label><input type="radio" name="mode" value="ex" checked>税抜</label><label><input type="radio" name="mode" value="in">税込</label></div></fieldset>
+<fieldset><legend>1円未満の端数</legend><div class="pick"><label><input type="radio" name="round" value="down" checked>切り捨て</label><label><input type="radio" name="round" value="half">四捨五入</label><label><input type="radio" name="round" value="up">切り上げ</label></div></fieldset>
+<h2 id="lines-title">明細</h2>
+<p class="small">日付は、商品を引き渡した日（サービスは提供した日）です。返品や値引きは「±」でマイナスにし、日付には元の取引の日を入れてください。</p>
+<ol id="lines" aria-labelledby="lines-title"></ol>
+<div class="buttons"><button type="button" class="main" id="add">明細を追加</button><button type="button" id="sample">記入例を入れる</button><button type="button" id="clear">すべて消す</button></div>
+</form>
+<section id="result" aria-labelledby="result-title"><h2 id="result-title">請求書に書く金額</h2><div id="out"><p>金額を入れると、ここに結果が出ます。</p></div>
+<div class="buttons" id="copy" hidden><button type="button" class="main" id="copy-text">文章でコピー</button><button type="button" id="copy-table">表でコピー（Excelなど）</button></div>
+<p class="hidden" role="status" id="status"></p></section>
+
+<h2>税率の選び方</h2>
+<div class="wide"><table><thead><tr><th scope="col">種類</th><th scope="col">2027年3月31日まで</th><th scope="col">2027年4月1日〜2029年3月31日</th><th scope="col">2029年4月1日から</th></tr></thead><tbody>
+<tr><th scope="row">飲食料品（持ち帰り・配達を含む）</th><td>8%</td><td><strong>1%</strong></td><td>8%</td></tr>
+<tr><th scope="row">経過措置の対象になる飲食料品</th><td>8%</td><td>8%</td><td>8%</td></tr>
+<tr><th scope="row">新聞の定期購読（週2回以上発行）</th><td>8%</td><td>8%</td><td>8%</td></tr>
+<tr><th scope="row">酒類、店内飲食、ケータリング、その他</th><td>10%</td><td>10%</td><td>10%</td></tr></tbody></table></div>
+<p class="src">出典：<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=7">引下げQ&amp;A 問1-1</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=11">引下げQ&amp;A 問1-6</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=14">引下げQ&amp;A 問1-8</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6102.htm">国税庁タックスアンサー No.6102</a></p>
+<p>経過措置の対象は、2027年1月1日より前に結んだ定期供給契約や、同じ日より前に条件を示した通信販売などのうち、要件を満たすものだけです。くわしくは<a href="/apps/hikaecho/1percent/#keika">経過措置の説明</a>をご覧ください。</p>
+
+<h2>計算方法</h2>
+<ol>
+<li>明細の金額を、税率ごとに合計します。</li>
+<li>消費税額を出します。税抜なら「合計 × 税率」です。税込なら、10%は「合計 × 10 ÷ 110」、8%は「合計 × 8 ÷ 108」、1%は「合計 × 1 ÷ 101」です。</li>
+<li>1円未満の端数を、税率ごとに1回だけ処理します。明細ごとに端数処理した税額を足すことは、適格請求書では認められていません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">インボイスQ&amp;A 問57</a>）</span></li>
+</ol>
+<p>たとえば税抜333円の商品3点（8%）は、合計999円 × 8% = 79.92円なので、切り捨てで79円です。1点ずつ26円に切り捨てて足した78円は、書いてはいけない金額です。</p>
+
+<section class="faq"><h2>よくある質問</h2>
+<h3>インボイスの端数処理は、切り捨てでなければいけませんか？</h3>
+<p>いいえ。切り上げ、切り捨て、四捨五入のどれを使うかは任意です。1枚の適格請求書につき、税率ごとに1回だけ処理します。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/57.pdf">インボイスQ&amp;A 問57</a>）</span></p>
+<h3>消費税額が0円になったときは、どう書きますか？</h3>
+<p>「0円」と書きます。たとえば税率1%で税抜88円の商品だけのときは、0.88円を切り捨てて0円です。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=19">引下げQ&amp;A 問2-4</a>）</span></p>
+<h3>税抜の金額と税込の金額が混ざっています</h3>
+<p>どちらかにそろえてから入力してください。適格請求書では、税抜か税込のいずれかに統一して税率ごとに合計し、それをもとに消費税額を計算するのが原則です。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/59.pdf">インボイスQ&amp;A 問59</a>）</span></p>
+<h3>送料は何%で計算しますか？</h3>
+<p>食品を送る場合でも、別に受け取る送料は10%です。「送料込み」の商品のように送料を別に請求しないときは、商品の税率になります。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/qa/03-01.pdf#page=40">個別事例編 問39</a>）</span></p>
+<h3>非課税の取引や立替金も入れられますか？</h3>
+<p>このツールは、消費税がかかる取引だけを計算します。非課税の取引や課税対象外の金額は入れず、請求書では別に書いてください。</p>
+</section>
+
+<h2>出典とご注意</h2>
+<p class="small">出典はすべて国税庁の資料です。「引下げQ&amp;A」は「飲食料品に係る2年間の消費税率引下げに関するQ&amp;A」（令和8年12月改訂）、「インボイスQ&amp;A」は「適格請求書等保存方式に関するQ&amp;A」、「個別事例編」は「消費税の軽減税率制度に関するQ&amp;A（個別事例編）」を指します。</p>
+<p class="small">一般的な情報をもとにした計算ツールで、税務上の助言ではありません。個別の判断は、税務署または税理士にご確認ください。国税庁の資料は2026年12月23日に確認しました。2019年10月1日より前の取引には使えません。</p>
+<p>請求書そのものをiPhoneやiPadで作りたい方に向けて、同じ計算をするアプリ<a href="/apps/hikaecho/">「ひかえ帳」</a>を開発しています。</p>
+<footer><p><a href="/apps/hikaecho/">ひかえ帳（アプリの紹介・お問い合わせ）</a> ・ <a href="/apps/hikaecho/1percent/">消費税1%の請求書の書き方</a> ・ <a href="/apps/hikaecho/privacy/">プライバシーポリシー</a></p><p>ひかえ帳は TECHSENSE が開発しています。iPhone、iPad、App Store は Apple Inc. の商標です。</p></footer>
+</main><script type="module" src="/apps/hikaecho/shohizei/page.js"></script></body></html>

@@ -67,6 +67,7 @@ const extras = {
   "__hub": "apps/web/app/(en)/page.tsx",
   "__notes": "apps/web/content/notes.ts",
   "__apps": "apps/web/content/links.json",
+  "__hikaecho": "apps/web/public/apps/hikaecho",
 };
 for (const [key, path] of Object.entries(extras)) {
   if (!existsSync(path)) continue;
