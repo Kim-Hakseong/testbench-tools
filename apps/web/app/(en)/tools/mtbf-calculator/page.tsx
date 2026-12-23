@@ -28,7 +28,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "What is not included?",
-    a: "Memories, CMOS above 60,000 gates, hybrids, RF and optoelectronic semiconductors, thyristors, transformers, relays, switches, sockets, and the printed board with its solder connections. The total covers only the parts you list, so treat it as a lower bound for the failure rate of the whole assembly.",
+    a: "Memories above 1M bits, CMOS above 60,000 gates, hybrids, RF and optoelectronic semiconductors, thyristors, transformers, circuit breakers, motors, sockets, and the printed board with its solder connections. The total covers only the parts you list, so treat it as a lower bound for the failure rate of the whole assembly.",
   },
   {
     q: "Is an MTBF of 100,000 hours a promise that a unit lasts 11 years?",

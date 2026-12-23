@@ -696,6 +696,876 @@
  {
   "factors": [
    {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.00065,
+     "Above 16K to 64K bits": 0.0013,
+     "Above 64K to 256K bits": 0.0026,
+     "Above 256K to 1M bits": 0.0052
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-mos-rom",
+  "name": "Memory, MOS ROM",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.00085,
+     "Above 16K to 64K bits": 0.0017,
+     "Above 64K to 256K bits": 0.0034,
+     "Above 256K to 1M bits": 0.0068
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-mos-prom",
+  "name": "Memory, MOS PROM or UVEPROM",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.00085,
+     "Above 16K to 64K bits": 0.0017,
+     "Above 64K to 256K bits": 0.0034,
+     "Above 256K to 1M bits": 0.0068
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "A1",
+    "levels": {
+     "Up to 100 programming cycles": 0.0007,
+     "Above 100 to 200": 0.0014,
+     "Above 200 to 500": 0.0034,
+     "Above 500 to 1K": 0.0068,
+     "Above 1K to 3K": 0.02,
+     "Above 3K to 7K": 0.049,
+     "Above 7K to 15K": 0.1,
+     "Above 15K to 20K": 0.14,
+     "Above 20K to 30K": 0.2,
+     "Above 30K to 100K": 0.68,
+     "Above 100K to 200K": 1.3,
+     "Above 200K to 400K": 2.7,
+     "Above 400K to 500K": 3.4
+    }
+   },
+   {
+    "name": "life",
+    "input": "system lifetime in operating hours (A1 assumes 10000)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 10000.0,
+     "n": 1.0
+    }
+   },
+   {
+    "name": "B1size",
+    "input": "memory size in bits (1K = 1024)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "div": 16000.0,
+     "n": 0.5,
+     "max": 1048576.0
+    }
+   },
+   {
+    "name": "B1temp",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1740.7450388766392,
+     "tref": 333.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "piECC",
+    "levels": {
+     "No on-chip ECC": 1.0,
+     "On-chip Hamming code": 0.72,
+     "Two-needs-one redundant cell": 0.68
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-eeprom",
+  "name": "Memory, EEPROM or Flash, Flotox (also when the type is unknown)",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ],
+   [
+    "A1",
+    "life",
+    "B1size",
+    "B1temp",
+    "piECC"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.0013,
+     "Above 16K to 64K bits": 0.0025,
+     "Above 64K to 256K bits": 0.005,
+     "Above 256K to 1M bits": 0.01
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-dram",
+  "name": "Memory, DRAM",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.0078,
+     "Above 16K to 64K bits": 0.016,
+     "Above 64K to 256K bits": 0.031,
+     "Above 256K to 1M bits": 0.062
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-mos-sram",
+  "name": "Memory, SRAM, MOS or BiMOS",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.0094,
+     "Above 16K to 64K bits": 0.019,
+     "Above 64K to 256K bits": 0.038,
+     "Above 256K to 1M bits": 0.075
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-bipolar-rom",
+  "name": "Memory, bipolar ROM or PROM",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
+    "name": "C1",
+    "levels": {
+     "Up to 16K bits": 0.0052,
+     "Above 16K to 64K bits": 0.011,
+     "Above 64K to 256K bits": 0.021,
+     "Above 256K to 1M bits": 0.042
+    }
+   },
+   {
+    "name": "piT",
+    "input": "worst-case junction temperature TJ in deg C (TJ = TC + P * thetaJC)",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 0.1,
+     "b": 6962.980155506557,
+     "tref": 298.0,
+     "max": 175.0
+    }
+   },
+   {
+    "name": "C2",
+    "input": "number of functional pins",
+    "equations": {
+     "Nonhermetic DIP PGA SMT": {
+      "kind": "power",
+      "a": 0.00036,
+      "n": 1.08
+     },
+     "Hermetic DIP solder or weld seal PGA SMT": {
+      "kind": "power",
+      "a": 0.00028,
+      "n": 1.08
+     },
+     "Hermetic DIP glass seal": {
+      "kind": "power",
+      "a": 9e-05,
+      "n": 1.51
+     },
+     "Hermetic flatpack axial leads": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 1.82
+     },
+     "Hermetic can": {
+      "kind": "power",
+      "a": 3e-05,
+      "n": 2.01
+     }
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 0.5,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 4.0,
+     "NS Naval Sheltered": 4.0,
+     "NU Naval Unsheltered": 6.0,
+     "AIC Airborne Inhabited Cargo": 4.0,
+     "AIF Airborne Inhabited Fighter": 5.0,
+     "AUC Airborne Uninhabited Cargo": 5.0,
+     "AUF Airborne Uninhabited Fighter": 8.0,
+     "ARW Airborne Rotary Winged": 8.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 5.0,
+     "ML Missile Launch": 12.0,
+     "CL Cannon Launch": 220.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "Class S": 0.25,
+     "Class B": 1.0,
+     "Class B-1": 2.0,
+     "Screened groups 1 and 3 B-level (80 points)": 3.0875,
+     "Other commercial or unknown": 10.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "years the generic device type has been in production",
+    "equation": {
+     "kind": "exp",
+     "a": 2.106083,
+     "b": -0.35,
+     "low": [
+      0.1,
+      2.0
+     ],
+     "high": [
+      2.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "id": "memory-bipolar-sram",
+  "name": "Memory, bipolar SRAM",
+  "source": "MIL-HDBK-217F Notice 2 p. 5-4 to 5-6; Notice 1 p. 5-13 (piT); 217F p. 5-14 (C2) and p. 5-15 to 5-16 (piE piQ piL)",
+  "base": 1.0,
+  "sum": [
+   [
+    "C1",
+    "piT"
+   ],
+   [
+    "C2",
+    "piE"
+   ]
+  ]
+ },
+ {
+  "factors": [
+   {
     "name": "piT",
     "input": "junction temperature TJ in deg C",
     "equation": {
@@ -5736,5 +6606,1247 @@
   "name": "Connector, triaxial, mated pair",
   "source": "MIL-HDBK-217F Notice 2 p. 15-1 to 15-2",
   "base": 0.0036
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 2204.94371591041,
+     "tref": 298.0,
+     "max": 85.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "SPST": 1.0,
+     "DPST": 1.5,
+     "SPDT": 1.75,
+     "3PST": 2.0,
+     "4PST": 2.5,
+     "DPDT": 3.0,
+     "3PDT": 4.25,
+     "4PDT": 5.5,
+     "6PDT": 8.0
+    }
+   },
+   {
+    "name": "piCYC",
+    "input": "cycles per hour",
+    "equations": {
+     "MIL-SPEC": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 10.0,
+      "n": 1.0,
+      "low": [
+       1.0,
+       0.1
+      ]
+     },
+     "Commercial up to 1000 cycles per hour": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 10.0,
+      "n": 1.0,
+      "low": [
+       10.0,
+       1.0
+      ],
+      "max": 1000.0
+     },
+     "Commercial above 1000 cycles per hour": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 100.0,
+      "n": 2.0,
+      "min": 1000.0
+     }
+    }
+   },
+   {
+    "name": "piF",
+    "levels": {
+     "Signal current - dry circuit - Armature long": 4.0,
+     "Signal current - dry circuit - Dry reed": 6.0,
+     "Signal current - dry circuit - Mercury wetted": 1.0,
+     "Signal current - dry circuit - Magnetic latching": 4.0,
+     "Signal current - dry circuit - Balanced armature": 7.0,
+     "Signal current - dry circuit - Solenoid": 7.0,
+     "0-5 A general purpose - Armature long": 3.0,
+     "0-5 A general purpose - Balanced armature": 5.0,
+     "0-5 A general purpose - Solenoid": 6.0,
+     "0-5 A sensitive 0-100 mW - Armature long and short": 5.0,
+     "0-5 A sensitive 0-100 mW - Mercury wetted": 2.0,
+     "0-5 A sensitive 0-100 mW - Magnetic latching": 6.0,
+     "0-5 A sensitive 0-100 mW - Meter movement": 100.0,
+     "0-5 A sensitive 0-100 mW - Balanced armature": 10.0,
+     "0-5 A polarized - Armature short": 10.0,
+     "0-5 A polarized - Meter movement": 100.0,
+     "0-5 A vibrating reed - Dry reed": 6.0,
+     "0-5 A vibrating reed - Mercury wetted": 1.0,
+     "0-5 A high speed - Armature balanced and short": 25.0,
+     "0-5 A high speed - Dry reed": 6.0,
+     "0-5 A thermal time delay - Bimetal": 10.0,
+     "0-5 A electronic time delay - Non-thermal": 9.0,
+     "0-5 A latching magnetic - Dry reed": 10.0,
+     "0-5 A latching magnetic - Mercury wetted": 5.0,
+     "0-5 A latching magnetic - Balanced armature": 5.0,
+     "5-20 A high voltage - Vacuum glass": 20.0,
+     "5-20 A high voltage - Vacuum ceramic": 5.0,
+     "5-20 A medium power - Armature long and short": 3.0,
+     "5-20 A medium power - Mercury wetted": 1.0,
+     "5-20 A medium power - Magnetic latching": 2.0,
+     "5-20 A medium power - Mechanical latching": 3.0,
+     "5-20 A medium power - Balanced armature": 2.0,
+     "5-20 A medium power - Solenoid": 2.0,
+     "25-600 A contactor - Armature short": 7.0,
+     "25-600 A contactor - Mechanical latching": 12.0,
+     "25-600 A contactor - Balanced armature": 10.0,
+     "25-600 A contactor - Solenoid": 5.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "R": 0.1,
+     "P": 0.3,
+     "X": 0.45,
+     "U": 0.6,
+     "M": 1.0,
+     "L": 1.5,
+     "MIL-SPEC non-est. rel.": 1.5,
+     "Commercial": 2.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 15.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 27.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 66.0
+    }
+   }
+  ],
+  "id": "relay-mechanical-85C",
+  "name": "Relay, mechanical, rated 85 C",
+  "source": "MIL-HDBK-217F Notice 2 p. 13-1 to 13-2",
+  "base": 0.0059
+ },
+ {
+  "factors": [
+   {
+    "name": "piT",
+    "input": "ambient temperature in deg C",
+    "equation": {
+     "kind": "arrhenius",
+     "a": 1.0,
+     "b": 1972.8443773935246,
+     "tref": 298.0,
+     "max": 125.0
+    }
+   },
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piC",
+    "levels": {
+     "SPST": 1.0,
+     "DPST": 1.5,
+     "SPDT": 1.75,
+     "3PST": 2.0,
+     "4PST": 2.5,
+     "DPDT": 3.0,
+     "3PDT": 4.25,
+     "4PDT": 5.5,
+     "6PDT": 8.0
+    }
+   },
+   {
+    "name": "piCYC",
+    "input": "cycles per hour",
+    "equations": {
+     "MIL-SPEC": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 10.0,
+      "n": 1.0,
+      "low": [
+       1.0,
+       0.1
+      ]
+     },
+     "Commercial up to 1000 cycles per hour": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 10.0,
+      "n": 1.0,
+      "low": [
+       10.0,
+       1.0
+      ],
+      "max": 1000.0
+     },
+     "Commercial above 1000 cycles per hour": {
+      "kind": "power",
+      "a": 1.0,
+      "div": 100.0,
+      "n": 2.0,
+      "min": 1000.0
+     }
+    }
+   },
+   {
+    "name": "piF",
+    "levels": {
+     "Signal current - dry circuit - Armature long": 4.0,
+     "Signal current - dry circuit - Dry reed": 6.0,
+     "Signal current - dry circuit - Mercury wetted": 1.0,
+     "Signal current - dry circuit - Magnetic latching": 4.0,
+     "Signal current - dry circuit - Balanced armature": 7.0,
+     "Signal current - dry circuit - Solenoid": 7.0,
+     "0-5 A general purpose - Armature long": 3.0,
+     "0-5 A general purpose - Balanced armature": 5.0,
+     "0-5 A general purpose - Solenoid": 6.0,
+     "0-5 A sensitive 0-100 mW - Armature long and short": 5.0,
+     "0-5 A sensitive 0-100 mW - Mercury wetted": 2.0,
+     "0-5 A sensitive 0-100 mW - Magnetic latching": 6.0,
+     "0-5 A sensitive 0-100 mW - Meter movement": 100.0,
+     "0-5 A sensitive 0-100 mW - Balanced armature": 10.0,
+     "0-5 A polarized - Armature short": 10.0,
+     "0-5 A polarized - Meter movement": 100.0,
+     "0-5 A vibrating reed - Dry reed": 6.0,
+     "0-5 A vibrating reed - Mercury wetted": 1.0,
+     "0-5 A high speed - Armature balanced and short": 25.0,
+     "0-5 A high speed - Dry reed": 6.0,
+     "0-5 A thermal time delay - Bimetal": 10.0,
+     "0-5 A electronic time delay - Non-thermal": 9.0,
+     "0-5 A latching magnetic - Dry reed": 10.0,
+     "0-5 A latching magnetic - Mercury wetted": 5.0,
+     "0-5 A latching magnetic - Balanced armature": 5.0,
+     "5-20 A high voltage - Vacuum glass": 20.0,
+     "5-20 A high voltage - Vacuum ceramic": 5.0,
+     "5-20 A medium power - Armature long and short": 3.0,
+     "5-20 A medium power - Mercury wetted": 1.0,
+     "5-20 A medium power - Magnetic latching": 2.0,
+     "5-20 A medium power - Mechanical latching": 3.0,
+     "5-20 A medium power - Balanced armature": 2.0,
+     "5-20 A medium power - Solenoid": 2.0,
+     "25-600 A contactor - Armature short": 7.0,
+     "25-600 A contactor - Mechanical latching": 12.0,
+     "25-600 A contactor - Balanced armature": 10.0,
+     "25-600 A contactor - Solenoid": 5.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "R": 0.1,
+     "P": 0.3,
+     "X": 0.45,
+     "U": 0.6,
+     "M": 1.0,
+     "L": 1.5,
+     "MIL-SPEC non-est. rel.": 1.5,
+     "Commercial": 2.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 2.0,
+     "GM Ground Mobile": 15.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 27.0,
+     "AIC Airborne Inhabited Cargo": 7.0,
+     "AIF Airborne Inhabited Fighter": 9.0,
+     "AUC Airborne Uninhabited Cargo": 11.0,
+     "AUF Airborne Uninhabited Fighter": 12.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 66.0
+    }
+   }
+  ],
+  "id": "relay-mechanical-125C",
+  "name": "Relay, mechanical, rated 125 C",
+  "source": "MIL-HDBK-217F Notice 2 p. 13-1 to 13-2",
+  "base": 0.0059
+ },
+ {
+  "factors": [
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Commercial": 1.9
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 12.0,
+     "NS Naval Sheltered": 6.0,
+     "NU Naval Unsheltered": 17.0,
+     "AIC Airborne Inhabited Cargo": 12.0,
+     "AIF Airborne Inhabited Fighter": 19.0,
+     "AUC Airborne Uninhabited Cargo": 21.0,
+     "AUF Airborne Uninhabited Fighter": 32.0,
+     "ARW Airborne Rotary Winged": 23.0,
+     "SF Space Flight": 0.4,
+     "MF Missile Flight": 12.0,
+     "ML Missile Launch": 33.0,
+     "CL Cannon Launch": 590.0
+    }
+   }
+  ],
+  "id": "relay-solid-state",
+  "name": "Relay, solid state, solid state time delay or hybrid (default model)",
+  "source": "MIL-HDBK-217F Notice 2 p. 13-3",
+  "base": 0.029
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-centrifugal",
+  "name": "Switch, centrifugal",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 3.4
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-dip",
+  "name": "Switch, dual-in-line package",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.00012
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-limit",
+  "name": "Switch, limit",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 4.3
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-liquid-level",
+  "name": "Switch, liquid level",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 2.3
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-microwave",
+  "name": "Switch, microwave (waveguide)",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 1.7
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-pressure",
+  "name": "Switch, pressure",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 2.8
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piC",
+    "input": "number of contacts NC (SPST 1, SPDT 2, DPDT 4)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.33,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-pushbutton",
+  "name": "Switch, pushbutton",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.1
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-reed",
+  "name": "Switch, reed",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.001
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-rocker",
+  "name": "Switch, rocker",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.023
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-rotary",
+  "name": "Switch, rotary",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.11
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-sensitive",
+  "name": "Switch, sensitive",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.49
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-thermal",
+  "name": "Switch, thermal",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.031
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-thumbwheel",
+  "name": "Switch, thumbwheel",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.18
+ },
+ {
+  "factors": [
+   {
+    "name": "piL",
+    "input": "load stress ratio (operating current / rated resistive current)",
+    "equations": {
+     "Resistive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.8,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Inductive load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.4,
+      "n": 2.0,
+      "max": 1.0
+     },
+     "Lamp load": {
+      "kind": "exp-power",
+      "a": 1.0,
+      "div": 0.2,
+      "n": 2.0,
+      "max": 1.0
+     }
+    }
+   },
+   {
+    "name": "piC",
+    "input": "number of contacts NC (SPST 1, SPDT 2, DPDT 4)",
+    "equation": {
+     "kind": "power",
+     "a": 1.0,
+     "n": 0.33,
+     "min": 1.0
+    }
+   },
+   {
+    "name": "piQ",
+    "levels": {
+     "MIL-SPEC": 1.0,
+     "Lower": 2.0
+    }
+   },
+   {
+    "name": "piE",
+    "levels": {
+     "GB Ground Benign": 1.0,
+     "GF Ground Fixed": 3.0,
+     "GM Ground Mobile": 18.0,
+     "NS Naval Sheltered": 8.0,
+     "NU Naval Unsheltered": 29.0,
+     "AIC Airborne Inhabited Cargo": 10.0,
+     "AIF Airborne Inhabited Fighter": 18.0,
+     "AUC Airborne Uninhabited Cargo": 13.0,
+     "AUF Airborne Uninhabited Fighter": 22.0,
+     "ARW Airborne Rotary Winged": 46.0,
+     "SF Space Flight": 0.5,
+     "MF Missile Flight": 25.0,
+     "ML Missile Launch": 67.0,
+     "CL Cannon Launch": 1200.0
+    }
+   }
+  ],
+  "id": "switch-toggle",
+  "name": "Switch, toggle",
+  "source": "MIL-HDBK-217F Notice 2 p. 14-1 to 14-2",
+  "base": 0.1
  }
 ]
