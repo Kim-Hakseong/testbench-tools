@@ -182,7 +182,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["tdms-to-csv", "csv-waveform-plotter", "hex-file-viewer"]} />
+        <RelatedTools slugs={["tdms-to-csv", "csv-waveform-plotter", "mf4-viewer"]} />
       </ToolShell>
     </>
   );
