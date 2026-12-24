@@ -344,9 +344,11 @@ export class Zip {
   file(name: string, limit: number): Unpacked | null {
     const e = this.index.get(name);
     if (!e) return null;
-    if (e.method === 0) return { bytes: this.raw(e).subarray(0, limit), complete: (e.size === 0 || e.size === e.end - e.start) && e.end - e.start <= limit };
-    if (e.method !== 8) return null;
-    const u = inflate(this.raw(e), e.size, limit);
+    if (e.method !== 0 && e.method !== 8) return null;
+    const raw = this.raw(e);
+    const u = e.method === 8
+      ? inflate(raw, e.size, limit)
+      : { bytes: raw.subarray(0, limit), complete: (e.size === 0 || e.size === raw.length) && raw.length <= limit };
     if (u.complete && e.crc !== 0 && crc32(u.bytes) !== e.crc) u.complete = false;
     return u;
   }

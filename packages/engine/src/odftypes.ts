@@ -43,12 +43,13 @@ const NOTES = {
   "sheet-too-much": "This file has more cells than a browser can hold. The rest is missing.",
   "pictures": "{n} pictures or objects cannot be shown here ({kinds}). A box marks their place.",
   "linked": "{n} pictures lie on the web and were not loaded.",
+  "rules": "Colours that a rule sets (conditional formatting) are not shown. The values are complete.",
   "macros": "This file holds macros. They were not run.",
 } as const;
 
 export type OdfNoteCode = keyof typeof NOTES;
 
-const INFO = new Set<OdfNoteCode>(["pictures", "linked", "macros"]);
+const INFO = new Set<OdfNoteCode>(["pictures", "linked", "rules", "macros"]);
 
 export function addNote(notes: OdfNote[], code: OdfNoteCode, params: Params = {}): void {
   if (notes.some((n) => n.code === code && n.params.name === params.name)) return;
