@@ -36,10 +36,10 @@ export function toolJsonLd(opts: {
   description: string;
   slug: string;
   faqs: FaqItem[];
-  locale?: "en" | "ko";
+  locale?: "en" | "ko" | "de";
+  category?: string;
 }): object[] {
-  const url =
-    opts.locale === "ko" ? `${SITE}/ko/tools/${opts.slug}/` : `${SITE}/tools/${opts.slug}/`;
+  const url = `${SITE}${LOCALE_PREFIX[opts.locale ?? "en"]}tools/${opts.slug}/`;
   // `@id` and `mainEntityOfPage` state, in the structured data itself, which URL
   // this content belongs to. Added 2026-08-24: three tool pages had been assigned
   // a scraper's domain as their Google-selected canonical, so every self-reference
@@ -55,7 +55,7 @@ export function toolJsonLd(opts: {
       url,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       publisher: { "@type": "Organization", name: "TestBench.tools", url: SITE },
-      applicationCategory: "DeveloperApplication",
+      applicationCategory: opts.category ?? "DeveloperApplication",
       operatingSystem: "Any (web browser)",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },

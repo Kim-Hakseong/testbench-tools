@@ -18,3 +18,7 @@ AUTOPILOT.md
 telemetry/
 scripts/autopilot-run.sh
 scripts/autopilot-monthly.sh
+
+# Test mails of the private app repository — kept locally, not published
+packages/engine/vectors/mail/
+packages/engine/vectors/mail.json

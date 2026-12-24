@@ -45,6 +45,15 @@ that folder). They are used by tests only and are not part of the website.
 `apps/web/public/samples/sample-shop.accdb` is ours; its people, companies and
 orders are made up.
 
+## Mail reader
+
+`packages/engine/src/mail*.ts` is our own code. It was written after the reader
+of our iPhone app MSG/EML Viewer and from the published formats: Microsoft's
+Open Specifications [MS-OXTNEF], [MS-CFB], [MS-OXMSG], [MS-OXRTFCP] and
+[MS-OXRTFEX], and the RFCs for internet mail and S/MIME.
+`apps/web/public/samples/sample-winmail.dat` is ours; its people, companies and
+orders are made up.
+
 ## GS1 application identifiers
 
 `packages/engine/src/gs1table.ts` is made from the GS1 Barcode Syntax
@@ -55,7 +64,7 @@ GS1 AISBL; this site is not affiliated with GS1.
 
 ## Trademarks
 
-Microsoft Access, Excel, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Microsoft Access, Excel, Outlook, Exchange, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not

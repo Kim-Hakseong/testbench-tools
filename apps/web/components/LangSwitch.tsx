@@ -11,14 +11,17 @@ import {
   type SiteLocale,
 } from "@/content/i18n";
 
-// Tool and Noctra paths that also exist under /ko/
-const KO_PATHS = new Set<string>([
-  ...TOOLS.filter((t) => t.locale !== "en" && t.status === "live").map(
-    (t) => `/tools/${t.slug}/`,
-  ),
-  noctraPath("en"),
-  ...NOCTRA_WAITLIST.map((p) => noctraPath("en", p.slug)),
-]);
+// Tool and Noctra paths that also exist under /ko/, and tool paths under /de/
+const PATHS = {
+  ko: new Set<string>([
+    ...TOOLS.filter((t) => t.locale !== "en" && t.status === "live").map(
+      (t) => `/tools/${t.slug}/`,
+    ),
+    noctraPath("en"),
+    ...NOCTRA_WAITLIST.map((p) => noctraPath("en", p.slug)),
+  ]),
+  de: new Set<string>(TOOLS.filter((t) => t.deName).map((t) => `/tools/${t.slug}/`)),
+};
 
 /**
  * Language selector. Remembers the choice (localStorage "lang") so the
@@ -51,7 +54,7 @@ export function LangSwitch({ current }: { current: SiteLocale }) {
       }
     }
     if (!base.endsWith("/")) base += "/";
-    router.push(localizedPath(next, base, KO_PATHS));
+    router.push(localizedPath(next, base, PATHS));
   }
 
   return (

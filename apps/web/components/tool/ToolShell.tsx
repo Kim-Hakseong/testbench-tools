@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CARD_DESC, CATEGORY_NAMES } from "@/content/i18n";
 import { CATEGORIES, TOOLS } from "@/content/tools-meta";
 import { CATEGORY_ACCENT, CATEGORY_GLOW } from "@/lib/category-style";
 import { UsageBeacon } from "@/components/tool/UsageBeacon";
@@ -6,7 +7,7 @@ import { AppCard } from "./AppCard";
 import { CustomBuildCta } from "./CustomBuildCta";
 import { NextStep } from "./NextStep";
 
-type ShellLocale = "en" | "ko";
+type ShellLocale = "en" | "ko" | "de";
 
 /**
  * Common tool-page frame (DESIGN §6 anatomy):
@@ -26,8 +27,9 @@ export function ToolShell({
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
   const category = CATEGORIES.find((c) => c.id === tool.category)!;
   const ko = locale === "ko";
-  const name = ko ? tool.koName ?? tool.name : tool.name;
-  const description = ko ? tool.koDescription ?? tool.description : tool.description;
+  const de = locale === "de";
+  const name = (ko ? tool.koName : de ? tool.deName : undefined) ?? tool.name;
+  const description = (ko ? tool.koDescription : de ? tool.deDescription : undefined) ?? tool.description;
 
   return (
     <article
@@ -36,12 +38,12 @@ export function ToolShell({
     >
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-mute">
-          <Link href={ko ? "/ko/" : "/"} className="transition-colors hover:text-body">
+          <Link href={ko ? "/ko/" : de ? "/de/" : "/"} className="transition-colors hover:text-body">
             {ko ? "툴" : "Tools"}
           </Link>
           <span className="mx-1.5">/</span>
           <span style={{ color: CATEGORY_ACCENT[tool.category] }}>
-            {ko ? category.koName : category.name}
+            {ko ? category.koName : de ? CATEGORY_NAMES.de[category.id] : category.name}
           </span>
         </nav>
         <h1 className="mt-4 text-4xl sm:text-5xl">{name}</h1>
@@ -49,9 +51,13 @@ export function ToolShell({
         <div className="mt-8">
           <UsageBeacon slug={slug}>{children}</UsageBeacon>
         </div>
-        <NextStep slug={slug} locale={locale} />
-        {!ko && <AppCard slug={slug} />}
-        <CustomBuildCta slug={slug} locale={locale} />
+        {locale !== "de" && (
+          <>
+            <NextStep slug={slug} locale={locale} />
+            {!ko && slug !== "winmail-dat-opener" /* it stands under the tool there */ && <AppCard slug={slug} />}
+            <CustomBuildCta slug={slug} locale={locale} />
+          </>
+        )}
       </div>
     </article>
   );
@@ -60,13 +66,14 @@ export function ToolShell({
 /** 3 related-tool cards; unbuilt tools render as non-link "Soon" cards. */
 export function RelatedTools({ slugs, locale = "en" }: { slugs: string[]; locale?: ShellLocale }) {
   const ko = locale === "ko";
+  const de = locale === "de";
   const tools = slugs
     .map((s) => TOOLS.find((t) => t.slug === s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
     <section className="mt-12">
-      <h2 className="tb-display text-2xl">{ko ? "관련 툴" : "Related tools"}</h2>
+      <h2 className="tb-display text-2xl">{ko ? "관련 툴" : de ? "Weitere Tools" : "Related tools"}</h2>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {tools.map((tool) => {
           // On ko pages, link into /ko/ when the tool has a Korean page; else EN page.
@@ -78,7 +85,7 @@ export function RelatedTools({ slugs, locale = "en" }: { slugs: string[]; locale
                 ? `/ko/tools/${tool.slug}/`
                 : `/tools/${tool.slug}/`;
           const name = ko ? tool.koName ?? tool.name : tool.name;
-          const description = ko ? tool.koDescription ?? tool.description : tool.description;
+          const description = (ko ? tool.koDescription : de ? CARD_DESC.de?.[tool.slug] : undefined) ?? tool.description;
           const soonLabel = ko ? "준비 중" : "Soon";
           const inner = (
             <>
