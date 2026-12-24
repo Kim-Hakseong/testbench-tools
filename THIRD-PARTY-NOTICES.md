@@ -54,6 +54,16 @@ Open Specifications [MS-OXTNEF], [MS-CFB], [MS-OXMSG], [MS-OXRTFCP] and
 `apps/web/public/samples/sample-winmail.dat` is ours; its people, companies and
 orders are made up.
 
+## OpenDocument reader
+
+`packages/engine/src/odf*.ts` is our own code. It was written after the reader
+of our own app and from published standards: OASIS OpenDocument 1.2 and 1.3,
+RFC 1951 (DEFLATE), FIPS 180-4 and 197 (SHA, AES), NIST SP 800-38D (GCM),
+RFC 2898, 7693 and 9106 (PBKDF2, BLAKE2b, Argon2) and Bruce Schneier's
+description of Blowfish. No code of LibreOffice or OpenOffice was used.
+`apps/web/public/samples/sample-letter.odt` and `sample-budget.ods` are ours;
+their people, companies and numbers are made up.
+
 ## GS1 application identifiers
 
 `packages/engine/src/gs1table.ts` is made from the GS1 Barcode Syntax
@@ -64,7 +74,7 @@ GS1 AISBL; this site is not affiliated with GS1.
 
 ## Trademarks
 
-Microsoft Access, Excel, Outlook, Exchange, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Microsoft Access, Excel, Outlook, Exchange, LibreOffice, OpenOffice, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not
