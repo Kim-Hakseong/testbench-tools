@@ -19,6 +19,7 @@ import { BATCH_K } from "./batch-k";
 import { BATCH_L } from "./batch-l";
 import { BATCH_M } from "./batch-m";
 import { BATCH_N } from "./batch-n";
+import { BATCH_E2E } from "./batch-e2e";
 import { BATCH_O } from "./batch-o";
 import { BATCH_P } from "./batch-p";
 import { BATCH_Q } from "./batch-q";
@@ -40,6 +41,7 @@ const SOURCES = [
   BATCH_L,
   BATCH_M,
   BATCH_N,
+  BATCH_E2E,
   BATCH_O,
   BATCH_P,
   BATCH_Q,

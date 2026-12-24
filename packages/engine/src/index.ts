@@ -4,6 +4,7 @@
 export const ENGINE_VERSION = "0.0.1";
 
 export * from "./checksum";
+export * from "./e2e";
 export * from "./convert";
 export * from "./modbus";
 export * from "./identify";

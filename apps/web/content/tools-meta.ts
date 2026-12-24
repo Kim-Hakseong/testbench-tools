@@ -63,6 +63,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "crc-8", name: "CRC-8 Calculator", description: "CRC-8 with selectable polynomial and init variants.", category: "checksum-crc", p0: false, locale: "en", status: "live", tags: ["crc", "crc8", "checksum"] },
   { slug: "custom-crc", name: "Custom CRC Calculator", description: "Fully parameterized CRC: width, poly, init, reflect, xorout.", category: "checksum-crc", p0: true, locale: "en", status: "live", tags: ["crc", "custom", "polynomial"] },
   { slug: "crc-identifier", name: "CRC Identifier", description: "Reverse-search which CRC algorithm produced your checksum.", category: "checksum-crc", p0: true, locale: "en", status: "live", tags: ["crc", "identify", "reverse", "unknown"] },
+  { slug: "autosar-e2e", name: "AUTOSAR E2E CRC Calculator", description: "Protect or check a message with AUTOSAR E2E profiles 1, 2, 4, 5, 6, 7, 8, 11, 22 and 44: CRC, counter, data ID and length.", category: "checksum-crc", p0: false, locale: "en", status: "live", tags: ["autosar", "e2e", "crc", "end-to-end", "profile 5", "profile 1", "data id", "counter", "iso 26262", "can"] },
   { slug: "nmea-checksum", name: "NMEA Checksum Calculator", description: "XOR checksum for NMEA 0183 sentences, validate or generate.", category: "checksum-crc", p0: false, locale: "en", status: "live", tags: ["nmea", "gps", "checksum", "xor"] },
 
   // 2) Protocol Decoders
