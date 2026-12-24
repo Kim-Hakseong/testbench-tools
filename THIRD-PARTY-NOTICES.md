@@ -54,6 +54,35 @@ Open Specifications [MS-OXTNEF], [MS-CFB], [MS-OXMSG], [MS-OXRTFCP] and
 `apps/web/public/samples/sample-winmail.dat` is ours; its people, companies and
 orders are made up.
 
+## Publisher reader
+
+These files under `packages/engine/src/` are a port to TypeScript of parts of
+**libmspub** and are **not** MIT licensed. They are under the Mozilla Public
+License 2.0 (https://mozilla.org/MPL/2.0/), as each of them says at its top:
+
+- `pubread.ts`, `pubread97.ts`, `pubcollect.ts`, `pubshape.ts`, `pubtables.ts`
+
+The text of the license is in `packages/engine/LICENSE-MPL-2.0.txt`.
+
+libmspub — Copyright Fridrich Strba, Brennan Vincent, David Tardon and the other
+contributors — https://git.libreoffice.org/libmspub. The files changed a lot; the
+head of each says what is new. Whoever passes them on, changed or not, has to
+keep them under the MPL and offer their source. The rest of the website may keep
+its own license.
+
+`pubcanvas.ts`, `pubfonts.ts`, `publayout.ts`, `pubmeta.ts`, `pubstream.ts`,
+`pubsvg.ts`, `pubtiff.ts`, `pubtypes.ts` and `pub.ts` are our own code (MIT),
+written with the help of Microsoft's Open Specifications [MS-ODRAW], [MS-WMF],
+[MS-EMF] and [MS-CFB]. Which paragraphs belong to which frame, how text runs
+around pictures and how Publisher spaces its lines is not documented; we found it
+by comparing files with the PDFs that Publisher had made of them.
+
+Four sample files under `packages/engine/vectors/pub/` come from Apache POI and
+are under the Apache License 2.0 (text and origin in that folder). They are used
+by tests only and are not part of the website.
+`apps/web/public/samples/sample-flyer.pub` is ours; its street, school and fair
+are made up.
+
 ## GS1 application identifiers
 
 `packages/engine/src/gs1table.ts` is made from the GS1 Barcode Syntax
@@ -64,7 +93,7 @@ GS1 AISBL; this site is not affiliated with GS1.
 
 ## Trademarks
 
-Microsoft Access, Excel, Outlook, Exchange, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, Affinity, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not

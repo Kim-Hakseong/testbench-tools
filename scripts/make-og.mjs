@@ -7,7 +7,7 @@
 //
 // Chrome is the one already installed on the machine; nothing is added to
 // package.json. Cards are English, matching the site's default language, except
-// the one of the German mail page.
+// those of the German pages.
 //
 //   node scripts/make-og.mjs            # every page
 //   node scripts/make-og.mjs crc-32     # just the slugs named
@@ -132,6 +132,14 @@ const STATIC_CARDS = [
       "winmail.dat, Outlook-Dateien (.msg) und .eml im Browser öffnen, Anhänge speichern. Nichts wird hochgeladen.",
     eyebrow: "Datei-Tools",
     href: "/de/tools/winmail-dat-opener/",
+  },
+  {
+    slug: "pub-viewer-de",
+    name: "PUB-Datei öffnen",
+    description:
+      "Publisher-Dateien ohne Publisher ansehen, drucken und als PDF speichern. Nichts wird hochgeladen.",
+    eyebrow: "Datei-Tools",
+    href: "/de/tools/pub-viewer/",
   },
 ];
 

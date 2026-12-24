@@ -15,5 +15,5 @@
     }
   },
   "include": ["src", "../bench-core/src", "../engine/src"],
-  "exclude": ["../**/*.test.ts", "../engine/src/testutil", "../engine/src/mtbf217.ts", "../bench-core/src/mtbf217.ts", "../engine/src/mdb.ts", "../engine/src/mdbquery.ts", "../engine/src/mdbexport.ts", "../bench-core/src/mdb.ts", "../engine/src/gs1.ts", "../engine/src/gs1table.ts", "../engine/src/gs1symbol.ts", "../bench-core/src/gs1.ts", "../engine/src/mail*.ts", "../bench-core/src/mail.ts"]
+  "exclude": ["../**/*.test.ts", "../engine/src/testutil", "../engine/src/mtbf217.ts", "../bench-core/src/mtbf217.ts", "../engine/src/mdb.ts", "../engine/src/mdbquery.ts", "../engine/src/mdbexport.ts", "../bench-core/src/mdb.ts", "../engine/src/gs1.ts", "../engine/src/gs1table.ts", "../engine/src/gs1symbol.ts", "../bench-core/src/gs1.ts", "../engine/src/mail*.ts", "../bench-core/src/mail.ts", "../engine/src/pub*.ts", "../bench-core/src/pub.ts"]
 }
