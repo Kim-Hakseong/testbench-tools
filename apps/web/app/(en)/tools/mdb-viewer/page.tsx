@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AppCard } from "@/components/tool/AppCard";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { MdbViewerTool } from "@/components/tool/MdbViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -68,7 +69,8 @@ export default function Page() {
       <JsonLd data={toolJsonLd({ name: "MDB / ACCDB Viewer", description: metadata.description!, slug: "mdb-viewer", faqs: FAQS })} />
       <ToolShell slug="mdb-viewer">
         <MdbViewerTool />
-        {/* ==== MAC APP LINK: the one place for the link to our Mac app, once it is released. Nothing is shown until then. ==== */}
+        {/* Rowhatch. Shows nothing until content/store-links.json has its link. */}
+        <AppCard slug="mdb-viewer" />
         <AdSlot id="mdb-viewer-results" />
 
         <AnswerBox>

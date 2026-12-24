@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GS1_TABLE } from "@testbench/bench-core/src/gs1";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AppCard } from "@/components/tool/AppCard";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { Gs1Tool } from "@/components/tool/Gs1Tool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -102,7 +103,8 @@ export default function Page() {
       <JsonLd data={toolJsonLd({ name: "GS1 Barcode Decoder", description: metadata.description!, slug: "gs1-barcode-decoder", faqs: FAQS })} />
       <ToolShell slug="gs1-barcode-decoder">
         <Gs1Tool />
-        {/* ==== MAC APP LINK: the one place for the link to Barhatch (/apps/barhatch/), once it is released. Nothing is shown until then. ==== */}
+        {/* Barhatch. Shows nothing until content/store-links.json has its link. */}
+        <AppCard slug="gs1-barcode-decoder" />
         <AdSlot id="gs1-barcode-decoder-results" />
 
         <AnswerBox>

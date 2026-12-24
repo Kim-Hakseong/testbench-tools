@@ -120,6 +120,58 @@ export function appJsonLd(opts: {
 }
 
 /**
+ * SoftwareApplication + FAQPage for an app sold in the App Store. No rating is
+ * given: the app has none yet, and none may be invented here.
+ */
+export function storeAppJsonLd(opts: {
+  name: string;
+  description: string;
+  url: string;
+  lang: string;
+  image: string;
+  storeUrl: string;
+  operatingSystem: string;
+  category: string;
+  proPriceUsd: string;
+  faqs: FaqItem[];
+}): object[] {
+  const url = `${SITE}${opts.url}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": url,
+      name: opts.name,
+      description: opts.description,
+      url,
+      image: `${SITE}${opts.image}`,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url, inLanguage: opts.lang },
+      applicationCategory: opts.category,
+      operatingSystem: opts.operatingSystem,
+      installUrl: opts.storeUrl,
+      sameAs: opts.storeUrl,
+      offers: [
+        { "@type": "Offer", price: "0", priceCurrency: "USD", url: opts.storeUrl },
+        { "@type": "Offer", name: `${opts.name} Pro`, price: opts.proPriceUsd, priceCurrency: "USD", eligibleRegion: "US", url: opts.storeUrl },
+      ],
+      publisher: { "@type": "Organization", name: "TECHSENSE", url: SITE },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: opts.lang,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      mainEntity: opts.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+}
+
+/**
  * Article node for a field note. `citation` carries the source document, since
  * a note whose whole argument rests on one manual should say which one in the
  * structured data too, not only in the prose.

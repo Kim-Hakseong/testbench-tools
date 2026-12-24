@@ -7,7 +7,7 @@
 //
 // Chrome is the one already installed on the machine; nothing is added to
 // package.json. Cards are English, matching the site's default language, except
-// the one of the German mail page.
+// those of the German mail page and of the app page in six languages.
 //
 //   node scripts/make-og.mjs            # every page
 //   node scripts/make-og.mjs crc-32     # just the slugs named
@@ -91,6 +91,22 @@ function readNotes() {
   return notes;
 }
 
+/** The page of the iPhone app: one card for each language, from the page's own texts. */
+function readAppPage() {
+  const src = readFileSync(join(WEB, "content/msg-eml-page.ts"), "utf8");
+  const cards = [...src.matchAll(/^  ([a-z]{2}): \{\n[\s\S]*?cardDescription: "([^"]+)"/gm)].map(([, lang, description]) => ({
+    slug: `msg-eml-viewer${lang === "en" ? "" : `-${lang}`}`,
+    name: "MSG/EML Viewer",
+    description,
+    eyebrow: "iPhone · iPad",
+    foot: "App Store",
+    lang,
+    href: `${lang === "en" ? "" : `/${lang}`}/apps/msg-eml-viewer/`,
+  }));
+  if (cards.length !== 6) throw new Error(`msg-eml-page.ts: found ${cards.length} languages, not 6`);
+  return cards;
+}
+
 /** Pages that are not tools still get a card — they are what gets shared first. */
 const STATIC_CARDS = [
   {
@@ -133,6 +149,7 @@ const STATIC_CARDS = [
     eyebrow: "Datei-Tools",
     href: "/de/tools/winmail-dat-opener/",
   },
+  ...readAppPage(),
 ];
 
 // ---------------------------------------------------------------------------
@@ -163,8 +180,8 @@ function titleSize(name) {
   return 84;
 }
 
-function card({ name, description, eyebrow }) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+function card({ name, description, eyebrow, foot = "100% in-browser · no sign-up", lang = "en" }) {
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
 ${FONTS}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px}
@@ -200,7 +217,7 @@ p{font-size:29px;line-height:1.42;color:#6f6e66;margin-top:22px;max-width:34ch}
   </div>
   <div class="foot-wrap">
     <div class="rule"></div>
-    <div class="foot"><span>100% in-browser · no sign-up</span><span>testbench.tools</span></div>
+    <div class="foot"><span>${escape(foot)}</span><span>testbench.tools</span></div>
   </div>
 </div></body></html>`;
 }
