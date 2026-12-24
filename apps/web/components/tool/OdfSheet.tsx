@@ -285,7 +285,7 @@ export function OdfSheets({ book, file, ask, say, fail }: { book: OdfOpened; fil
       </div>
 
       <div className="mt-2 flex items-start gap-2 rounded-btn border border-line-soft bg-well px-2 py-1.5">
-        <input value={address ?? name(range.from)} aria-label={say("Cell; type one to go there")} className="w-20 shrink-0 bg-transparent font-mono text-xs text-ink outline-none"
+        <input data-address value={address ?? name(range.from)} aria-label={say("Cell; type one to go there")} className="w-20 shrink-0 bg-transparent font-mono text-xs text-ink outline-none"
           onFocus={(e) => { setAddress(name(range.from)); e.target.select(); }} onChange={(e) => setAddress(e.target.value)} onBlur={() => setAddress(null)}
           onKeyDown={(e) => { if (e.key === "Enter") { jump(); e.currentTarget.blur(); } }} />
         <div data-cell className="max-h-28 min-h-4 min-w-0 flex-1 overflow-auto whitespace-pre-wrap text-xs text-body [overflow-wrap:anywhere]">

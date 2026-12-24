@@ -87,6 +87,12 @@ export function OdfDocument({ shown, view, setView, busy, say, slides }: {
             ))}
           </div>
         )}
+        <div className="ml-auto flex items-center gap-2">
+          <CopyButton text={shown.text} label={say("Copy all text")} />
+          <button type="button" className={odfButton} onClick={print}>{say("Print")}</button>
+        </div>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
         <form className="flex min-w-0 flex-1 basis-60 items-center gap-1.5" onSubmit={(e) => { e.preventDefault(); find(1); }}>
           <input type="search" value={wanted} aria-label={say("Search in the document")} placeholder={say("Search")} className={`${odfField} w-full flex-1`}
             onChange={(e) => { setWanted(e.target.value); setHits(null); finder.current?.clear(); }} />
@@ -94,13 +100,10 @@ export function OdfDocument({ shown, view, setView, busy, say, slides }: {
           <button type="button" className={odfButton} disabled={!hits?.count} onClick={() => find(-1)} aria-label={say("Previous match")}>↑</button>
           <span aria-live="polite" className="min-w-14 whitespace-nowrap font-mono text-xs text-mute">{hits && (hits.count === 0 ? say("Not found") : `${(hits.now + 1).toLocaleString()} / ${hits.count.toLocaleString()}`)}</span>
         </form>
-        <CopyButton text={shown.text} label={say("Copy all text")} />
-        <button type="button" className={odfButton} onClick={print}>{say("Print")}</button>
-      </div>
       {(shown.headings.length > 1 || (slides && shown.slides > 1)) && (
-        <label className="mt-2 flex items-center gap-2 text-xs text-mute">
-          {say(slides ? "Slide" : "Go to heading")}
-          <select value="" className={`${odfField} flex-1 sm:max-w-md`} onChange={(e) => frame.current?.contentDocument?.getElementById(e.target.value)?.scrollIntoView({ block: "start" })}>
+        <label className="flex min-w-0 flex-1 basis-60 items-center gap-2 text-xs text-mute">
+          <span className="shrink-0">{say(slides ? "Slide" : "Go to heading")}</span>
+          <select value="" className={`${odfField} w-full flex-1`} onChange={(e) => frame.current?.contentDocument?.getElementById(e.target.value)?.scrollIntoView({ block: "start" })}>
             <option value="" disabled>—</option>
             {slides
               ? Array.from({ length: Math.min(2000, shown.slides) }, (_, i) => <option key={i} value={`s${i + 1}`}>{i + 1}</option>)
@@ -108,6 +111,7 @@ export function OdfDocument({ shown, view, setView, busy, say, slides }: {
           </select>
         </label>
       )}
+      </div>
       {/* No allow-scripts: nothing in the document can run. Same origin, so that this page can search and print it. */}
       <iframe ref={frame} title={say("The document")} srcDoc={html} sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox" referrerPolicy="no-referrer"
         onLoad={() => { finder.current = null; setHits(null); setReady((n) => n + 1); }}
