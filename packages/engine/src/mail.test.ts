@@ -143,6 +143,14 @@ describe("what is not a mail", () => {
 });
 
 describe("internet mail", () => {
+  it("reads a file whose lines end in CR CR LF", () => {
+    const m = openMail(bytes("From: a@x.de\nSubject: Hallo\n  Welt\nContent-Type: multipart/mixed; boundary=b\n\n--b\nContent-Type: text/plain\n\nOne.\n\nTwo.\n--b\nContent-Type: text/csv; name=a.csv\n\na;b\n--b--\n".replace(/\n/g, "\r\r\n")), "x.eml");
+    expect([m.subject, m.plain, m.files.map((f) => f.name)]).toEqual(["Hallo  Welt", "One.\n\nTwo.", ["a.csv"]]);
+    // A CR alone still ends a line, and two of them still end the header.
+    const old = openMail(bytes("From: a@x.de\rSubject: x\r\rtext"), "x.eml");
+    expect([old.subject, old.plain]).toEqual(["x", "text"]);
+  });
+
   it("keeps the first part when it has no header lines", () => {
     // RFC 2046 §5.1: a part may begin with the empty line. Reading on to the next empty line loses its first paragraph.
     const m = eml('Subject: x\nContent-Type: multipart/mixed; boundary=b\n\n--b\n\nFirst paragraph.\n\nSecond paragraph.\n--b\nContent-Type: text/plain\n\nFooter.\n--b--\n');
@@ -218,6 +226,14 @@ describe("letters", () => {
     expect(decodeForDisplay(latin1("Fr\xf6sche m\xfcssen"), "utf-8").text).toBe("Frösche müssen");
     expect(decodeForDisplay(new Uint8Array([...bytes("Grüße, Jürgen "), 0xff]), "utf-8")).toEqual({ text: "Grüße, Jürgen \ufffd", charset: "utf-8", guessed: true });
   });
+  it("reads Korean without a label even when it is a single syllable", () => {
+    const read = (raw: string) => decodeForDisplay(latin1(raw), null).text;
+    expect(read("\xb1\xe8")).toBe("김");
+    expect(read("PC\xb9\xe6")).toBe("PC방");
+    // Two Western letters in a row are not Korean.
+    expect([read("SITUA\xc7\xc3O"), read("Gr\xf6\xdfe"), read("\xa1\xbfQu\xe9?"), read("20\xb0C")]).toEqual(["SITUAÇÃO", "Größe", "¡¿Qué?", "20°C"]);
+    expect(openMail(latin1("Subject: \xb1\xe8\r\n\r\nx"), "x.eml").subject).toBe("김");
+  });
   it("reads UTF-8 that is called Western", () => expect(decodeText(bytes("Grüße"), "iso-8859-1")).toBe("Grüße"));
   it("drops soft line breaks and blanks at the end of a line", () => {
     expect(new TextDecoder().decode(decodeQuotedPrintable(bytes("a=\r\nb =3D  \r\nc=")))).toBe("ab =\r\nc=");
@@ -278,6 +294,14 @@ describe("HTML of strangers", () => {
     expect(out.replace(/<[a-z/][^<>"]*("[^"<>]*"[^<>"]*)*>/g, "")).not.toMatch(/[<>]/);
   });
 
+  it("ends a tag with a missing quote at its sign, and keeps the text", () => {
+    expect(shown('<font color="red>Hello</font> <font color="blue">you</font>')).toBe('<font color="red">Hello</font> <font color="blue">you</font>');
+    expect(shown("<p title='x>one</p><p>two</p>")).toBe('<p title="x">one</p><p>two</p>');
+    expect(shown('<p title="a > b">x</p>')).toBe('<p title="a &gt; b">x</p>');
+    // What the missing quote sets free is read like everything else.
+    expect(shown('<b title="><img src=https://evil/p>x</b><i title="">y</i>')).not.toContain("evil");
+  });
+
   it("counts what it left out and names where it was", () => {
     const d = html('<link rel=stylesheet href="https://a.test/x"><img src="http://b.test/1"><img src="//b.test/2"><p style="background:url(https://c.test/3)">x</p><a href="https://d.test/">x</a>');
     expect([d.blocked, d.hosts]).toEqual([4, ["a.test", "b.test", "c.test"]]);
@@ -326,11 +350,16 @@ describe("files made to hang a reader", () => {
   const cases: Record<string, string> = {
     "openings of encoded words": `Subject: ${"=?a?q?x".repeat(200_000)}\n\nz`, "words with blanks": `Subject: ${"=?a?q? ".repeat(200_000)}?=\n\nz`, "groups in groups": `From: a@b\nTo: ${"a:".repeat(300_000)}\n\nz`,
     "100,000 parts": `${H}Content-Type: multipart/mixed; boundary=b\n\n${"--b\n\nx\n".repeat(100_000)}--b--`, "a boundary of dashes": `${H}Content-Type: multipart/mixed; boundary="${"-".repeat(20_000)}"\n\n${"-".repeat(2_000_000)}`,
-    "open tags": `${H}Content-Type: text/html\n\n${'<a b="'.repeat(200_000)}`, "open comments": `${H}Content-Type: text/html\n\n${"<!--".repeat(300_000)}`, "open url(": `${H}Content-Type: text/html\n\n<p style="${"url(".repeat(300_000)}">x`, "tables in tables": `${H}Content-Type: text/html\n\n${"<table><tr><td>".repeat(50_000)}`,
+    "blanks inside a header line": `Subject: x${" ".repeat(400_000)}x\n\nz`, "blanks inside an address": `${H}Content-Type: text/html\n\n<a href="x${" ".repeat(400_000)}x">`,
+    "a file name of dots": `${H}Content-Type: application/pdf; name="x${".".repeat(400_000)}x"\n\nz`,
+    "attributes without end": `${H}Content-Type: text/html\n\n<img ${'a="1" '.repeat(300_000)}`, "quotes that miss each other": `${H}Content-Type: text/html\n\n${'<a b=">"'.repeat(200_000)}`,
+        "open tags": `${H}Content-Type: text/html\n\n${'<a b="'.repeat(200_000)}`, "open comments": `${H}Content-Type: text/html\n\n${"<!--".repeat(300_000)}`, "open url(": `${H}Content-Type: text/html\n\n<p style="${"url(".repeat(300_000)}">x`, "tables in tables": `${H}Content-Type: text/html\n\n${"<table><tr><td>".repeat(50_000)}`,
   };
   it.each(Object.entries(cases))("%s", (_, body) => {
     const start = performance.now();
-    mailDocument(eml(body));
+    const m = eml(body);
+    mailDocument(m);
+    uniqueNames(m.files.map((f) => f.name));
     expect(performance.now() - start).toBeLessThan(5000);
   });
 

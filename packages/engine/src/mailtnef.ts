@@ -3,7 +3,7 @@
 // Lenient on purpose: a damaged or cut file gives everything that was read
 // before the damage, with a note, instead of nothing.
 
-import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, startsWith, utf16 } from "./mailtext";
+import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, startsWith, trimOff, utf16 } from "./mailtext";
 import { decodeHeaders, headerFields } from "./mailheader";
 import { htmlFromRtf, textFromRtf, decompressRtf } from "./mailrtf";
 import { looksLikeEml, readEml } from "./mailmime";
@@ -152,7 +152,7 @@ class Properties {
   text(id: number, codepage: number): string | null {
     const p = this.map.get(id);
     if (!p || (p.type !== 0x1e && p.type !== 0x1f)) return null;
-    return (p.type === 0x1f ? utf16(p.value).replace(/\0+$/, "") : byteText(p.value, codepage)) || null;
+    return (p.type === 0x1f ? trimOff(utf16(p.value), /\0/, false) : byteText(p.value, codepage)) || null;
   }
 }
 

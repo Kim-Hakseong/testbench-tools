@@ -36,7 +36,25 @@ export function startsWith(bytes: Uint8Array, head: ArrayLike<number>): boolean 
   return true;
 }
 
-export const normaliseLines = (s: string): string => s.replace(/\r\n?/g, "\n");
+/**
+ * Cuts characters off the ends. Not a regular expression: `[ ]+$` reads a long
+ * run of blanks again for every blank in it, and mail is written by strangers.
+ */
+export function trimOff(s: string, chars: RegExp, start = true): string {
+  let from = 0, to = s.length;
+  while (start && from < to && chars.test(s[from]!)) from++;
+  while (to > from && chars.test(s[to - 1]!)) to--;
+  return s.slice(from, to);
+}
+
+/** Where the line break that starts at `at` ends. CR CR LF, from a file converted twice, is one line break too. */
+export function lineBreakEnd(data: Uint8Array, at: number): number {
+  if (data[at] !== 0x0d) return at + 1;
+  if (data[at + 1] === 0x0a) return at + 2;
+  return data[at + 1] === 0x0d && data[at + 2] === 0x0a ? at + 3 : at + 1;
+}
+
+export const normaliseLines = (s: string): string => s.replace(/\r?\r\n|\r/g, "\n");
 export const isBlank = (s: string | null | undefined): boolean => !s || !/\S/.test(s.replace(/\0/g, ""));
 
 // ---------------------------------------------------------------------------
@@ -160,20 +178,38 @@ export function utf16(bytes: Uint8Array, bigEndian = false): string {
 }
 
 /**
- * Text without a usable label is Korean only if its high bytes come in pairs.
- * A German text has single umlauts between ASCII letters, and "Än" is also a
- * valid pair in the Korean code page.
+ * Text without a usable label is Korean only if its high bytes stand next to
+ * each other. A Western letter outside ASCII stands alone, and makes a pair only
+ * with the ASCII letter behind it, which the Korean code page allows for rare
+ * syllables: "Än". Two such letters in a row happen ("AÇÃO", "Größe"), four do not.
  */
 function looksKorean(bytes: Uint8Array): boolean {
-  let pairs = 0, single = 0, run = 0;
+  const isLetter = (at: number) => /[a-z]/i.test(String.fromCharCode(bytes[at] ?? 0));
+  let korean = 0, western = 0;
   const end = Math.min(bytes.length, 65536);
-  for (let i = 0; i <= end; i++) {
-    if (i < end && bytes[i]! >= 0xa1) { run++; continue; }
-    single += run % 2;
-    pairs += run >> 1;
-    run = 0;
+  for (let i = 0; i < end;) {
+    const first = bytes[i]!;
+    if (first < 0x80) {
+      i++;
+      continue;
+    }
+    const start = i;
+    while (bytes[i]! >= 0xa1 && bytes[i + 1]! >= 0xa1) i += 2;
+    const pairs = (i - start) / 2;
+    if (pairs >= 2) korean += pairs;
+    else if (pairs === 1 && first < 0xb0) {
+      // One sign, “ or × or ：. As Western text most are two signs in a row, which nobody writes but in "¡¿Qué?".
+      if (bytes[start + 1]! < 0xc0 && !(first === 0xa1 && bytes[start + 1] === 0xbf && isLetter(i))) korean++;
+    } else if (pairs === 1 && first <= 0xc8) { // the rows of Hangul
+      if (isLetter(start - 1) && isLetter(i)) western++;
+      else korean++;
+    }
+    if (pairs === 0) {
+      if (isLetter(i + 1)) western++;
+      i += 2;
+    }
   }
-  return pairs >= 2 && single * 10 <= pairs;
+  return korean > western;
 }
 
 export interface Decoded {

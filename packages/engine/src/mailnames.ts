@@ -1,16 +1,17 @@
 // Names of attachments. They come from the sender, so they are text, not paths. Pure TS, no DOM.
 
+import { trimOff } from "./mailtext";
+
 const RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$/i;
 
 const bytesOf = (s: string): number => new TextEncoder().encode(s).length;
 
 /** A name that is safe to save under on Windows, macOS, iOS, Android and Linux. */
 export function safeFileName(raw: string): string {
-  let name = raw.normalize("NFC")
+  let name = trimOff(raw.normalize("NFC")
     // Marks that turn the direction of the text can make "exe.pdf" out of "fdp.exe".
     .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, "")
-    .replace(/[/\\:*?"<>|]/g, "_")
-    .replace(/^[\s.]+|[\s.]+$/g, "");
+    .replace(/[/\\:*?"<>|]/g, "_"), /[\s.]/);
   name = Array.from(name, (c) => (/^[\ud800-\udfff]$/.test(c) ? "_" : c)).join(""); // half a character
   if (name === "") name = "attachment";
   if (RESERVED.test(name)) name = `_${name}`;

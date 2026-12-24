@@ -1,7 +1,7 @@
 // Header lines of a mail: fields, encoded words (RFC 2047), parameters (RFC
 // 2231), addresses (RFC 5322 §3.4) and dates (§3.3). Pure TS, no DOM.
 
-import { concatBytes, decodeBase64, decodeText, hexValue, normaliseCharset, utf8Bytes } from "./mailtext";
+import { concatBytes, decodeBase64, decodeText, hexValue, lineBreakEnd, normaliseCharset, trimOff, utf8Bytes } from "./mailtext";
 import type { MailAddress, MailHeader } from "./mailtypes";
 
 // ---------------------------------------------------------------------------
@@ -19,7 +19,7 @@ export function splitMessage(data: Uint8Array): MailSplit {
   for (let i = 0; i < data.length; i++) {
     const c = data[i];
     if (c !== 0x0a && c !== 0x0d) continue;
-    const next = c === 0x0d && data[i + 1] === 0x0a ? i + 2 : i + 1;
+    const next = lineBreakEnd(data, i);
     if (i === lineStart) return { header: data.subarray(0, headerEnd), body: data.subarray(next) };
     headerEnd = i;
     lineStart = next;
@@ -33,12 +33,12 @@ export interface RawField {
   value: string;
 }
 
-const trimBlanks = (s: string): string => s.replace(/^[ \t]+|[ \t]+$/g, "");
+const trimBlanks = (s: string): string => trimOff(s, /[ \t]/);
 
 /** Folded lines are joined; the blank that marks a fold stays (§2.2.3). A line without a colon gets an empty name. */
 export function headerFields(text: string): RawField[] {
   const fields: { name: string; parts: string[] }[] = [];
-  for (const line of text.split(/\r\n|\r|\n/)) {
+  for (const line of text.split(/\r?\r\n|\r|\n/)) {
     if (line === "") continue;
     if (line[0] === " " || line[0] === "\t") {
       fields[fields.length - 1]?.parts.push(line);
