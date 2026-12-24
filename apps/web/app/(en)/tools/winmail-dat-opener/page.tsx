@@ -94,7 +94,7 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section title="How the sender can stop it">
+        <Section id="sender" title="How the sender can stop it">
           <p>Send these lines to the person whose mails arrive as winmail.dat:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>

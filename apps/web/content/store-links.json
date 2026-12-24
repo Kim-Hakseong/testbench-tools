@@ -1,0 +1,6 @@
+{
+  "$comment": "App Store links of the apps that are not on sale yet. On launch day paste the link (https://apps.apple.com/app/id…, for ひかえ帳 https://apps.apple.com/jp/app/id…) and deploy. While a value is empty, no page shows a link or lists the app. Read by the tool pages, /apps/, the sitemap and scripts/store-links.mjs.",
+  "rowhatch": "",
+  "barhatch": "",
+  "hikaecho": ""
+}

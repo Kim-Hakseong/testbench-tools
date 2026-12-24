@@ -1,8 +1,10 @@
 import { PRIVACY, type SiteLocale } from "@/content/i18n";
 import { CB } from "@/content/custom-build";
+import { MSG_EML_PRIVACY } from "@/content/app-privacy";
 
 export function PrivacyBody({ locale }: { locale: SiteLocale }) {
   const t = PRIVACY[locale];
+  const app = MSG_EML_PRIVACY[locale];
   return (
     <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
       <h1 className="text-4xl sm:text-5xl">{t.h1}</h1>
@@ -20,6 +22,16 @@ export function PrivacyBody({ locale }: { locale: SiteLocale }) {
             <p className="mt-2">{CB[locale].privacy.body}</p>
           </div>
         )}
+        <section id="msg-eml-viewer">
+          <h2 className="tb-display pt-2 text-2xl">{app.heading}</h2>
+          <p className="mt-2">{app.body}</p>
+          {app.sections.map((s) => (
+            <div key={s.heading}>
+              <h3 className="mt-4 font-medium text-ink">{s.heading}</h3>
+              <p className="mt-1">{s.body}</p>
+            </div>
+          ))}
+        </section>
         <h2 className="tb-display pt-2 text-2xl">{t.contactHeading}</h2>
         <p>
           {t.contactBefore}

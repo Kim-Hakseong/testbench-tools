@@ -3,7 +3,7 @@ import { CARD_DESC, CATEGORY_NAMES } from "@/content/i18n";
 import { CATEGORIES, TOOLS } from "@/content/tools-meta";
 import { CATEGORY_ACCENT, CATEGORY_GLOW } from "@/lib/category-style";
 import { UsageBeacon } from "@/components/tool/UsageBeacon";
-import { AppCard } from "./AppCard";
+import { AppCard, CARD_IN_PAGE } from "./AppCard";
 import { CustomBuildCta } from "./CustomBuildCta";
 import { NextStep } from "./NextStep";
 
@@ -54,7 +54,7 @@ export function ToolShell({
         {locale !== "de" && (
           <>
             <NextStep slug={slug} locale={locale} />
-            {!ko && slug !== "winmail-dat-opener" /* it stands under the tool there */ && <AppCard slug={slug} />}
+            {!ko && !CARD_IN_PAGE.has(slug) && <AppCard slug={slug} />}
             <CustomBuildCta slug={slug} locale={locale} />
           </>
         )}

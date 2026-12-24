@@ -28,7 +28,16 @@ const themeInit = `(function(){try{var t=localStorage.getItem("theme");if(t!=="l
 const langInit = `(function(){try{var p=location.pathname;if(p!=="/"&&p!=="/index.html")return;var m={ko:"/ko/",ja:"/ja/",de:"/de/",zh:"/zh/"};var s=localStorage.getItem("lang");if(s){if(s!=="en"&&m[s])location.replace(m[s]);return;}var n=(navigator.language||"").toLowerCase().slice(0,2);if(m[n])location.replace(m[n]);}catch(e){}})();`;
 
 /** Shared document shell — each locale's root layout wraps pages with this. */
-export function RootShell({ lang, children }: { lang: SiteLocale; children: React.ReactNode }) {
+export function RootShell({
+  lang,
+  htmlLang = HTML_LANG[lang],
+  children,
+}: {
+  lang: SiteLocale;
+  /** For single pages in a language the site itself does not have (French, Italian, Spanish). */
+  htmlLang?: string;
+  children: React.ReactNode;
+}) {
   const loadEthical = ads.provider === "ethicalads" && ads.ethicalads.publisher !== "";
   const loadAdsense = ads.provider === "adsense" && ads.adsense.client !== "";
   // Page-view counting only, and only once a token exists. Cloudflare Web
@@ -38,7 +47,7 @@ export function RootShell({ lang, children }: { lang: SiteLocale; children: Reac
     analytics.provider === "cloudflare" && analytics.cloudflare.token !== "";
 
   return (
-    <html lang={HTML_LANG[lang]} suppressHydrationWarning>
+    <html lang={htmlLang} suppressHydrationWarning>
       <head>
         <JsonLd data={siteJsonLd()} />
         {/* Ownership tokens for the search consoles. Empty means no tag —

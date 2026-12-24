@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 import { TOOLS } from "@/content/tools-meta";
 import { LOCALE_PREFIX, SITE_LOCALES } from "@/content/i18n";
 import links from "@/content/links.json";
+import { MSG_EML_LANGS, msgEmlPath } from "@/content/msg-eml-page";
 import { NOTES } from "@/content/notes";
 import { NOCTRA_WAITLIST } from "@/content/noctra";
+import store from "@/content/store-links.json";
 import lastmod from "@/content/lastmod.json";
 
 const SITE = "https://testbench.tools";
@@ -68,6 +70,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ひかえ帳, a Japanese app: static pages in public/, Japanese only.
   for (const [path, priority] of [["", 0.6], ["1percent/", 0.8], ["shohizei/", 0.8], ["privacy/", 0.2]] as const) {
     urls.push({ url: `${SITE}/apps/hikaecho/${path}`, priority, lastModified: when("__hikaecho") });
+  }
+
+  // The iPhone app MSG/EML Viewer, one page in each of six languages.
+  for (const lang of MSG_EML_LANGS) {
+    urls.push({ url: `${SITE}${msgEmlPath(lang)}`, priority: 0.7, lastModified: when("__msg-eml") });
+  }
+
+  // The Mac apps' own pages, from the day the apps are on sale.
+  for (const app of ["rowhatch", "barhatch"] as const) {
+    if (store[app]) urls.push({ url: `${SITE}/apps/${app}/`, priority: 0.6, lastModified: when(`__${app}`) });
   }
 
   // Noctra pages exist in English and Korean only.
