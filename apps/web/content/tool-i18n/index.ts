@@ -15,6 +15,7 @@ import { BATCH_DBC } from "./batch-dbc";
 import { BATCH_F } from "./batch-f";
 import { BATCH_G } from "./batch-g";
 import { BATCH_H } from "./batch-h";
+import { BATCH_CANLOG } from "./batch-canlog";
 import { BATCH_I } from "./batch-i";
 import { BATCH_J } from "./batch-j";
 import { BATCH_K } from "./batch-k";
@@ -38,6 +39,7 @@ const SOURCES = [
   BATCH_F,
   BATCH_G,
   BATCH_H,
+  BATCH_CANLOG,
   BATCH_I,
   BATCH_J,
   BATCH_K,

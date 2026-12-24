@@ -99,6 +99,13 @@ Moqvist, MIT) was used as a program to check it and to make the expected values
 in `packages/engine/vectors/dbc.json`. The vehicle in
 `apps/web/public/samples/sample-vehicle.dbc` is made up.
 
+## CAN logs
+
+`packages/engine/src/files/canlog.ts` and `inflate.ts` are our own code.
+python-can (Copyright the python-can authors, LGPL-3.0) was used as a program to
+write the test logs under `packages/engine/vectors/canlog/`, the expected values
+and `apps/web/public/samples/sample-drive.blf`, and is not part of this
+repository. The frames in them are made up.
 
 ## OpenDocument reader
 
