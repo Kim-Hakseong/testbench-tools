@@ -74,6 +74,14 @@ function readCatalogue() {
  * Field notes. Their card slug is prefixed so a note can never collide with a
  * tool that happens to share a slug.
  */
+/** Notes whose own title and description are too long for a card. */
+const SHORT_NOTES = {
+  "encrypted-mac-os-extended-macos-28": {
+    name: "Encrypted disks and macOS 28",
+    description: "macOS 28 no longer opens old ones (Mac OS Extended). What to do now, for free.",
+  },
+};
+
 function readNotes() {
   const src = readFileSync(join(WEB, "content/notes.ts"), "utf8");
   const notes = [];
@@ -86,6 +94,7 @@ function readNotes() {
       description: m[3],
       eyebrow: "Field note",
       href: `/notes/${m[1]}/`,
+      ...SHORT_NOTES[m[1]],
     });
   }
   return notes;
@@ -164,6 +173,14 @@ const STATIC_CARDS = [
       "Texte, Tabellen und Präsentationen aus LibreOffice im Browser öffnen. Nichts wird hochgeladen.",
     eyebrow: "Datei-Tools",
     href: "/de/tools/odt-ods-viewer/",
+  },
+  {
+    slug: "note-encrypted-mac-os-extended-macos-28-de",
+    name: "Verschlüsselte Festplatten und macOS 28",
+    description:
+      "Alte (Mac OS Extended) öffnet macOS 28 nicht mehr. Was Sie jetzt kostenlos tun können.",
+    eyebrow: "Hinweis",
+    href: "/de/notes/encrypted-mac-os-extended-macos-28/",
   },
   ...readAppPage(),
 ];

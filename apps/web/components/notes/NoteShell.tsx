@@ -9,39 +9,48 @@ import { noteBySlug } from "@/content/notes";
  */
 export function NoteShell({
   slug,
+  locale = "en",
   children,
 }: {
   slug: string;
+  locale?: "en" | "de";
   children: React.ReactNode;
 }) {
   const note = noteBySlug(slug);
   if (!note) throw new Error(`Unknown note slug: ${slug}`);
+  const de = locale === "de";
+  const text = de ? note.de : note;
+  if (!text) throw new Error(`Note has no German text: ${slug}`);
 
   return (
     <article className="border-b border-line-soft">
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-mute">
-          <Link href="/" className="transition-colors hover:text-body">
+          <Link href={de ? "/de/" : "/"} className="transition-colors hover:text-body">
             Tools
           </Link>
           <span className="mx-1.5">/</span>
-          <Link href="/notes/" className="text-ok transition-colors hover:text-body">
-            Notes
-          </Link>
+          {de ? (
+            <span className="text-ok">Hinweis</span>
+          ) : (
+            <Link href="/notes/" className="text-ok transition-colors hover:text-body">
+              Notes
+            </Link>
+          )}
         </nav>
 
-        <h1 className="mt-4 text-4xl sm:text-5xl">{note.title}</h1>
-        <p className="mt-3 text-[15px] text-mute">{note.description}</p>
+        <h1 className="mt-4 text-4xl sm:text-5xl">{text.title}</h1>
+        <p className="mt-3 text-[15px] text-mute">{text.description}</p>
 
         <p className="mt-5 border-t border-line-soft pt-4 font-mono text-xs text-mute">
           <time dateTime={note.published}>{note.published}</time>
           <span className="mx-2">·</span>
-          Source: {note.source}
+          {de ? "Quelle" : "Source"}: {text.source}
         </p>
 
         <div className="mt-8">{children}</div>
 
-        <VerifyRequest title={note.title} />
+        {!note.general && <VerifyRequest title={note.title} />}
 
         <NoteTools slugs={note.tools} />
       </div>
