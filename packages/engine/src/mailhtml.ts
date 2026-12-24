@@ -10,7 +10,7 @@
 // srcset before it reads the policy.
 // Pure TS, no DOM.
 
-import { binaryText, trimOff } from "./mailtext";
+import { binaryText, isBlank, trimOff } from "./mailtext";
 import type { MailFile, MailMessage } from "./mailtypes";
 
 export interface MailDocument {
@@ -23,6 +23,8 @@ export interface MailDocument {
   missing: number;
   /** The text was too long to show in full, or its pictures were. */
   cut: boolean;
+  /** Pictures of the mail that stand in the result. */
+  drawn: Set<MailFile>;
 }
 
 const words = (s: string): Set<string> => new Set(s.split(" "));
@@ -143,19 +145,23 @@ class Writer {
   cut = false;
   readonly hosts = new Set<string>();
   readonly missing = new Set<string>();
+  readonly drawn = new Set<MailFile>();
   private readonly pictures = new Map<string, MailFile>();
   private readonly encoded = new Map<string, string>();
+  private readonly listed = new Set<string>();
   private pictureSpace = MAX_PICTURES;
 
-  constructor(pictures: MailFile[]) {
+  /** `files`: what the text may name, but no browser draws. It is not missing. */
+  constructor(pictures: MailFile[], files: MailFile[]) {
     for (const p of pictures) if (p.cid) this.pictures.set(p.cid.toLowerCase(), p);
+    for (const f of files) if (f.cid) this.listed.add(f.cid.toLowerCase());
   }
 
-  /** An address that would be fetched: the picture as data when the mail carries it, else null. */
-  private resource(raw: string): string | null {
+  /** An address that would be fetched: the picture as data when the mail carries it, else null. `shown`: the result goes into the document. */
+  private resource(raw: string, shown = false): string | null {
     const url = cleanUrl(raw);
     if (/^data:image\/[a-z0-9.+-]+[;,]/i.test(url)) return url;
-    if (/^cid:/i.test(url)) return this.picture(url.slice(4));
+    if (/^cid:/i.test(url)) return this.picture(url.slice(4), shown);
     const remote = /^(?:https?:)?[\\/]{2}([^\\/?#]*)/i.exec(url) ?? /^[a-z][a-z0-9+.-]*:\/\/([^/?#]*)/i.exec(url);
     if (remote) {
       this.blocked++;
@@ -165,7 +171,7 @@ class Writer {
     return null;
   }
 
-  private picture(reference: string): string | null {
+  private picture(reference: string, shown: boolean): string | null {
     let cid = reference;
     try {
       cid = decodeURIComponent(reference);
@@ -173,7 +179,7 @@ class Writer {
     cid = cid.toLowerCase();
     const file = this.pictures.get(cid);
     if (!file) {
-      this.missing.add(cid);
+      if (!this.listed.has(cid)) this.missing.add(cid);
       return null;
     }
     let data = this.encoded.get(cid);
@@ -193,11 +199,12 @@ class Writer {
       return null;
     }
     this.pictureSpace -= data.length;
+    if (shown) this.drawn.add(file);
     return data;
   }
 
   /** Style text without anything that fetches. */
-  css(source: string): string {
+  css(source: string, shown = false): string {
     let s = source.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, " ");
     // "\75 rl(" is "url(": letters are taken out of their disguise first.
     if (s.includes("\\")) {
@@ -217,7 +224,7 @@ class Writer {
       return "none";
     });
     s = s.replace(/url\s*\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*(?:\)|$)?/gi, (_, a?: string, b?: string, c?: string) => {
-      const data = this.resource(a ?? b ?? c ?? "");
+      const data = this.resource(a ?? b ?? c ?? "", shown);
       return data ? `url("${data.replace(/["\\\n]/g, "")}")` : "none";
     });
     return s.replace(/</g, "\\3c ");
@@ -231,7 +238,7 @@ class Writer {
     let markup = `<${tag.name}`;
     for (const [name, value] of tag.attributes) {
       if (name === "style") {
-        const style = this.css(decodeReferences(value));
+        const style = this.css(decodeReferences(value), true);
         if (style.trim() !== "") markup += ` style="${escapeAttribute(style)}"`;
       } else if (name === "href") {
         if (tag.name !== "a") continue;
@@ -240,8 +247,9 @@ class Writer {
         if (/^(https?:|mailto:|tel:)/i.test(url)) markup += ` href="${escapeAttribute(url)}" title="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer nofollow"`;
       } else if (name === "srcset") this.srcset(value);
       else if (FETCHING.has(name)) {
-        const data = this.resource(value);
-        if (data && ((tag.name === "img" && name === "src") || (name === "background" && /^(body|table|td|th|tr)$/.test(tag.name)))) markup += ` ${name}="${escapeAttribute(data)}"`;
+        const shown = (tag.name === "img" && name === "src") || (name === "background" && /^(body|table|td|th|tr)$/.test(tag.name));
+        const data = this.resource(value, shown);
+        if (data && shown) markup += ` ${name}="${escapeAttribute(data)}"`;
       } else if (ATTRIBUTES.has(name) && !(tag.name === "a" && name === "title")) {
         markup += ` ${name}="${value.replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;
       }
@@ -263,9 +271,9 @@ class Writer {
 /** A picture of one or two dots is there to report that the mail was opened. */
 const isDot = (tag: Tag): boolean => /^[0-2](px)?$/.test(tag.attributes.get("width") ?? "") || /^[0-2](px)?$/.test(tag.attributes.get("height") ?? "");
 
-export function mailDocument(message: Pick<MailMessage, "html" | "pictures">): MailDocument {
+export function mailDocument(message: Pick<MailMessage, "html" | "pictures"> & { files?: MailFile[] }): MailDocument {
   const s = (message.html ?? "").replace(/\0/g, "");
-  const w = new Writer(message.pictures);
+  const w = new Writer(message.pictures, message.files ?? []);
   let length = 0; // of the markup written, without pictures
   let nested = 0;
   for (let at = 0; at < s.length;) {
@@ -326,7 +334,7 @@ export function mailDocument(message: Pick<MailMessage, "html" | "pictures">): M
       close.lastIndex = at;
       const found = close.exec(s);
       if (tag.name === "style") {
-        const css = w.css(s.slice(at, Math.min(found?.index ?? s.length, at + MAX_TEXT)).replace(/<!--|-->/g, ""));
+        const css = w.css(s.slice(at, Math.min(found?.index ?? s.length, at + MAX_TEXT)).replace(/<!--|-->/g, ""), true);
         w.out.push(`<style>${css}</style>`);
         length += css.length;
       }
@@ -348,5 +356,27 @@ export function mailDocument(message: Pick<MailMessage, "html" | "pictures">): M
     if (!VOID.has(tag.name) && tag.name !== "body" && ++nested > MAX_NESTED) continue; // deeper than any mail, and slow to lay out
     w.open(tag);
   }
-  return { html: `${HEAD}${w.out.join("")}</body></html>`, blocked: w.blocked, hosts: [...w.hosts], missing: w.missing.size, cut: w.cut };
+  return { html: `${HEAD}${w.out.join("")}</body></html>`, blocked: w.blocked, hosts: [...w.hosts], missing: w.missing.size, cut: w.cut, drawn: w.drawn };
+}
+
+/** What browsers can draw, by its first bytes. A TIFF, a HEIC photo or a PDF would leave an empty frame. */
+function drawable(b: Uint8Array): boolean {
+  const head = binaryText(b.subarray(0, 1024));
+  return /^(\x89PNG|\xff\xd8\xff|GIF8|BM|RIFF[^]{4}WEBP|\0\0\x01\0|[^]{4}ftypavi[fs])/.test(head) || /<svg[\s>]/i.test(head);
+}
+/** What Word puts beside a drawing for itself. Outlook does not list these either. */
+const forOffice = (f: MailFile): boolean => /\.(wmz|emz|mso|thmx)$/i.test(f.name);
+
+/**
+ * A Content-ID says that the text may show a file, not that it does: Gmail and Exchange write one on
+ * every attachment. Only what stands in the document is a picture of it; the rest is an attachment.
+ */
+export function sortPictures(m: MailMessage): MailMessage {
+  if (m.pictures.length > 0) {
+    const drawn = isBlank(m.html) ? new Set<MailFile>() : mailDocument(m).drawn;
+    const isFile = (f: MailFile) => !(drawn.has(f) && drawable(f.data)) && !forOffice(f);
+    m.files.push(...m.pictures.filter(isFile));
+    m.pictures = m.pictures.filter((f) => !isFile(f));
+  }
+  return m;
 }

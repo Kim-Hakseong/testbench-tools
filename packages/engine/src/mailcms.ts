@@ -198,7 +198,7 @@ export function readCms(data: Uint8Array, name: string, layer = 0): MailMessage 
   else {
     // What was signed is a file, not a mail: "contract.pdf.p7m" holds "contract.pdf".
     inner = emptyMessage("eml");
-    const stem = name.replace(/\.p7[mcs]$/i, "");
+    const stem = name.replace(/(\.p7[mcs])+$/i, "");
     inner.files = [{ name: stem.includes(".") ? stem : "signed-content", type: "application/octet-stream", cid: null, data: content }];
   }
   inner.signed = true;
@@ -211,7 +211,21 @@ export function unwrapSigned(outer: MailMessage, layer = 0): MailMessage {
   if (layer > MAX_LAYERS) return outer;
   const only = outer.files.length === 1 ? outer.files[0]! : null;
   const opaque = (f: MailFile) => /^application\/(x-)?pkcs7-mime$/i.test(f.type) || /\.p7m$/i.test(f.name);
-  if (only && opaque(only) && isBlank(outer.plain) && isBlank(outer.html)) {
+  const bare = isBlank(outer.plain) && isBlank(outer.html);
+  // Outlook also writes the text of a signed mail into the .msg itself, and beside it the one attachment
+  // that is the whole mail. Its real files are only in there.
+  const whole = !!only && !bare && outer.source === "msg" &&
+    ((/^multipart\/signed\b/i.test(only.type) && looksLikeEml(only.data)) || (/^smime\.p7m$/i.test(only.name) && (looksLikeCms(only.data) || looksLikeEml(only.data))));
+  if (only && whole) {
+    try {
+      const inner = unwrapSigned({ ...outer, plain: null, html: null, files: [{ ...only, name: "smime.p7m" }] }, layer);
+      if (!isBlank(inner.plain) || !isBlank(inner.html)) return inner;
+    } catch (e) {
+      if (!(e instanceof MailError)) throw e; // encrypted or damaged: it stays a file
+    }
+    return outer;
+  }
+  if (only && opaque(only) && bare) {
     let inner: MailMessage;
     if (looksLikeCms(only.data)) inner = readCms(only.data, only.name, layer + 1);
     else if (looksLikeEml(only.data)) inner = unwrapSigned(readEml(only.data), layer + 1); // a .msg keeps a signed mail whole

@@ -5,7 +5,8 @@
  * reading of the manual give me the wrong number", which is the question that
  * actually gets typed into a search box, and the one nobody else has written up.
  *
- * English only, like the tools' explanatory content: every claim here is tied to
+ * English only (one note for Mac users also exists in German), like the tools'
+ * explanatory content: every claim here is tied to
  * a specific document, and a translation that drifts from the source it cites is
  * worse than no translation.
  */
@@ -20,6 +21,10 @@ export interface NoteMeta {
   source: string;
   /** Tool slugs this note leads to. */
   tools: string[];
+  /** Not about instruments: listed under Notes, but not on the hub, and without the request for contradicting manuals. */
+  general?: boolean;
+  /** Texts of the German page at /de/notes/<slug>/, when there is one. */
+  de?: { title: string; description: string; source: string };
 }
 
 export const NOTES: NoteMeta[] = [
@@ -67,6 +72,22 @@ export const NOTES: NoteMeta[] = [
     published: "2026-07-30",
     source: "NIST ITS-90 reference functions (SRD 60), cross-checked against Monograph 175",
     tools: ["thermocouple-calculator"],
+  },
+  {
+    slug: "encrypted-mac-os-extended-macos-28",
+    title: "Encrypted Mac OS Extended disks and macOS 28: what to do now",
+    description:
+      "From macOS 28 on, a Mac no longer opens encrypted disks in the old format Mac OS Extended (HFS+). How to check your disks, and the free ways to save the files while your Mac can still read them.",
+    published: "2026-12-25",
+    source: "Apple Support 125615, 22 July 2026",
+    tools: [],
+    general: true,
+    de: {
+      title: "Verschlüsselte Festplatten (Mac OS Extended) und macOS 28: was Sie jetzt tun können",
+      description:
+        "Ab macOS 28 öffnet ein Mac keine verschlüsselten Festplatten im alten Format Mac OS Extended (HFS+) mehr. So prüfen Sie Ihre Festplatten, und so retten Sie die Dateien kostenlos, solange Ihr Mac sie noch lesen kann.",
+      source: "Apple Support 125615, 4. August 2026",
+    },
   },
 ];
 

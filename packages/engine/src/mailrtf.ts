@@ -1,7 +1,7 @@
 // The rich text bodies of Outlook: compressed RTF ([MS-OXRTFCP]), the HTML that
 // Outlook hides in RTF ([MS-OXRTFEX]), and the plain words of an RTF. Pure TS.
 
-import { charsetOfCodepage, decodeForDisplay, hexValue, trimOff } from "./mailtext";
+import { decodePage, hexValue, trimOff } from "./mailtext";
 
 const PRELOAD =
   "{\\rtf1\\ansi\\mac\\deff0\\deftab720{\\fonttbl;}{\\f0\\fnil \\froman \\fswiss \\fmodern \\fscript \\fdecor MS Sans SerifSymbolArial" +
@@ -152,7 +152,7 @@ function readRtf(b: Uint8Array, mode: "text" | "html", defaultPage: number): str
 
   const flush = () => {
     if (pending.length === 0) return;
-    out.push(decodeForDisplay(Uint8Array.from(pending), charsetOfCodepage(pendingPage)).text);
+    out.push(decodePage(Uint8Array.from(pending), pendingPage));
     pending = [];
   };
   const shown = () => !group.skipped && !group.suppressed && !group.fontTable;

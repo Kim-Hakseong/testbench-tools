@@ -176,21 +176,23 @@ export function storeAppJsonLd(opts: {
  * a note whose whole argument rests on one manual should say which one in the
  * structured data too, not only in the prose.
  */
-export function noteJsonLd(note: NoteMeta): object[] {
+export function noteJsonLd(note: NoteMeta, locale: "en" | "de" = "en"): object[] {
+  const text = (locale === "de" && note.de) || note;
+  const url = `${SITE}${locale === "de" ? "/de" : ""}/notes/${note.slug}/`;
   return [
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: note.title,
-      description: note.description,
-      url: `${SITE}/notes/${note.slug}/`,
+      headline: text.title,
+      description: text.description,
+      url,
       datePublished: note.published,
       dateModified: note.published,
-      inLanguage: "en",
-      citation: note.source,
+      inLanguage: locale,
+      citation: text.source,
       author: { "@type": "Organization", name: "TestBench.tools", url: SITE },
       publisher: { "@type": "Organization", name: "TestBench.tools", url: SITE },
-      mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}/notes/${note.slug}/` },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
     },
   ];
 }

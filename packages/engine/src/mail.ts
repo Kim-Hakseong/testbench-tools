@@ -7,6 +7,7 @@
 
 import { isCompoundFile } from "./mailcfb";
 import { looksLikeCms, readCms, unwrapSigned } from "./mailcms";
+import { sortPictures } from "./mailhtml";
 import { looksLikeEml, readEml } from "./mailmime";
 import { readMsg } from "./mailmsg";
 import { isTnef, readTnef } from "./mailtnef";
@@ -17,7 +18,22 @@ export { mailDocument, type MailDocument } from "./mailhtml";
 export { canRun, safeFileName, uniqueNames } from "./mailnames";
 
 /** Opens a mail file by what it holds, whatever it is called. */
-export function openMail(data: Uint8Array, fileName: string): MailMessage {
+export const openMail = (data: Uint8Array, fileName: string): MailMessage => finish(read(data, fileName));
+
+/** The same for the messages inside: a signed one is opened, and only pictures that the text shows count as such. */
+function finish(m: MailMessage): MailMessage {
+  m.messages = m.messages.map((inner) => {
+    try {
+      return finish({ ...unwrapSigned(inner), original: inner.original });
+    } catch (e) {
+      if (!(e instanceof MailError)) throw e;
+      return finish(inner); // encrypted: it keeps its subject and its file
+    }
+  });
+  return sortPictures(m);
+}
+
+function read(data: Uint8Array, fileName: string): MailMessage {
   if (isTnef(data)) return readTnef(data);
   if (isCompoundFile(data)) return unwrapSigned(readMsg(data));
   if (looksLikeCms(data)) return readCms(data, fileName);

@@ -60,11 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Notes are English-only, so they appear once each.
+  // Notes are English; one also has a German page.
   const notesWhen = when("__notes");
   urls.push({ url: `${SITE}/notes/`, priority: 0.6, lastModified: notesWhen });
   for (const note of NOTES) {
     urls.push({ url: `${SITE}/notes/${note.slug}/`, priority: 0.7, lastModified: notesWhen });
+    if (note.de) urls.push({ url: `${SITE}/de/notes/${note.slug}/`, priority: 0.7, lastModified: notesWhen });
   }
 
   // ひかえ帳, a Japanese app: static pages in public/, Japanese only.
