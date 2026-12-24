@@ -7,7 +7,7 @@ import store from "@/content/store-links.json";
 // Countries: checked with Apple's lookup on 2026-12-24 in 59 countries, all 27
 // of the EU among them. The German page says "not in Germany" where that holds.
 
-type Terms = "freePro" | "freeUnlock" | "paid" | "freePacks";
+type Terms = "freePro" | "freeUnlock" | "paid";
 type Limit = "notEu" | "mostlyNotEu" | "japanOnly";
 
 export interface AppleApp {
@@ -88,22 +88,6 @@ const ALL: AppleApp[] = [
     },
   },
   {
-    key: "janggi",
-    name: "Cho-Han Janggi",
-    platforms: "iPhone · iPad",
-    terms: "freePacks",
-    href: "https://apps.apple.com/app/id6820148991",
-    limit: "notEu",
-    notChina: true,
-    text: {
-      en: "Something for after work: janggi, the Korean chess, in 3D, with lessons and puzzles.",
-      ko: "퇴근 후를 위한 3D 장기입니다. 강좌와 외통수 문제가 들어 있습니다. 한국 App Store에서는 ‘3D장기: 초한의 결전’입니다.",
-      ja: "仕事のあとの一局に。韓国の将棋「チャンギ」を3Dで。レッスンと詰めの問題つき。日本のApp Storeでは「楚漢チャンギ」です。",
-      de: "Für den Feierabend: Janggi, das koreanische Schach, in 3D, mit Lektionen und Aufgaben.",
-      zh: "工作之余的消遣：3D 韩国将棋（Janggi），附教程和残局练习。",
-    },
-  },
-  {
     key: "rowhatch",
     name: "Rowhatch",
     platforms: "Mac",
@@ -172,7 +156,7 @@ export const APPLE_TEXT: Record<SiteLocale, AppleAppsText> = {
     intro: "Apps from TECHSENSE, who runs this site. Unlike the Windows programs above, some cost money or offer a purchase. None has a subscription.",
     button: "View in the App Store",
     more: "Help and details",
-    terms: { freePro: "free · one optional purchase", freeUnlock: "free to try · one purchase unlocks the rest", paid: "paid once", freePacks: "free · optional packs" },
+    terms: { freePro: "free · one optional purchase", freeUnlock: "free to try · one purchase unlocks the rest", paid: "paid once" },
     limit: { notEu: "Not sold in the EU.", mostlyNotEu: "Not sold in most EU countries or in Norway.", japanOnly: "For Japan." },
     notChina: "Not in the App Store of mainland China.",
   },
@@ -182,7 +166,7 @@ export const APPLE_TEXT: Record<SiteLocale, AppleAppsText> = {
     intro: "이 사이트를 운영하는 TECHSENSE의 앱입니다. 위의 Windows 프로그램과 달리 유료이거나 앱 내 구입이 있는 것도 있습니다. 구독은 없습니다.",
     button: "App Store에서 보기",
     more: "도움말과 자세한 내용(영어)",
-    terms: { freePro: "무료 · 선택 구매 1개", freeUnlock: "무료로 시작 · 한 번 구매로 전체 사용", paid: "유료(한 번 결제)", freePacks: "무료 · 선택 구매 팩" },
+    terms: { freePro: "무료 · 선택 구매 1개", freeUnlock: "무료로 시작 · 한 번 구매로 전체 사용", paid: "유료(한 번 결제)" },
     limit: { notEu: "EU에서는 판매하지 않습니다.", mostlyNotEu: "대부분의 EU 국가와 노르웨이에서는 판매하지 않습니다.", japanOnly: "일본용 앱입니다." },
     notChina: "중국 본토 App Store에는 없습니다.",
   },
@@ -192,7 +176,7 @@ export const APPLE_TEXT: Record<SiteLocale, AppleAppsText> = {
     intro: "本サイトを運営するTECHSENSEのアプリです。上のWindows用プログラムと違い、有料のものやアプリ内課金のあるものがあります。サブスクリプションはありません。",
     button: "App Storeで見る",
     more: "使い方と詳細",
-    terms: { freePro: "無料・任意の買い切り1つ", freeUnlock: "無料で試せる・買い切りですべて使える", paid: "有料（買い切り）", freePacks: "無料・任意の追加パック" },
+    terms: { freePro: "無料・任意の買い切り1つ", freeUnlock: "無料で試せる・買い切りですべて使える", paid: "有料（買い切り）" },
     limit: { notEu: "EUでは販売していません。", mostlyNotEu: "EUのほとんどの国とノルウェーでは販売していません。", japanOnly: "日本向けのアプリです。" },
     notChina: "中国本土のApp Storeにはありません。",
   },
@@ -202,7 +186,7 @@ export const APPLE_TEXT: Record<SiteLocale, AppleAppsText> = {
     intro: "Apps von TECHSENSE, dem Betreiber dieser Website. Anders als die Windows-Programme oben kosten einige Geld oder bieten einen Kauf an. Ein Abo gibt es bei keiner.",
     button: "Im App Store ansehen",
     more: "Hilfe und Einzelheiten",
-    terms: { freePro: "kostenlos · ein freiwilliger Einmalkauf", freeUnlock: "kostenlos testen · ein Einmalkauf schaltet alles frei", paid: "einmalig bezahlt", freePacks: "kostenlos · freiwillige Zusatzpakete" },
+    terms: { freePro: "kostenlos · ein freiwilliger Einmalkauf", freeUnlock: "kostenlos testen · ein Einmalkauf schaltet alles frei", paid: "einmalig bezahlt" },
     limit: { notEu: "Nicht in Deutschland und der übrigen EU erhältlich.", mostlyNotEu: "Nicht in Deutschland, den meisten EU-Ländern und Norwegen erhältlich.", japanOnly: "Für Japan." },
     notChina: "Nicht im App Store von Festlandchina.",
   },
@@ -212,7 +196,7 @@ export const APPLE_TEXT: Record<SiteLocale, AppleAppsText> = {
     intro: "由本站运营者 TECHSENSE 开发。与上面的 Windows 程序不同，其中一些需要付费或提供应用内购买。均无订阅。",
     button: "在 App Store 查看",
     more: "帮助与详情（英文）",
-    terms: { freePro: "免费 · 一项可选购买", freeUnlock: "免费试用 · 一次购买解锁全部", paid: "一次性付费", freePacks: "免费 · 可选扩展包" },
+    terms: { freePro: "免费 · 一项可选购买", freeUnlock: "免费试用 · 一次购买解锁全部", paid: "一次性付费" },
     limit: { notEu: "欧盟地区未上架。", mostlyNotEu: "大多数欧盟国家和挪威未上架。", japanOnly: "面向日本。" },
     notChina: "中国大陆 App Store 未上架。",
   },

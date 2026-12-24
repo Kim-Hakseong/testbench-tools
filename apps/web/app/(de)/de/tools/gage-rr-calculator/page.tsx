@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { GageRrTool } from "@/components/tool/GageRrTool";
 import { GageRrWorkbook } from "@/components/tool/GageRrWorkbook";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -75,6 +75,12 @@ export default function Page() {
           Teil, vergleicht den Messfehler mit Ihrer Toleranz und ordnet alle Merkmale von schlecht nach gut. Ein
           Funktionsprüfplatz mit 200 Merkmalen braucht damit ein Einfügen und nicht 200 Untersuchungen.
         </AnswerBox>
+
+        <Section title="Beispielergebnis">
+          <ExampleShot src="/examples/gage-rr-calculator-de.webp" width={1690} height={1484} alt="Gage-R&R-Ergebnis für 24 Merkmale: 9 in Ordnung, 10 grenzwertig, 5 nicht in Ordnung, mit Balken der zehn schlechtesten Merkmale">
+            Das eingebaute Beispiel: 10 Teile, 3 Prüfplätze, 3 Wiederholungen, 24 Merkmale. Fünf Merkmale werden für ihre Grenzen zu schlecht gemessen, am schlechtesten LED brightness mit 44,9 % der Toleranz.
+          </ExampleShot>
+        </Section>
 
         <Section title="So bereiten Sie die Daten vor">
           <ul className="list-disc space-y-2 pl-5">

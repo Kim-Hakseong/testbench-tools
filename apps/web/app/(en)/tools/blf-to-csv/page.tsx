@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, DataWell, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { CanLogTool } from "@/components/tool/CanLogTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -71,6 +71,12 @@ export default function Page() {
           in physical units instead of raw bytes. ASC, PEAK TRC and candump logs
           work the same way.
         </AnswerBox>
+
+        <Section title="Example result">
+          <ExampleShot src="/examples/blf-to-csv.webp" width={1690} height={1285} alt="BLF log opened in the browser: five CAN messages with their periods, and the decoded signals of EngineData">
+            The built-in sample log with its DBC file: 3,320 frames in 20 seconds, the period of every message, and the signals ready to save.
+          </ExampleShot>
+        </Section>
 
         <Section title="From a log to a table">
           <p>

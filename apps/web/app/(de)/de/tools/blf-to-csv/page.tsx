@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CanLogTool } from "@/components/tool/CanLogTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternates } from "@/lib/i18n";
@@ -55,6 +55,12 @@ export default function Page() {
           schreibt sie die Signale in physikalischen Einheiten statt der rohen
           Bytes. Logs im Format ASC, PEAK TRC und candump gehen genauso.
         </AnswerBox>
+
+        <Section title="Beispielergebnis">
+          <ExampleShot src="/examples/blf-to-csv-de.webp" width={1690} height={1285} alt="Im Browser geöffnetes BLF-Log: fünf CAN-Botschaften mit ihren Perioden und die dekodierten Signale von EngineData">
+            Das eingebaute Beispiel-Log mit seiner DBC-Datei: 3.320 Botschaften in 20 Sekunden, die Periode jeder Botschaft und die Signale, bereit zum Speichern.
+          </ExampleShot>
+        </Section>
 
         <Section title="Vom Log zur Tabelle">
           <p>

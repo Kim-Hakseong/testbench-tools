@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { MdfViewerTool } from "@/components/tool/MdfViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternates } from "@/lib/i18n";
@@ -59,6 +59,12 @@ export default function Page() {
           und schreibt sie in eine CSV-Datei. Die Messung bleibt auf Ihrem Rechner
           und wird nur gelesen, nie verändert.
         </AnswerBox>
+
+        <Section title="Beispielergebnis">
+          <ExampleShot src="/examples/mf4-viewer-de.webp" width={1690} height={1091} alt="Im Browser geöffnete MF4-Datei: links die Kanalliste, daneben die Kurven von EngineSpeed und VehicleSpeed über zehn Minuten">
+            Die eingebaute Beispielmessung: zehn Minuten einer erfundenen Fahrt, 8 Kanäle in 3 Gruppen, Drehzahl und Geschwindigkeit auf einer Zeitachse.
+          </ExampleShot>
+        </Section>
 
         <Section title="So geht es">
           <p>

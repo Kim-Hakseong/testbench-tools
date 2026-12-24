@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { GageRrTool } from "@/components/tool/GageRrTool";
 import { GageRrWorkbook } from "@/components/tool/GageRrWorkbook";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -75,6 +75,12 @@ export default function Page() {
           {" · "}
           <Link href="/de/tools/gage-rr-calculator/" hrefLang="de" lang="de" className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">Deutsch</Link>
         </p>
+
+        <Section title="Example result">
+          <ExampleShot src="/examples/gage-rr-calculator.webp" width={1690} height={1484} alt="Gage R&R result for 24 tests: 9 OK, 10 marginal, 5 not OK, with a bar chart of the ten worst tests">
+            The built-in example: 10 parts, 3 stations, 3 trials, 24 tests. Five tests are measured too poorly for their limits, LED brightness worst with 44.9 % of the tolerance.
+          </ExampleShot>
+        </Section>
 
         <Section title="How to prepare the data">
           <ul className="list-disc space-y-2 pl-5">

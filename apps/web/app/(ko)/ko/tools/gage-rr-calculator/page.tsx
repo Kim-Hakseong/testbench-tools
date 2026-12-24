@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { GageRrTool } from "@/components/tool/GageRrTool";
 import { GageRrWorkbook } from "@/components/tool/GageRrWorkbook";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -74,6 +74,12 @@ export default function Page() {
           측정 오차를 공차와 비교해 나쁜 항목부터 줄 세웁니다. 항목이 200개인 기능 검사기도 한 번만 붙여 넣으면
           됩니다.
         </AnswerBox>
+
+        <Section title="결과 예시">
+          <ExampleShot src="/examples/gage-rr-calculator-ko.webp" width={1690} height={1484} alt="24개 항목의 게이지 R&R 결과: 양호 9개, 조건부 10개, 부적합 5개와 가장 나쁜 항목 10개의 막대그래프">
+            내장 예제의 결과입니다. 부품 10개, 설비 3대, 반복 3회, 항목 24개. 5개 항목은 규격에 비해 측정이 부정확하고, LED brightness가 공차의 44.9%로 가장 나쁩니다.
+          </ExampleShot>
+        </Section>
 
         <Section title="데이터 준비">
           <ul className="list-disc space-y-2 pl-5">
