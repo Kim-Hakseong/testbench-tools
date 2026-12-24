@@ -1,11 +1,11 @@
 // Outlook messages (.msg, [MS-OXMSG]): a message in a compound file. Pure TS, no DOM.
 
-import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, trimOff, utf16 } from "./mailtext";
+import { decodePage, isBlank, normaliseLines, trimOff, utf16 } from "./mailtext";
 import { decodeHeaders, field, headerFields, parseAddresses } from "./mailheader";
 import { CompoundFile, isCompoundFile, type CfbEntry } from "./mailcfb";
 import { codepageOfLocale, fileTime, mimeOfName } from "./mailmapi";
 import { readRtfBody } from "./mailtnef";
-import { addNote, emptyMessage, MailError, MAX_DEPTH, type MailAddress, type MailFile, type MailMessage } from "./mailtypes";
+import { addNote, noteKind, emptyMessage, MailError, MAX_DEPTH, type MailAddress, type MailFile, type MailMessage } from "./mailtypes";
 
 /** Sizes of the header before the properties. The one of an embedded message is eight bytes shorter (§2.4.1). */
 const TOP = 32, EMBEDDED = 24, PART = 8;
@@ -64,7 +64,7 @@ class Bag {
     if (wide) return trimOff(utf16(this.file.read(wide)), /\0/, false);
     const narrow = this.stream(id, 0x1e);
     if (!narrow) return null;
-    return trimOff(decodeForDisplay(this.file.read(narrow), charsetOfCodepage(this.page)).text, /\0/, false);
+    return trimOff(decodePage(this.file.read(narrow), this.page), /\0/, false);
   }
 
   /** The first of several texts that is not empty. */
@@ -126,9 +126,10 @@ function readStorage(file: CompoundFile, storage: CfbEntry, header: number, dept
   if (message.cc.length === 0) message.cc = shown(0x0e03);
   if (message.bcc.length === 0) message.bcc = shown(0x0e02);
 
+  noteKind(notes, bag.text(0x001a) ?? "");
   message.plain = bag.text(0x1000);
   const html = bag.data(0x1013);
-  message.html = html ? decodeForDisplay(html, charsetOfCodepage(bag.htmlPage)).text : bag.text(0x1013);
+  message.html = html ? decodePage(html, bag.htmlPage) : bag.text(0x1013);
   const packed = bag.data(0x1009);
   if (packed && isBlank(message.html)) {
     message.html = null;

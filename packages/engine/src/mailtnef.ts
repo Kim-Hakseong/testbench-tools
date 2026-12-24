@@ -3,7 +3,7 @@
 // Lenient on purpose: a damaged or cut file gives everything that was read
 // before the damage, with a note, instead of nothing.
 
-import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, startsWith, trimOff, utf16 } from "./mailtext";
+import { decodePage, isBlank, normaliseLines, startsWith, trimOff, utf16 } from "./mailtext";
 import { decodeHeaders, headerFields } from "./mailheader";
 import { htmlFromRtf, textFromRtf, decompressRtf } from "./mailrtf";
 import { looksLikeEml, readEml } from "./mailmime";
@@ -160,7 +160,7 @@ class Properties {
 function byteText(bytes: Uint8Array, codepage: number): string {
   let end = bytes.length;
   while (end > 0 && bytes[end - 1] === 0) end--;
-  return decodeForDisplay(bytes.subarray(0, end), charsetOfCodepage(codepage)).text;
+  return decodePage(bytes.subarray(0, end), codepage);
 }
 
 /** Seven numbers of 16 bits, without a time zone (§2.1.3.3.4). */

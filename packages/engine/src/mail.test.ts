@@ -382,3 +382,192 @@ describe("files made to hang a reader", () => {
 });
 
 it("has no two templates that are the same", () => expect(new Set(MAIL_TEMPLATES).size).toBe(MAIL_TEMPLATES.length));
+
+// ---------------------------------------------------------------------------
+// Made-up Outlook messages. A folder is an object, a stream is bytes.
+
+type Tree = { [name: string]: Tree | Uint8Array };
+const joined = (parts: Uint8Array[]): Uint8Array => Uint8Array.from(parts.flatMap((p) => [...p]));
+
+/** A compound file with sectors of 512 bytes and no small ones (cutoff 0). */
+function compound(tree: Tree): Uint8Array {
+  const entries: { name: string; type: number; right: number; child: number; data: Uint8Array | null }[] = [{ name: "Root Entry", type: 5, right: -1, child: -1, data: null }];
+  const add = (t: Tree): number => {
+    let first = -1, last = -1;
+    for (const [name, v] of Object.entries(t)) {
+      const id = entries.push({ name, type: v instanceof Uint8Array ? 2 : 1, right: -1, child: -1, data: v instanceof Uint8Array ? v : null }) - 1;
+      if (last < 0) first = id; else entries[last]!.right = id;
+      last = id;
+      if (!(v instanceof Uint8Array)) entries[id]!.child = add(v);
+    }
+    return first;
+  };
+  entries[0]!.child = add(tree);
+  const sectors: Uint8Array[] = [], fat: number[] = [];
+  const store = (b: Uint8Array): number => {
+    if (b.length === 0) return 0xfffffffe;
+    const start = sectors.length, n = Math.ceil(b.length / 512);
+    for (let i = 0; i < n; i++) {
+      const s = new Uint8Array(512);
+      s.set(b.subarray(i * 512, i * 512 + 512));
+      sectors.push(s);
+      fat.push(i === n - 1 ? 0xfffffffe : start + i + 1);
+    }
+    return start;
+  };
+  const directory = new Uint8Array(Math.ceil(entries.length / 4) * 512), d = new DataView(directory.buffer);
+  entries.forEach((e, i) => {
+    const at = i * 128;
+    [...e.name].forEach((c, k) => d.setUint16(at + k * 2, c.charCodeAt(0), true));
+    d.setUint16(at + 64, e.name.length * 2 + 2, true);
+    directory[at + 66] = e.type;
+    d.setInt32(at + 68, -1, true);
+    d.setInt32(at + 72, e.right, true);
+    d.setInt32(at + 76, e.child, true);
+    d.setUint32(at + 116, e.data ? store(e.data) : 0xfffffffe, true);
+    d.setUint32(at + 120, e.data?.length ?? 0, true);
+  });
+  const directoryAt = store(directory), tables = Math.ceil((fat.length + 8) / 128), tableAt = sectors.length;
+  for (let i = 0; i < tables; i++) fat.push(0xfffffffd);
+  const table = new Uint8Array(tables * 512).fill(0xff), t = new DataView(table.buffer);
+  fat.forEach((v, i) => t.setUint32(i * 4, v, true));
+  const head = new Uint8Array(512).fill(0xff, 76), h = new DataView(head.buffer);
+  head.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+  for (const [at, v] of [[24, 0x3e], [26, 3], [28, 0xfffe], [30, 9], [32, 6]] as const) h.setUint16(at, v, true);
+  for (const [at, v] of [[44, tables], [48, directoryAt], [56, 0], [60, 0xfffffffe], [68, 0xfffffffe]] as const) h.setUint32(at, v, true);
+  for (let i = 0; i < tables; i++) h.setUint32(76 + i * 4, tableAt + i, true);
+  return joined([head, ...sectors, table]);
+}
+
+const wide = (s: string): Uint8Array => new Uint8Array(Uint16Array.from(s, (c) => c.charCodeAt(0)).buffer);
+/** Properties: a text is Unicode, bytes stay bytes, a number is a 32-bit value. "1000001E" sets the type as well. */
+function bag(props: Record<string, string | number | Uint8Array>, header: number, more: Tree = {}): Tree {
+  const out: Tree = {}, fixed: Uint8Array[] = [new Uint8Array(header)];
+  for (const [id, v] of Object.entries(props)) {
+    if (typeof v === "number") {
+      const p = new Uint8Array(16), view = new DataView(p.buffer);
+      view.setUint32(0, parseInt(id, 16) * 65536 + 3, true);
+      view.setUint32(8, v, true);
+      fixed.push(p);
+    } else out[`__substg1.0_${id}${id.length === 8 ? "" : typeof v === "string" ? "001F" : "0102"}`] = typeof v === "string" ? wide(v) : v;
+  }
+  return { "__properties_version1.0": joined(fixed), ...out, ...more };
+}
+const attached = (name: string, type: string, data: Uint8Array, cid = ""): Tree => bag({ "3707": name, "370E": type, "3701": data, "3705": 1, ...(cid ? { "3712": cid } : {}) }, 8);
+const msg = (props: Record<string, string | number | Uint8Array>, attachments: Tree[] = []): MailMessage =>
+  openMail(compound(bag(props, 32, Object.fromEntries(attachments.map((a, i) => [`__attach_version1.0_#0000000${i}`, a])))), "x.msg");
+/** RTF stored without compression, as in PidTagRtfCompressed. */
+function rtf(s: string): Uint8Array {
+  const body = latin1(s), head = new DataView(new ArrayBuffer(16));
+  [body.length + 12, body.length, 0x414c454d, 0].forEach((v, i) => head.setUint32(i * 4, v, true));
+  return joined([new Uint8Array(head.buffer), body]);
+}
+const names = (list: { name: string }[]): string[] => list.map((f) => f.name);
+const GIF = latin1("GIF89a\x01\0\x01\0"), PDF = latin1("%PDF-1.4\n");
+/** ASN.1 with short or two-byte lengths. */
+const der = (tag: number, ...parts: Uint8Array[]): Uint8Array => {
+  const b = joined(parts);
+  return joined([Uint8Array.from(b.length < 128 ? [tag, b.length] : [tag, 0x82, b.length >> 8, b.length & 255]), b]);
+};
+const oid = (last: number): Uint8Array => Uint8Array.from([6, 9, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 1, 7, last]);
+const signed = (content: Uint8Array): Uint8Array => der(0x30, oid(2), der(0xa0, der(0x30, der(2, Uint8Array.of(1)), der(0x31), der(0x30, oid(1), der(0xa0, der(4, content))), der(0x31))));
+const ENCRYPTED = der(0x30, oid(3), der(0xa0, der(0x30, der(2, Uint8Array.of(0)))));
+const OFFER = "Content-Type: multipart/mixed; boundary=x\r\nFrom: a@b.example\r\n\r\n--x\r\nContent-Type: text/plain\r\n\r\nThe offer.\r\n--x\r\nContent-Type: application/pdf; name=\"offer.pdf\"\r\n\r\n%PDF-1.4\r\n--x--\r\n";
+
+describe("attachments that say they belong to the text", () => {
+  const gmail = (html: string) => eml(`From: a@b.example\nSubject: Contract\nContent-Type: multipart/mixed; boundary=x\n\n--x\nContent-Type: text/html\n\n${html}\n--x\nContent-Type: application/pdf; name="contract.pdf"\nContent-Disposition: attachment; filename="contract.pdf"\nContent-ID: <f_1>\n\n%PDF-1.4\n--x\nContent-Type: image/gif; name="logo.gif"\nContent-ID: <logo>\n\nGIF89a\n--x--\n`);
+  const sorted = (m: MailMessage) => [names(m.files), names(m.pictures)];
+
+  it("are files unless the text shows them", () => {
+    expect(sorted(gmail("<p>see <img src='cid:LOGO'></p>"))).toEqual([["contract.pdf"], ["logo.gif"]]);
+    expect(sorted(gmail("<div style=\"background:url(cid:logo)\">x</div>"))).toEqual([["contract.pdf"], ["logo.gif"]]);
+    expect(sorted(gmail("<p>nothing</p>"))).toEqual([["contract.pdf", "logo.gif"], []]);
+    expect(sorted(gmail("<a href='cid:logo'>x</a><object data='cid:logo'></object>"))).toEqual([["contract.pdf", "logo.gif"], []]);
+    expect(sorted(gmail("<img src='cid:f_1'><img src='cid:logo'>"))).toEqual([["contract.pdf"], ["logo.gif"]]); // no browser draws a PDF here
+    expect(mailDocument(gmail("<img src='cid:f_1'><img src='cid:gone'>")).missing).toBe(1);
+  });
+  it("in a .msg, too", () => {
+    const files = [attached("logo.gif", "image/gif", GIF, "logo"), attached("photo.gif", "image/gif", GIF, "p2"), attached("plan.pdf", "application/pdf", PDF, "p3")];
+    expect(sorted(msg({ "0037": "S", "1013": bytes("<p><img src=\"cid:logo\"></p>") }, files))).toEqual([["photo.gif", "plan.pdf"], ["logo.gif"]]);
+    expect(sorted(msg({ "0037": "S", "1000": "text only" }, files))[1]).toEqual([]);
+  });
+});
+
+describe("Outlook messages made for these tests", () => {
+  it("open a message inside, with its text and files", () => {
+    const inner = bag({ "0037": "Inner", "1000": "Eleven thousand" }, 24, { "__attach_version1.0_#00000000": attached("a.pdf", "application/pdf", PDF, "x1") });
+    const m = msg({ "0037": "Outer", "1000": "see below" }, [bag({ "3705": 5, "3001": "Inner" }, 8, { "__substg1.0_3701000D": inner })]);
+    expect([m.messages[0]!.subject, m.messages[0]!.plain, names(m.messages[0]!.files)]).toEqual(["Inner", "Eleven thousand", ["a.pdf"]]);
+  });
+  it("give the files of a signed mail, with or without a text beside it", () => {
+    const whole = bytes(OFFER), clear = bytes(`Content-Type: multipart/signed; boundary=s\r\nFrom: a@b.example\r\n\r\n--s\r\n${OFFER}\r\n--s\r\nContent-Type: application/pkcs7-signature; name=smime.p7s\r\n\r\nx\r\n--s--\r\n`);
+    for (const body of [{}, { "1000": "The offer." }, { "1009": rtf("{\\rtf1\\ansi The offer.}") }] as Record<string, string | Uint8Array>[]) {
+      expect(names(msg({ "0037": "S", ...body }, [attached("smime.p7m", "application/pkcs7-mime", signed(whole))]).files)).toEqual(["offer.pdf"]);
+      expect(names(msg({ "0037": "S", ...body }, [attached("smime.p7m", "multipart/signed", clear)]).files)[0]).toBe("offer.pdf");
+    }
+    // A signed document that somebody attached is a file, not the mail.
+    expect(names(msg({ "0037": "S", "1000": "see attached" }, [attached("contract.pdf.p7m", "application/pkcs7-mime", signed(PDF))]).files)).toEqual(["contract.pdf.p7m"]);
+  });
+  it("say that a mail is encrypted; beside a text it stays a file", () => {
+    const file = attached("smime.p7m", "application/pkcs7-mime", ENCRYPTED);
+    expect(() => msg({ "0037": "Secret" }, [file])).toThrow(expect.objectContaining({ code: "encrypted" }));
+    expect(names(msg({ "0037": "Secret", "1000": "This mail is encrypted." }, [file]).files)).toEqual(["smime.p7m"]);
+  });
+  it("with a body in RTF only neither crash nor hang, and keep their letters", () => {
+    const text = (s: string) => msg({ "0037": "S", "1009": rtf(s) }).plain;
+    expect(text("{\\rtf1\\ansi before \\u-70000 ? after}")).toMatch(/^before . ?after$/s);
+    expect(text("{\\rtf1\\ansi\\ansicpg9999999999 caf\\'e9}")).toBe("café");
+    expect(text(`{\\rtf1\\ansi a${" ".repeat(200_000)}b}`)).toHaveLength(200_002);
+    expect(text("{\\rtf1\\ansi{\\fonttbl{\\f0\\fcharset204 A;}{\\f1\\fcharset128 B;}}\\f0 \\'cf\\'f0\\'e8 \\f1 \\'93\\'fa\\'96\\'7b}")).toBe("При 日本");
+    expect(text("{\\rtf1\\ansi smile \\u-10179?\\u-8704? end}")).toBe("smile 😀 end");
+  }, 5000);
+  it("read 8-bit text that is said to be UTF-16", () => expect(msg({ "0037001E": latin1("Gr\xfc\xdfe"), "1000001E": latin1("caf\xe9"), "3FFD": 1200 })).toMatchObject({ subject: "Grüße", plain: "café" }));
+  it("say what of an appointment or a contact is not shown", () => {
+    expect([codes(msg({ "0037": "S", "001A": "IPM.Appointment" })), codes(msg({ "0037": "S", "001A": "IPM.Contact" })), codes(msg({ "0037": "S", "001A": "IPM.Note" }))]).toEqual([["calendar"], ["item"], []]);
+  });
+});
+
+it("opens a signed mail that is attached, and keeps an encrypted one with its subject", () => {
+  const p7m = (b: Uint8Array) => `Content-Type: application/pkcs7-mime; name=smime.p7m\nContent-Transfer-Encoding: base64\n\n${Buffer.from(b).toString("base64")}`;
+  const m = eml(`From: a@b.example\nSubject: Fwd\nContent-Type: multipart/mixed; boundary=o\n\n--o\nContent-Type: message/rfc822\n\nFrom: c@d.example\nSubject: Signed\n${p7m(signed(bytes(OFFER)))}\n--o\nContent-Type: message/rfc822\n\nFrom: c@d.example\nSubject: Secret\n${p7m(ENCRYPTED)}\n--o--\n`);
+  expect(m.messages.map((x) => [x.subject, x.plain?.trim() ?? null, names(x.files), x.original !== null])).toEqual([["Signed", "The offer.", ["offer.pdf"], true], ["Secret", null, ["smime.p7m"], true]]);
+});
+
+describe("wrong labels", () => {
+  it("UTF-8 is read as UTF-8 under every Western, Central European, Cyrillic or Greek name, and in bare headers", () => {
+    for (const label of ["us-ascii", "iso-8859-1", "iso-8859-2", "iso-8859-15", "windows-1250", "windows-1251", "koi8-r", "windows-1253"]) expect(decodeText(bytes("Grüße, žluťoučký"), label) ?? decodeForDisplay(bytes("Grüße, žluťoučký"), label).text, label).toBe("Grüße, žluťoučký");
+    const m = openMail(bytes("From: Jörg Müller <j@b.example>\r\nSubject: Grüße, 회의 자료\r\nContent-Type: text/plain\r\n\r\nПривет\r\n"), "x.eml");
+    expect([m.subject, m.from[0]!.name, m.plain]).toEqual(["Grüße, 회의 자료", "Jörg Müller", "Привет\n"]);
+  });
+  it("but real 8-bit text is not taken for UTF-8", () => {
+    expect(decodeText(latin1("\xd0\xb0"), "windows-1251")).toBe("Р°");
+    expect(decodeText(latin1("\xc5\xa3"), "koi8-r")).toBe("её");
+    expect(decodeText(latin1("\xc2\xa1\xc2\xa1\xc2\xa1\xc2\xa1"), "windows-874")).toBe("ยกยกยกยก");
+  });
+  it("signs of Windows under the names of ISO", () => {
+    const signs = latin1("\x9325 \x80\x94 \x96 \x85");
+    for (const label of ["iso-8859-1", "iso-8859-2", "iso-8859-7", "iso-8859-9", "iso-8859-13", "iso-8859-15"]) expect(decodeText(signs, label), label).toBe(label === "iso-8859-13" || label === "iso-8859-7" ? "“25 €” – …" : "“25 €” – …");
+    expect(decodeText(latin1("\x8alechta \x9e"), "iso-8859-2")).toBe("Šlechta ž");
+    expect(decodeText(latin1("\xa4 \xbd"), "iso-8859-15")).toBe("€ œ");
+  });
+  it("Japanese with the signs of row 13, in all three encodings", () => {
+    expect(decodeText(latin1("\x1b$B-!-j|b\x1b(B 5"), "iso-2022-jp")).toBe("①㈱髙 5");
+    expect(decodeText(latin1("\x87\x40\x87\x8a\xfb\xfc"), "shift_jis")).toBe("①㈱髙");
+    expect(decodeText(latin1("\xad\xa1\xad\xea\xfc\xe2"), "euc-jp")).toBe("①㈱髙");
+  });
+  it("one damaged byte does not empty a UTF-8 text", () => expect(decodeForDisplay(bytes("日本語のメール").subarray(0, 20), "utf-8").text).toMatch(/^日本語のメー/));
+});
+
+it("decodes uuencoded files, also in the base64 form", () => {
+  const part = (encoding: string, text: string) => eml(`From: a@b.example\nContent-Type: application/octet-stream; name=a.txt\nContent-Transfer-Encoding: ${encoding}\n\n${text}\n`).files[0]!.data;
+  expect(new TextDecoder().decode(part("x-uuencode", "begin 644 a.txt\n#0V%T\n`\nend"))).toBe("Cat");
+  expect(new TextDecoder().decode(part("uuencode", "begin-base64 644 a.txt\nQ2F0\n===="))).toBe("Cat");
+});
+
+it("a document signed twice keeps its own name", () => expect(names(openMail(signed(signed(PDF)), "contract.pdf.p7m.p7m").files)).toEqual(["contract.pdf"]));
+
+it("names that only differ for JavaScript, and names Windows keeps for itself", () => {
+  expect(uniqueNames(["λόγος.txt", "ΛΌΓΟΣ.TXT"])[1]).toBe("ΛΌΓΟΣ (2).TXT");
+  expect(["COM¹.txt", "con .txt", "CONIN$"].map(safeFileName)).toEqual(["_COM¹.txt", "_con .txt", "_CONIN$"]);
+  expect(["a.xll", "a.jnlp", "a.settingcontent-ms", "a.py", "a.docx", "a.txt"].map(canRun)).toEqual([true, true, true, true, false, false]);
+});

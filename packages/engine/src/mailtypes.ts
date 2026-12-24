@@ -97,7 +97,7 @@ export function emptyMessage(source: MailMessage["source"]): MailMessage {
   };
 }
 
-const INFO = new Set(["rtf-body", "calendar", "ole", "linked", "empty-attachment", "winmail", "missing-pictures", "zone"]);
+const INFO = new Set(["rtf-body", "calendar", "item", "ole", "linked", "empty-attachment", "winmail", "missing-pictures", "zone"]);
 
 const NOTES = {
   "cut-short": "The file ends too early. What was read before that point is shown.",
@@ -106,6 +106,7 @@ const NOTES = {
   "rtf-body": "The text of this mail is stored as rich text (RTF). It is shown without its formatting.",
   "rtf-damaged": "The rich text (RTF) of this mail is damaged. The text may be incomplete.",
   "calendar": "This is a calendar item. Its text and files are shown, but not its time and place.",
+  "item": "This is a contact, a task or a note. Its text and files are shown, but not its other fields.",
   "ole": "“{name}” is an object embedded by Office. It cannot be saved here.",
   "linked": "“{name}” was attached as a link. The file itself is not in this mail.",
   "empty-attachment": "“{name}” is listed as an attachment, but it is empty.",
@@ -131,6 +132,12 @@ export const MAIL_TEMPLATES: string[] = [...Object.values(ERRORS), ...Object.val
 export function addNote(notes: MailNote[], code: MailNoteCode, params: Params = {}): void {
   if (notes.some((n) => n.code === code && n.params.name === params.name)) return;
   notes.push({ code, level: INFO.has(code) ? "info" : "damage", template: NOTES[code], params });
+}
+
+/** What Outlook keeps beside mail has fields that are not shown. `kind` is its message class. */
+export function noteKind(notes: MailNote[], kind: string): void {
+  if (/^IPM\.(Schedule\.Meeting|Appointment|OLE\.CLASS\.)/i.test(kind)) addNote(notes, "calendar");
+  else if (/^IPM\.(Contact|DistList|Task|StickyNote|Activity)/i.test(kind)) addNote(notes, "item");
 }
 
 /** Messages inside messages: how deep, and how many in one file. */
