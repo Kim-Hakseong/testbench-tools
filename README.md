@@ -96,6 +96,9 @@ node scripts/monthly.mjs         # month-over-month search/usage review (needs t
 node scripts/make-og.mjs         # regenerate social preview cards
 ```
 
+App Store links of apps that are not on sale yet are one line each in
+`apps/web/content/store-links.json`. While a line is empty, no page shows a link.
+
 Social cards are generated on demand rather than during the build, so rerun
 `make-og.mjs` after changing a tool's name or description.
 

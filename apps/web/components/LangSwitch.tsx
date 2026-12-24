@@ -11,7 +11,9 @@ import {
   type SiteLocale,
 } from "@/content/i18n";
 
-// Tool and Noctra paths that also exist under /ko/, and tool paths under /de/
+// Tool and Noctra paths that also exist under /ko/, tool paths under /de/, and
+// the page of the iPhone app under /de/ and /ja/
+const MAIL_APP = "/apps/msg-eml-viewer/";
 const PATHS = {
   ko: new Set<string>([
     ...TOOLS.filter((t) => t.locale !== "en" && t.status === "live").map(
@@ -20,7 +22,8 @@ const PATHS = {
     noctraPath("en"),
     ...NOCTRA_WAITLIST.map((p) => noctraPath("en", p.slug)),
   ]),
-  de: new Set<string>(TOOLS.filter((t) => t.deName).map((t) => `/tools/${t.slug}/`)),
+  de: new Set<string>([MAIL_APP, ...TOOLS.filter((t) => t.deName).map((t) => `/tools/${t.slug}/`)]),
+  ja: new Set<string>([MAIL_APP]),
 };
 
 /**
@@ -41,7 +44,8 @@ export function LangSwitch({ current }: { current: SiteLocale }) {
       // storage unavailable — navigation still works
     }
     // strip the current locale prefix to get the base (EN) path
-    let base = pathname;
+    // (/fr/, /it/ and /es/ hold one page each and are no site languages)
+    let base = pathname.replace(/^\/(fr|it|es)\//, "/");
     for (const l of SITE_LOCALES) {
       const prefix = LOCALE_PREFIX[l];
       if (l !== "en" && (base === prefix || base === prefix.slice(0, -1))) {

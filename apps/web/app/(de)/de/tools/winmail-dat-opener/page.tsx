@@ -90,7 +90,7 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section title="So stellt der Absender es ab">
+        <Section id="sender" title="So stellt der Absender es ab">
           <p>Schicken Sie diese Hinweise an die Person, deren Mails als winmail.dat ankommen:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>

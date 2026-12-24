@@ -7,9 +7,9 @@ export function AnswerBox({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
+    <section id={id} className="mt-10">
       <h2 className="tb-display text-2xl">{title}</h2>
       <div className="mt-3 max-w-3xl space-y-3 text-[15px] leading-relaxed text-body">
         {children}
@@ -63,10 +63,10 @@ export interface FaqItem {
   a: string;
 }
 
-export function Faq({ items }: { items: FaqItem[] }) {
+export function Faq({ items, title = "FAQ" }: { items: FaqItem[]; title?: string }) {
   return (
     <section className="mt-10">
-      <h2 className="tb-display text-2xl">FAQ</h2>
+      <h2 className="tb-display text-2xl">{title}</h2>
       <div className="mt-4 max-w-3xl divide-y divide-line-soft rounded-card border border-line-soft">
         {items.map((item) => (
           <details key={item.q} className="group px-4 py-3">
