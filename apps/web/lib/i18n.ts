@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LOCALE_PREFIX, type SiteLocale } from "@/content/i18n";
+import { TOOLS } from "@/content/tools-meta";
 
 const HUB_LANGUAGES = {
   en: "/",
@@ -19,27 +20,23 @@ export function hubAlternates(locale: SiteLocale): Metadata["alternates"] {
 }
 
 /**
- * hreflang alternates for a tool available in en + ko (PRD §4):
- * mutual tags + x-default = English.
+ * hreflang alternates for a tool page: every language the catalogue says this
+ * tool has a page in, mutual, with x-default = English.
  */
-export function toolAlternates(slug: string, locale: "en" | "ko"): Metadata["alternates"] {
+export function toolAlternates(slug: string, locale: "en" | "ko" | "de"): Metadata["alternates"] {
+  const tool = TOOLS.find((t) => t.slug === slug);
+  if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
   const en = `/tools/${slug}/`;
-  const ko = `/ko/tools/${slug}/`;
-  return {
-    canonical: locale === "en" ? en : ko,
-    languages: { en, ko, "x-default": en },
-  };
+  const languages: Record<string, string> = { en };
+  if (tool.locale !== "en") languages.ko = `/ko/tools/${slug}/`;
+  if (tool.deName) languages.de = `/de/tools/${slug}/`;
+  const canonical = languages[locale];
+  if (!canonical) throw new Error(`${slug} has no ${locale} page in tools-meta.ts`);
+  return { canonical, languages: { ...languages, "x-default": en } };
 }
 
-/** The same for a tool with an English and a German page. */
-export function toolAlternatesDe(slug: string, locale: "en" | "de"): Metadata["alternates"] {
-  const en = `/tools/${slug}/`;
-  const de = `/de/tools/${slug}/`;
-  return {
-    canonical: locale === "en" ? en : de,
-    languages: { en, de, "x-default": en },
-  };
-}
+/** Older name of the same. */
+export const toolAlternatesDe = toolAlternates;
 
 /** ko-only pages (XGT): a self-referencing ko tag only — no English variant. */
 export function koOnlyAlternates(slug: string): Metadata["alternates"] {

@@ -24,7 +24,27 @@ import { BATCH_P } from "./batch-p";
 import { BATCH_Q } from "./batch-q";
 import { BATCH_R } from "./batch-r";
 
-const SOURCES = [SHARED, BATCH_A, BATCH_B, BATCH_C, BATCH_D, BATCH_E, BATCH_F, BATCH_G, BATCH_H, BATCH_I, BATCH_J, BATCH_K, BATCH_L, BATCH_M, BATCH_N, BATCH_O, BATCH_P, BATCH_Q, BATCH_R];
+const SOURCES = [
+  SHARED,
+  BATCH_A,
+  BATCH_B,
+  BATCH_C,
+  BATCH_D,
+  BATCH_E,
+  BATCH_F,
+  BATCH_G,
+  BATCH_H,
+  BATCH_I,
+  BATCH_J,
+  BATCH_K,
+  BATCH_L,
+  BATCH_M,
+  BATCH_N,
+  BATCH_O,
+  BATCH_P,
+  BATCH_Q,
+  BATCH_R,
+];
 
 const MERGED: Record<SiteLocale, ToolDict> = Object.fromEntries(
   SITE_LOCALES.map((locale) => [

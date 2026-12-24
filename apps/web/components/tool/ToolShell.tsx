@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CARD_DESC, CATEGORY_NAMES } from "@/content/i18n";
+import { NOTES } from "@/content/notes";
 import { CATEGORIES, TOOLS } from "@/content/tools-meta";
 import { CATEGORY_ACCENT, CATEGORY_GLOW } from "@/lib/category-style";
 import { UsageBeacon } from "@/components/tool/UsageBeacon";
@@ -58,8 +59,29 @@ export function ToolShell({
             <CustomBuildCta slug={slug} locale={locale} />
           </>
         )}
+        {locale === "en" && <FieldNotes slug={slug} />}
       </div>
     </article>
+  );
+}
+
+/** Links to the field notes written about this tool's subject. */
+function FieldNotes({ slug }: { slug: string }) {
+  const notes = NOTES.filter((n) => n.tools.includes(slug));
+  if (notes.length === 0) return null;
+  return (
+    <aside className="mt-8">
+      <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">Field notes</h2>
+      <ul className="mt-2 space-y-1 text-[14px]">
+        {notes.map((n) => (
+          <li key={n.slug}>
+            <Link href={`/notes/${n.slug}/`} className="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
+              {n.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
@@ -76,16 +98,18 @@ export function RelatedTools({ slugs, locale = "en" }: { slugs: string[]; locale
       <h2 className="tb-display text-2xl">{ko ? "관련 툴" : de ? "Weitere Tools" : "Related tools"}</h2>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {tools.map((tool) => {
-          // On ko pages, link into /ko/ when the tool has a Korean page; else EN page.
+          // On ko and de pages, link to the page in that language where there is one; else EN page.
           const hasKo = tool.locale !== "en" && tool.status === "live";
           const href =
             ko && hasKo
               ? `/ko/tools/${tool.slug}/`
+              : de && tool.deName
+                ? `/de/tools/${tool.slug}/`
               : tool.locale === "ko"
                 ? `/ko/tools/${tool.slug}/`
                 : `/tools/${tool.slug}/`;
-          const name = ko ? tool.koName ?? tool.name : tool.name;
-          const description = (ko ? tool.koDescription : de ? CARD_DESC.de?.[tool.slug] : undefined) ?? tool.description;
+          const name = (ko ? tool.koName : de ? tool.deName : undefined) ?? tool.name;
+          const description = (ko ? tool.koDescription : de ? tool.deDescription ?? CARD_DESC.de?.[tool.slug] : undefined) ?? tool.description;
           const soonLabel = ko ? "준비 중" : "Soon";
           const inner = (
             <>
