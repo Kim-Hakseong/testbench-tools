@@ -31,6 +31,8 @@ const CHROME =
 // Catalogue
 // ---------------------------------------------------------------------------
 
+const GERMAN_CATEGORY = { "file-tools": "Datei-Tools", "sensor-signal": "Sensor & Signal", "embedded-mcu": "Embedded & MCU" };
+
 /**
  * Reads the catalogue out of the TypeScript source.
  *
@@ -60,6 +62,17 @@ function readCatalogue() {
       eyebrow: categories.get(category[1]) ?? "Tools",
       href: `/tools/${slug[1]}/`,
     });
+    // A tool with a German page has a German card. (The Korean ones share the English card.)
+    const de = /deName: "([^"]+)", deDescription: "([^"]+)"/.exec(line);
+    if (de && !STATIC_CARDS.some((c) => c.slug === `${slug[1]}-de`)) {
+      tools.push({
+        slug: `${slug[1]}-de`,
+        name: de[1],
+        description: de[2],
+        eyebrow: GERMAN_CATEGORY[category[1]] ?? categories.get(category[1]) ?? "Tools",
+        href: `/de/tools/${slug[1]}/`,
+      });
+    }
   }
 
   if (categories.size < 8 || tools.length < 50) {
