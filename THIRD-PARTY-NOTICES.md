@@ -101,6 +101,13 @@ Dictionary, Copyright GS1 AISBL, Apache License 2.0
 site needs. The code that uses it is ours. GS1 is a registered trademark of
 GS1 AISBL; this site is not affiliated with GS1.
 
+## CRC models
+
+The names, parameters and check values of the CRC models in
+`packages/engine/src/checksum.ts` and `packages/engine/vectors/crc-reveng.json`
+follow the Catalogue of parametrised CRC algorithms by Greg Cook
+(reveng.sourceforge.io/crc-catalogue).
+
 ## Trademarks
 
 Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, OpenOffice, Affinity, TestStand, TDMS, CANape, INCA, Teradyne, Advantest, AUTOSAR, Vector, CANoe, CANalyzer, PEAK, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,

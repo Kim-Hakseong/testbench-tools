@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, DataWell, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
+import { CrcModels } from "@/components/tool/CrcModels";
 import { CrcTool } from "@/components/tool/CrcTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/crc-8/" },
-  title: "CRC-8 Calculator — standard and MAXIM/Dallas variants",
+  title: "CRC-8 Calculator — SAE J1850, AUTOSAR, SMBus, MAXIM",
   description:
-    "Free online CRC-8 calculator for hex or ASCII data: plain CRC-8 (poly 0x07) and CRC-8/MAXIM (Dallas 1-Wire, poly 0x31). 100% in your browser.",
+    "Free online CRC-8 calculator for hex or ASCII data: SAE J1850, AUTOSAR (0x2F), SMBus, Maxim 1-Wire, Sensirion, ROHC and more, with the check value of each. In your browser.",
   openGraph: { url: "/tools/crc-8/",
-    images: ["/og/crc-8.png"], siteName: "TestBench.tools", title: "CRC-8 Calculator — standard and MAXIM/Dallas variants", description: "Plain CRC-8 (poly 0x07) and CRC-8/MAXIM (Dallas 1-Wire, poly 0x31) over hex or ASCII data.", type: "website" },
+    images: ["/og/crc-8.png"], siteName: "TestBench.tools", title: "CRC-8 Calculator — SAE J1850, AUTOSAR, SMBus, MAXIM", description: "CRC-8 in 14 variants over hex or ASCII data: SAE J1850, AUTOSAR, SMBus, Maxim 1-Wire, Sensirion and others.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
   {
     q: "Which CRC-8 variants does this page compute?",
-    a: "Plain CRC-8 (polynomial 0x07, init 0x00, no reflection — check value 0xF4 over 123456789) and CRC-8/MAXIM (polynomial 0x31 reflected, init 0x00, check 0xA1), the algorithm Dallas/Maxim 1-Wire devices such as the DS18B20 use for their scratchpad and ROM CRCs.",
+    a: "Fourteen, chosen in the list: plain CRC-8 (polynomial 0x07, used by the SMBus PEC), MAXIM (0x31 reflected, for 1-Wire devices such as the DS18B20), SAE J1850 (0x1D) and AUTOSAR (0x2F) from cars, NRSC-5 as Sensirion sensors use it, and nine others. The table below lists the parameters and check value of each.",
+  },
+  {
+    q: "What is the difference between CRC-8 SAE J1850 and SAE J1850 ZERO?",
+    a: "Only the start value and the final XOR: 0xFF for both in SAE J1850, 0x00 for both in the ZERO variant, which the catalogue lists as CRC-8/GSM-A. Over 123456789 they give 0x4B and 0x37. AUTOSAR E2E profile 1 uses the ZERO variant.",
+  },
+  {
+    q: "Which CRC-8 do Sensirion sensors use?",
+    a: "Polynomial 0x31, start value 0xFF, no reflection: CRC-8/NRSC-5 in the list. The data sheets give an example to check with: the bytes BE EF have the CRC 0x92.",
   },
   {
     q: "My sensor datasheet says poly 0x31 but my result doesn't match — why?",
@@ -59,16 +68,15 @@ export default function Page() {
     <>
       <JsonLd data={toolJsonLd({ name: "CRC-8 Calculator", description: metadata.description!, slug: "crc-8", faqs: FAQS })} />
       <ToolShell slug="crc-8">
-        <CrcTool presetNames={["CRC-8", "CRC-8/MAXIM"]} />
+        <CrcTool presetNames={["CRC-8", "CRC-8/MAXIM", "CRC-8/SAE-J1850", "CRC-8/GSM-A", "CRC-8/AUTOSAR", "CRC-8/NRSC-5", "CRC-8/ROHC", "CRC-8/I-432-1", "CRC-8/OPENSAFETY", "CRC-8/DVB-S2", "CRC-8/BLUETOOTH", "CRC-8/TECH-3250", "CRC-8/CDMA2000", "CRC-8/WCDMA"]} />
         <AdSlot id="crc-8-results" />
 
         <AnswerBox>
-          This tool computes 8-bit CRCs over hex bytes or ASCII text in the two
-          models that dominate practice: plain CRC-8 (polynomial{" "}
-          <code>0x07</code>) and CRC-8/MAXIM, the reflected polynomial{" "}
-          <code>0x31</code> algorithm used by Dallas/Maxim 1-Wire sensors.
-          Reference check values over <code>123456789</code>: plain{" "}
-          <code>0xF4</code>, MAXIM <code>0xA1</code>.
+          This tool computes 8-bit CRCs over hex bytes or ASCII text in 14
+          models: plain CRC-8 (polynomial <code>0x07</code>), MAXIM for 1-Wire
+          sensors, SAE J1850 and AUTOSAR for cars, the CRC of Sensirion sensors
+          and others. If you do not know which one your device uses, compute the
+          CRC of a message you trust and go through the list until it fits.
         </AnswerBox>
 
         <Section title="How it works">
@@ -102,14 +110,7 @@ export default function Page() {
         <AdSlot id="crc-8-content" />
 
         <Section title="Parameters">
-          <ParamsTable
-            rows={[
-              { name: "CRC-8", value: "poly 0x07 · init 0x00 · no reflect", note: "check 0xF4" },
-              { name: "CRC-8/MAXIM", value: "poly 0x31 · init 0x00 · reflected", note: "check 0xA1 · 1-Wire" },
-              { name: "Width", value: "8 bits", note: "detects 8-bit bursts" },
-              { name: "Other models", value: "Custom CRC tool", note: "any poly/init/xorout" },
-            ]}
-          />
+          <CrcModels width={8} />
         </Section>
 
         <Section title="C implementation">
@@ -117,7 +118,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["custom-crc", "crc-16-modbus", "crc-identifier"]} />
+        <RelatedTools slugs={["autosar-e2e", "custom-crc", "crc-identifier"]} />
       </ToolShell>
     </>
   );

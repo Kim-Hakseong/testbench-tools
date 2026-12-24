@@ -6,6 +6,7 @@ import {
   bytesToHex,
   crc,
   crcBytes,
+  crcLabel,
   getPreset,
   parseHex,
   type HexParseError,
@@ -76,7 +77,7 @@ export function CrcTool({
               >
                 {presetNames.map((n) => (
                   <option key={n} value={n}>
-                    {n}
+                    {crcLabel(n)}
                   </option>
                 ))}
               </select>
@@ -90,7 +91,7 @@ export function CrcTool({
           {value !== null && bytes ? (
             <>
               <ResultCard
-                label={preset.name}
+                label={crcLabel(preset.name)}
                 value={"0x" + value.toString(16).toUpperCase().padStart(hexDigits, "0")}
                 size="lg"
               />

@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
+import { CrcModels } from "@/components/tool/CrcModels";
 import { CustomCrcTool } from "@/components/tool/CustomCrcTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
+import { toolAlternates } from "@/lib/i18n";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/tools/custom-crc/" },
+  alternates: toolAlternates("custom-crc", "en"),
   title: "Custom CRC Calculator — any width, poly, init, reflect, xorout",
   description:
     "Free online parameterized CRC calculator: set width (1–32), polynomial, init, RefIn/RefOut and XorOut to match any CRC model. Runs 100% in your browser.",
@@ -130,6 +132,15 @@ export default function Page() {
               { name: "XorOut", value: "hex", note: "XORed into the final value" },
             ]}
           />
+        </Section>
+
+        <Section title="The models in the list">
+          <p>
+            “Load preset” fills in the parameters of these models. The check
+            value is the CRC of the ASCII string <code>123456789</code>. Names,
+            parameters and check values follow the RevEng catalogue by Greg Cook.
+          </p>
+          <CrcModels />
         </Section>
 
         <Section title="Python implementation">
