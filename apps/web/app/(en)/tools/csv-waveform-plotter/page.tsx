@@ -107,7 +107,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["tdms-to-csv", "tdms-viewer", "hex-file-viewer"]} />
+        <RelatedTools slugs={["tdms-to-csv", "tdms-viewer", "mf4-viewer"]} />
       </ToolShell>
     </>
   );

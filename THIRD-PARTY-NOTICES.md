@@ -45,6 +45,15 @@ that folder). They are used by tests only and are not part of the website.
 `apps/web/public/samples/sample-shop.accdb` is ours; its people, companies and
 orders are made up.
 
+## Measurement file reader (MF4 / MDF)
+
+`packages/engine/src/files/mdf*.ts` and `inflate.ts` are our own code, written
+from public descriptions of the ASAM MDF format, RFC 1950 and RFC 1951. asammdf
+(Copyright Daniel Hrisca, LGPL-3.0) was used as a program to make the test files
+under `packages/engine/vectors/mdf/` and the expected values, and is not part of
+this repository. The signals in them and in
+`apps/web/public/samples/sample-drive.mf4` are made up.
+
 ## Mail reader
 
 `packages/engine/src/mail*.ts` is our own code. It was written after the reader
