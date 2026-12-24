@@ -2,23 +2,24 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
+import { CrcModels } from "@/components/tool/CrcModels";
 import { CrcTool } from "@/components/tool/CrcTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/crc-32/" },
-  title: "CRC-32 Calculator — online, instant",
+  title: "CRC-32 Calculator — also CRC-32C, MPEG-2, BZIP2, AUTOSAR",
   description:
-    "Free online CRC-32 (ISO-HDLC) calculator for hex bytes or ASCII text. Instant results with byte-order views. Runs 100% in your browser.",
+    "Free online CRC-32 calculator for hex bytes or ASCII text: the usual CRC-32, CRC-32C (Castagnoli), MPEG-2, BZIP2, POSIX cksum and AUTOSAR, in both byte orders. In your browser.",
   openGraph: { url: "/tools/crc-32/",
-    images: ["/og/crc-32.png"], siteName: "TestBench.tools", title: "CRC-32 Calculator — online, instant", description: "Free online CRC-32 (ISO-HDLC) calculator for hex bytes or ASCII text. Instant results with byte-order views. Runs 100% in your browser.", type: "website" },
+    images: ["/og/crc-32.png"], siteName: "TestBench.tools", title: "CRC-32 Calculator — also CRC-32C, MPEG-2, BZIP2, AUTOSAR", description: "CRC-32, CRC-32C, MPEG-2, BZIP2, POSIX cksum and AUTOSAR over hex bytes or ASCII text, in both byte orders.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
   {
     q: "Which CRC-32 does this calculate?",
-    a: "The ubiquitous ISO-HDLC variant: polynomial 0x04C11DB7, init 0xFFFFFFFF, reflected input and output, final XOR 0xFFFFFFFF. Its check value over the ASCII string 123456789 is 0xCBF43926.",
+    a: "Seven, chosen in the list. The first is the ubiquitous ISO-HDLC variant: polynomial 0x04C11DB7, init 0xFFFFFFFF, reflected input and output, final XOR 0xFFFFFFFF. Its check value over the ASCII string 123456789 is 0xCBF43926.",
   },
   {
     q: "Why do reflected implementations use 0xEDB88320?",
@@ -26,7 +27,15 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "My firmware gives a different value for the same bytes — why?",
-    a: "Check the model parameters: some systems use the same polynomial with different init/xorout or without reflection (e.g. the BZIP2 variant, check value 0xFC891918). The Custom CRC tool on this site lets you match any parameter combination.",
+    a: "Check the model parameters: some systems use the same polynomial with different init/xorout or without reflection (e.g. the BZIP2 variant, check value 0xFC891918). Go through the list, or match any parameter combination with the Custom CRC tool.",
+  },
+  {
+    q: "What does the CRC unit of an STM32 calculate?",
+    a: "By default polynomial 0x04C11DB7, start value 0xFFFFFFFF, no reflection and no final XOR: that is CRC-32/MPEG-2 in the list. The unit takes 32-bit words with the high byte first, so on a little-endian core swap the bytes of each word before you compare.",
+  },
+  {
+    q: "What is CRC-32C?",
+    a: "The Castagnoli polynomial 0x1EDC6F41, used by iSCSI, SCTP, Btrfs and ext4 and calculated by the crc32 instruction of x86 processors. It gives 0xE3069283 over 123456789.",
   },
   {
     q: "How do I verify this tool?",
@@ -63,12 +72,12 @@ export default function Page() {
         })}
       />
       <ToolShell slug="crc-32">
-        <CrcTool presetNames={["CRC-32"]} />
+        <CrcTool presetNames={["CRC-32", "CRC-32/ISCSI", "CRC-32/MPEG-2", "CRC-32/BZIP2", "CRC-32/JAMCRC", "CRC-32/CKSUM", "CRC-32/AUTOSAR"]} />
         <AdSlot id="crc-32-results" />
 
         <AnswerBox>
-          This tool computes the standard 32-bit CRC (the ISO-HDLC model) over
-          hex bytes or ASCII text, entirely in your browser. The reference check
+          This tool computes the standard 32-bit CRC (the ISO-HDLC model) and six
+          relatives over hex bytes or ASCII text, entirely in your browser. The reference check
           value: ASCII <code>123456789</code> → <code>0xCBF43926</code>. Both
           little- and big-endian byte views are shown so you can match whatever
           layout your protocol or file format expects.
@@ -89,8 +98,8 @@ export default function Page() {
             The same model family includes CRC-32/BZIP2, which keeps the same
             polynomial, init and final XOR but does not reflect — its check value
             over <code>123456789</code> is <code>0xFC891918</code>. If your
-            device reports that value, it is the unreflected variant; you can
-            reproduce it with the Custom CRC tool.
+            device reports that value, it is the unreflected variant, also in the
+            list.
           </p>
         </Section>
 
@@ -119,6 +128,8 @@ export default function Page() {
               { name: "Check (“123456789”)", value: "0xCBF43926" },
             ]}
           />
+          <p>The seven models in the list, with their check values:</p>
+          <CrcModels width={32} />
         </Section>
 
         <Section title="Python implementation">

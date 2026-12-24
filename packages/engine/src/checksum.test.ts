@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { crc, crcBytes, CRC_PRESETS, getPreset, sum8, xor8 } from "./checksum";
+import { crc, crcBytes, CRC_ALIASES, CRC_PRESETS, crcLabel, getPreset, sum8, xor8 } from "./checksum";
 import { asciiToBytes, bytesToHex, parseHex } from "./convert";
 import vectors from "../vectors/checksum.json";
 import catalogChecks from "../vectors/crc-catalog-checks.json";
+import reveng from "../vectors/crc-reveng.json";
 
 const DATA = asciiToBytes("123456789");
 
@@ -44,12 +45,31 @@ describe("§9.1 checksum golden vectors ('123456789')", () => {
 });
 
 describe("§9.5 catalog check snapshot (fixed at W2 — immutable)", () => {
-  it("every preset reproduces its pinned check value", () => {
-    const pinned = catalogChecks.checks as Record<string, string>;
-    expect(Object.keys(pinned).sort()).toEqual(CRC_PRESETS.map((p) => p.name).sort());
-    for (const preset of CRC_PRESETS) {
-      expect(crc(DATA, preset), preset.name).toBe(Number(pinned[preset.name]));
+  it("every preset of W2 reproduces its pinned check value", () => {
+    for (const [name, check] of Object.entries(catalogChecks.checks as Record<string, string>)) {
+      expect(crc(DATA, getPreset(name)), name).toBe(Number(check));
     }
+  });
+});
+
+describe("the RevEng catalogue", () => {
+  it(`${reveng.length} algorithms of up to 32 bits give the check value of the catalogue`, () => {
+    for (const a of reveng) expect(crc(DATA, a), a.name).toBe(a.check);
+  });
+  it("every preset is one of them, bit for bit", () => {
+    const key = (a: { width: number; poly: number; init: number; refin: boolean; refout: boolean; xorout: number }) => [a.width, a.poly, a.init, a.refin, a.refout, a.xorout].join();
+    const known = new Map(reveng.map((a) => [key(a), a.name]));
+    for (const p of CRC_PRESETS) {
+      expect(known.has(key(p)), p.name).toBe(true);
+      // The names of W2 are the usual ones; the later ones are those of the catalogue.
+      if (!(p.name in catalogChecks.checks)) expect(known.get(key(p))).toBe(p.name);
+    }
+    expect(new Set(CRC_PRESETS.map((p) => p.name)).size).toBe(CRC_PRESETS.length);
+    for (const name of Object.keys(CRC_ALIASES)) expect(getPreset(name)).toBeDefined();
+    expect(crcLabel("CRC-16/MODBUS")).toBe("CRC-16/MODBUS");
+  });
+  it("the example of Sensirion's data sheets: BE EF gives 92", () => {
+    expect(crc(Uint8Array.of(0xbe, 0xef), getPreset("CRC-8/NRSC-5"))).toBe(0x92);
   });
 });
 

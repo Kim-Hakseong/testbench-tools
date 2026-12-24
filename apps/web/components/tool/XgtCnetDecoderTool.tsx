@@ -102,7 +102,7 @@ export function XgtCnetDecoderTool() {
               />
               {frame.errorCode && (
                 <ResultCard
-                  label={t("Error")}
+                  label={t("Error code")}
                   value={`${frame.errorCode} — ${frame.errorText ?? "not in the published table"}`}
                 />
               )}

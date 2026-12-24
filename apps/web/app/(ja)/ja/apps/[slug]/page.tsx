@@ -15,7 +15,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!app) return {};
   const d = APP_DETAIL.ja.apps[app.slug];
   return {
-    title: `${app.name} — ${app.platforms.join(", ")}`,
+    title: d ? `${app.name}: ${d.tagline.replace(/[.。]$/, "")}` : app.name,
     description: `${d?.tagline ?? app.description} ${APP_DETAIL.ja.metaSuffix}`,
     alternates: sharedAlternates(`apps/${params.slug}`, "ja"),
     openGraph: { images: ["/og/default.png"], url: `/ja/apps/${params.slug}/` },

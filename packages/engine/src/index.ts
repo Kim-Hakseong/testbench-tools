@@ -4,6 +4,7 @@
 export const ENGINE_VERSION = "0.0.1";
 
 export * from "./checksum";
+export * from "./e2e";
 export * from "./convert";
 export * from "./modbus";
 export * from "./identify";
@@ -15,6 +16,7 @@ export * from "./nmea";
 export * from "./analog";
 export * from "./eseries";
 export * from "./mcu";
+export * from "./cantiming";
 export * from "./cstruct";
 export * from "./firmware";
 export * from "./filetools";

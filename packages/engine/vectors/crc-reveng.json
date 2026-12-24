@@ -1,0 +1,1042 @@
+[
+{
+"name": "CRC-10/ATM",
+"width": 10,
+"poly": 563,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 409
+},
+{
+"name": "CRC-10/CDMA2000",
+"width": 10,
+"poly": 985,
+"init": 1023,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 563
+},
+{
+"name": "CRC-10/GSM",
+"width": 10,
+"poly": 373,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 1023,
+"check": 298
+},
+{
+"name": "CRC-11/FLEXRAY",
+"width": 11,
+"poly": 901,
+"init": 26,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 1443
+},
+{
+"name": "CRC-11/UMTS",
+"width": 11,
+"poly": 775,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 97
+},
+{
+"name": "CRC-12/CDMA2000",
+"width": 12,
+"poly": 3859,
+"init": 4095,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 3405
+},
+{
+"name": "CRC-12/DECT",
+"width": 12,
+"poly": 2063,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 3931
+},
+{
+"name": "CRC-12/GSM",
+"width": 12,
+"poly": 3377,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 4095,
+"check": 2868
+},
+{
+"name": "CRC-12/UMTS",
+"width": 12,
+"poly": 2063,
+"init": 0,
+"refin": false,
+"refout": true,
+"xorout": 0,
+"check": 3503
+},
+{
+"name": "CRC-13/BBC",
+"width": 13,
+"poly": 7413,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 1274
+},
+{
+"name": "CRC-14/DARC",
+"width": 14,
+"poly": 2053,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 2093
+},
+{
+"name": "CRC-14/GSM",
+"width": 14,
+"poly": 8237,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 16383,
+"check": 12462
+},
+{
+"name": "CRC-15/CAN",
+"width": 15,
+"poly": 17817,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 1438
+},
+{
+"name": "CRC-15/MPT1327",
+"width": 15,
+"poly": 26645,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 1,
+"check": 9574
+},
+{
+"name": "CRC-16/ARC",
+"width": 16,
+"poly": 32773,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 47933
+},
+{
+"name": "CRC-16/CDMA2000",
+"width": 16,
+"poly": 51303,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 19462
+},
+{
+"name": "CRC-16/CMS",
+"width": 16,
+"poly": 32773,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 44775
+},
+{
+"name": "CRC-16/DDS-110",
+"width": 16,
+"poly": 32773,
+"init": 32781,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 40655
+},
+{
+"name": "CRC-16/DECT-R",
+"width": 16,
+"poly": 1417,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 1,
+"check": 126
+},
+{
+"name": "CRC-16/DECT-X",
+"width": 16,
+"poly": 1417,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 127
+},
+{
+"name": "CRC-16/DNP",
+"width": 16,
+"poly": 15717,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 65535,
+"check": 60034
+},
+{
+"name": "CRC-16/EN-13757",
+"width": 16,
+"poly": 15717,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 65535,
+"check": 49847
+},
+{
+"name": "CRC-16/GENIBUS",
+"width": 16,
+"poly": 4129,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 65535,
+"check": 54862
+},
+{
+"name": "CRC-16/GSM",
+"width": 16,
+"poly": 4129,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 65535,
+"check": 52796
+},
+{
+"name": "CRC-16/IBM-3740",
+"width": 16,
+"poly": 4129,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 10673
+},
+{
+"name": "CRC-16/IBM-SDLC",
+"width": 16,
+"poly": 4129,
+"init": 65535,
+"refin": true,
+"refout": true,
+"xorout": 65535,
+"check": 36974
+},
+{
+"name": "CRC-16/ISO-IEC-14443-3-A",
+"width": 16,
+"poly": 4129,
+"init": 50886,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 48901
+},
+{
+"name": "CRC-16/KERMIT",
+"width": 16,
+"poly": 4129,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 8585
+},
+{
+"name": "CRC-16/LJ1200",
+"width": 16,
+"poly": 28515,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 48628
+},
+{
+"name": "CRC-16/M17",
+"width": 16,
+"poly": 22837,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 30507
+},
+{
+"name": "CRC-16/MAXIM-DOW",
+"width": 16,
+"poly": 32773,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 65535,
+"check": 17602
+},
+{
+"name": "CRC-16/MCRF4XX",
+"width": 16,
+"poly": 4129,
+"init": 65535,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 28561
+},
+{
+"name": "CRC-16/MODBUS",
+"width": 16,
+"poly": 32773,
+"init": 65535,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 19255
+},
+{
+"name": "CRC-16/NRSC-5",
+"width": 16,
+"poly": 2059,
+"init": 65535,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 41062
+},
+{
+"name": "CRC-16/OPENSAFETY-A",
+"width": 16,
+"poly": 22837,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 23864
+},
+{
+"name": "CRC-16/OPENSAFETY-B",
+"width": 16,
+"poly": 30043,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 8446
+},
+{
+"name": "CRC-16/PROFIBUS",
+"width": 16,
+"poly": 7631,
+"init": 65535,
+"refin": false,
+"refout": false,
+"xorout": 65535,
+"check": 43033
+},
+{
+"name": "CRC-16/RIELLO",
+"width": 16,
+"poly": 4129,
+"init": 45738,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 25552
+},
+{
+"name": "CRC-16/SPI-FUJITSU",
+"width": 16,
+"poly": 4129,
+"init": 7439,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 58828
+},
+{
+"name": "CRC-16/T10-DIF",
+"width": 16,
+"poly": 35767,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 53467
+},
+{
+"name": "CRC-16/TELEDISK",
+"width": 16,
+"poly": 41111,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 4019
+},
+{
+"name": "CRC-16/TMS37157",
+"width": 16,
+"poly": 4129,
+"init": 35308,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 9905
+},
+{
+"name": "CRC-16/UMTS",
+"width": 16,
+"poly": 32773,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 65256
+},
+{
+"name": "CRC-16/USB",
+"width": 16,
+"poly": 32773,
+"init": 65535,
+"refin": true,
+"refout": true,
+"xorout": 65535,
+"check": 46280
+},
+{
+"name": "CRC-16/XMODEM",
+"width": 16,
+"poly": 4129,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 12739
+},
+{
+"name": "CRC-17/CAN-FD",
+"width": 17,
+"poly": 92251,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 20227
+},
+{
+"name": "CRC-21/CAN-FD",
+"width": 21,
+"poly": 1058969,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 972865
+},
+{
+"name": "CRC-24/BLE",
+"width": 24,
+"poly": 1627,
+"init": 5592405,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 12737110
+},
+{
+"name": "CRC-24/FLEXRAY-A",
+"width": 24,
+"poly": 6122955,
+"init": 16702650,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 7961021
+},
+{
+"name": "CRC-24/FLEXRAY-B",
+"width": 24,
+"poly": 6122955,
+"init": 11259375,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 2040760
+},
+{
+"name": "CRC-24/INTERLAKEN",
+"width": 24,
+"poly": 3312483,
+"init": 16777215,
+"refin": false,
+"refout": false,
+"xorout": 16777215,
+"check": 11858918
+},
+{
+"name": "CRC-24/LTE-A",
+"width": 24,
+"poly": 8801531,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 13494019
+},
+{
+"name": "CRC-24/LTE-B",
+"width": 24,
+"poly": 8388707,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 2355026
+},
+{
+"name": "CRC-24/OPENPGP",
+"width": 24,
+"poly": 8801531,
+"init": 11994318,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 2215682
+},
+{
+"name": "CRC-24/OS-9",
+"width": 24,
+"poly": 8388707,
+"init": 16777215,
+"refin": false,
+"refout": false,
+"xorout": 16777215,
+"check": 2101157
+},
+{
+"name": "CRC-3/GSM",
+"width": 3,
+"poly": 3,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 7,
+"check": 4
+},
+{
+"name": "CRC-3/ROHC",
+"width": 3,
+"poly": 3,
+"init": 7,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 6
+},
+{
+"name": "CRC-30/CDMA",
+"width": 30,
+"poly": 540064199,
+"init": 1073741823,
+"refin": false,
+"refout": false,
+"xorout": 1073741823,
+"check": 79907519
+},
+{
+"name": "CRC-31/PHILIPS",
+"width": 31,
+"poly": 79764919,
+"init": 2147483647,
+"refin": false,
+"refout": false,
+"xorout": 2147483647,
+"check": 216654956
+},
+{
+"name": "CRC-32/AIXM",
+"width": 32,
+"poly": 2168537515,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 806403967
+},
+{
+"name": "CRC-32/AUTOSAR",
+"width": 32,
+"poly": 4104977171,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 4294967295,
+"check": 379048042
+},
+{
+"name": "CRC-32/BASE91-D",
+"width": 32,
+"poly": 2821953579,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 4294967295,
+"check": 2268157302
+},
+{
+"name": "CRC-32/BZIP2",
+"width": 32,
+"poly": 79764919,
+"init": 4294967295,
+"refin": false,
+"refout": false,
+"xorout": 4294967295,
+"check": 4236843288
+},
+{
+"name": "CRC-32/CD-ROM-EDC",
+"width": 32,
+"poly": 2147581979,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 1858268612
+},
+{
+"name": "CRC-32/CKSUM",
+"width": 32,
+"poly": 79764919,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 4294967295,
+"check": 1985902208
+},
+{
+"name": "CRC-32/ISCSI",
+"width": 32,
+"poly": 517762881,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 4294967295,
+"check": 3808858755
+},
+{
+"name": "CRC-32/ISO-HDLC",
+"width": 32,
+"poly": 79764919,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 4294967295,
+"check": 3421780262
+},
+{
+"name": "CRC-32/JAMCRC",
+"width": 32,
+"poly": 79764919,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 873187033
+},
+{
+"name": "CRC-32/MEF",
+"width": 32,
+"poly": 1947962583,
+"init": 4294967295,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 3535941457
+},
+{
+"name": "CRC-32/MPEG-2",
+"width": 32,
+"poly": 79764919,
+"init": 4294967295,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 58124007
+},
+{
+"name": "CRC-32/XFER",
+"width": 32,
+"poly": 175,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 3171672888
+},
+{
+"name": "CRC-4/G-704",
+"width": 4,
+"poly": 3,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 7
+},
+{
+"name": "CRC-4/INTERLAKEN",
+"width": 4,
+"poly": 3,
+"init": 15,
+"refin": false,
+"refout": false,
+"xorout": 15,
+"check": 11
+},
+{
+"name": "CRC-5/EPC-C1G2",
+"width": 5,
+"poly": 9,
+"init": 9,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 0
+},
+{
+"name": "CRC-5/G-704",
+"width": 5,
+"poly": 21,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 7
+},
+{
+"name": "CRC-5/USB",
+"width": 5,
+"poly": 5,
+"init": 31,
+"refin": true,
+"refout": true,
+"xorout": 31,
+"check": 25
+},
+{
+"name": "CRC-6/CDMA2000-A",
+"width": 6,
+"poly": 39,
+"init": 63,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 13
+},
+{
+"name": "CRC-6/CDMA2000-B",
+"width": 6,
+"poly": 7,
+"init": 63,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 59
+},
+{
+"name": "CRC-6/DARC",
+"width": 6,
+"poly": 25,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 38
+},
+{
+"name": "CRC-6/G-704",
+"width": 6,
+"poly": 3,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 6
+},
+{
+"name": "CRC-6/GSM",
+"width": 6,
+"poly": 47,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 63,
+"check": 19
+},
+{
+"name": "CRC-7/MMC",
+"width": 7,
+"poly": 9,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 117
+},
+{
+"name": "CRC-7/ROHC",
+"width": 7,
+"poly": 79,
+"init": 127,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 83
+},
+{
+"name": "CRC-7/UMTS",
+"width": 7,
+"poly": 69,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 97
+},
+{
+"name": "CRC-8/AUTOSAR",
+"width": 8,
+"poly": 47,
+"init": 255,
+"refin": false,
+"refout": false,
+"xorout": 255,
+"check": 223
+},
+{
+"name": "CRC-8/BLUETOOTH",
+"width": 8,
+"poly": 167,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 38
+},
+{
+"name": "CRC-8/CDMA2000",
+"width": 8,
+"poly": 155,
+"init": 255,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 218
+},
+{
+"name": "CRC-8/DARC",
+"width": 8,
+"poly": 57,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 21
+},
+{
+"name": "CRC-8/DVB-S2",
+"width": 8,
+"poly": 213,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 188
+},
+{
+"name": "CRC-8/GSM-A",
+"width": 8,
+"poly": 29,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 55
+},
+{
+"name": "CRC-8/GSM-B",
+"width": 8,
+"poly": 73,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 255,
+"check": 148
+},
+{
+"name": "CRC-8/HITAG",
+"width": 8,
+"poly": 29,
+"init": 255,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 180
+},
+{
+"name": "CRC-8/I-432-1",
+"width": 8,
+"poly": 7,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 85,
+"check": 161
+},
+{
+"name": "CRC-8/I-CODE",
+"width": 8,
+"poly": 29,
+"init": 253,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 126
+},
+{
+"name": "CRC-8/LTE",
+"width": 8,
+"poly": 155,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 234
+},
+{
+"name": "CRC-8/MAXIM-DOW",
+"width": 8,
+"poly": 49,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 161
+},
+{
+"name": "CRC-8/MIFARE-MAD",
+"width": 8,
+"poly": 29,
+"init": 199,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 153
+},
+{
+"name": "CRC-8/NRSC-5",
+"width": 8,
+"poly": 49,
+"init": 255,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 247
+},
+{
+"name": "CRC-8/OPENSAFETY",
+"width": 8,
+"poly": 47,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 62
+},
+{
+"name": "CRC-8/ROHC",
+"width": 8,
+"poly": 7,
+"init": 255,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 208
+},
+{
+"name": "CRC-8/SAE-J1850",
+"width": 8,
+"poly": 29,
+"init": 255,
+"refin": false,
+"refout": false,
+"xorout": 255,
+"check": 75
+},
+{
+"name": "CRC-8/SMBUS",
+"width": 8,
+"poly": 7,
+"init": 0,
+"refin": false,
+"refout": false,
+"xorout": 0,
+"check": 244
+},
+{
+"name": "CRC-8/TECH-3250",
+"width": 8,
+"poly": 29,
+"init": 255,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 151
+},
+{
+"name": "CRC-8/WCDMA",
+"width": 8,
+"poly": 155,
+"init": 0,
+"refin": true,
+"refout": true,
+"xorout": 0,
+"check": 37
+}
+]

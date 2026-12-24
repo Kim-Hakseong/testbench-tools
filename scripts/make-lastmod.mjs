@@ -57,6 +57,7 @@ for (const [, slug, status] of entries) {
   const candidates = [
     `apps/web/app/(en)/tools/${slug}/page.tsx`,
     `apps/web/app/(ko)/ko/tools/${slug}/page.tsx`,
+    `apps/web/app/(de)/de/tools/${slug}/page.tsx`,
   ].filter(existsSync);
   const d = candidates.map(gitDate).filter(Boolean).sort().pop();
   if (d) dates[slug] = d;

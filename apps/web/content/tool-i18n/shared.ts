@@ -9,6 +9,7 @@ export const SHARED: Record<SiteLocale, ToolDict> = {
   en: {},
 
   ko: {
+    "Error code": "오류 코드",
     // 공통 동작 / 상태
     Direction: "방향",
     Mode: "모드",
@@ -97,6 +98,7 @@ export const SHARED: Record<SiteLocale, ToolDict> = {
   },
 
   ja: {
+    "Error code": "エラーコード",
     Direction: "方向",
     Mode: "モード",
     Input: "入力",
@@ -180,6 +182,7 @@ export const SHARED: Record<SiteLocale, ToolDict> = {
   },
 
   de: {
+    "Error code": "Fehlercode",
     Direction: "Richtung",
     Mode: "Modus",
     Input: "Eingabe",
@@ -263,6 +266,7 @@ export const SHARED: Record<SiteLocale, ToolDict> = {
   },
 
   zh: {
+    "Error code": "错误代码",
     Direction: "方向",
     Mode: "模式",
     Input: "输入",

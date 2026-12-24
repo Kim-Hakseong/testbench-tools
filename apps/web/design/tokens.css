@@ -67,6 +67,12 @@ html[data-theme="dark"] {
   --tb-accent-slate: #94a3b8;
   --tb-accent-cyan: #22d3ee;
 
+  /* Chart series. Kept apart for colour-blind readers in any order, on this surface;
+     a fourth series gets no colour of its own (see MsaCharts.tsx). */
+  --tb-series-1: #338ced;
+  --tb-series-2: #e76624;
+  --tb-series-3: #00a888;
+
   /* Default glow (generic sections) = brand green */
   --tb-glow: var(--tb-glow-green);
 
@@ -146,4 +152,9 @@ html[data-theme="light"] {
   --tb-accent-yellow: #9a6700;
   --tb-accent-slate: #475569;
   --tb-accent-cyan: #0e7490;
+
+  /* Chart series, the same three hues for the white surface */
+  --tb-series-1: #257de0;
+  --tb-series-2: #f47230;
+  --tb-series-3: #00b894;
 }

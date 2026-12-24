@@ -29,7 +29,7 @@ function keysOf(source, locale) {
 let failed = 0;
 const everyKey = new Set();
 
-for (const file of readdirSync(DIR).filter((f) => /^(shared|batch-.)\.ts$/.test(f))) {
+for (const file of readdirSync(DIR).filter((f) => /^(shared|batch-[a-z0-9-]+)\.ts$/.test(f))) {
   const source = readFileSync(join(DIR, file), "utf8");
   const sets = Object.fromEntries(LOCALES.map((l) => [l, keysOf(source, l)]));
   if (LOCALES.some((l) => sets[l] === null)) {

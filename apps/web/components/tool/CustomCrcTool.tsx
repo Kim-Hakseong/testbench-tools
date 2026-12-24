@@ -7,6 +7,8 @@ import {
   crc,
   crcBytes,
   CRC_PRESETS,
+  crcLabel,
+  getPreset,
   parseHex,
   type CrcParams,
   type HexParseError,
@@ -21,19 +23,25 @@ function parseHexField(s: string): number | null {
   return parseInt(raw, 16) >>> 0;
 }
 
-/** Fully parameterized CRC panel: width / poly / init / reflect / xorout. */
-export function CustomCrcTool() {
+const hexOf = (n: number) => n.toString(16).toUpperCase().padStart(2, "0");
+
+/**
+ * Fully parameterized CRC panel: width / poly / init / reflect / xorout.
+ * Without `start` it opens with the §9.1 worked example: CRC-8, poly 0xD5,
+ * init 0xFF → 0x7C. With it, with that model and a Modbus request.
+ */
+export function CustomCrcTool({ start }: { start?: string }) {
   const t = useToolText();
-  // Defaults = the §9.1 worked example: CRC-8, poly 0xD5, init 0xFF → 0x7C.
-  const [input, setInput] = useState("123456789");
-  const [mode, setMode] = useState<InputMode>("ascii");
+  const first: CrcParams = start ? getPreset(start) : { width: 8, poly: 0xd5, init: 0xff, refin: false, refout: false, xorout: 0 };
+  const [input, setInput] = useState(start ? "01 03 00 00 00 0A" : "123456789");
+  const [mode, setMode] = useState<InputMode>(start ? "hex" : "ascii");
   const [debounced, setDebounced] = useState(input);
-  const [width, setWidth] = useState(8);
-  const [poly, setPoly] = useState("D5");
-  const [init, setInit] = useState("FF");
-  const [xorout, setXorout] = useState("00");
-  const [refin, setRefin] = useState(false);
-  const [refout, setRefout] = useState(false);
+  const [width, setWidth] = useState(first.width);
+  const [poly, setPoly] = useState(hexOf(first.poly));
+  const [init, setInit] = useState(hexOf(first.init));
+  const [xorout, setXorout] = useState(hexOf(first.xorout));
+  const [refin, setRefin] = useState(first.refin);
+  const [refout, setRefout] = useState(first.refout);
 
   useEffect(() => {
     const h = setTimeout(() => setDebounced(input), 150);
@@ -87,14 +95,14 @@ export function CustomCrcTool() {
             </label>
             <select
               id="load-preset"
-              defaultValue=""
+              defaultValue={start ?? ""}
               onChange={(e) => e.target.value && loadPreset(e.target.value)}
               className={`${fieldCls} border-line-strong`}
             >
               <option value="">{t("— choose a known model —")}</option>
               {CRC_PRESETS.map((p) => (
                 <option key={p.name} value={p.name}>
-                  {p.name}
+                  {crcLabel(p.name)}
                 </option>
               ))}
             </select>
