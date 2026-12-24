@@ -30,6 +30,7 @@ import { BATCH_O } from "./batch-o";
 import { BATCH_P } from "./batch-p";
 import { BATCH_Q } from "./batch-q";
 import { BATCH_R } from "./batch-r";
+import { BATCH_S } from "./batch-s";
 
 const SOURCES = [
   SHARED,
@@ -58,6 +59,7 @@ const SOURCES = [
   BATCH_P,
   BATCH_Q,
   BATCH_R,
+  BATCH_S,
 ];
 
 const MERGED: Record<SiteLocale, ToolDict> = Object.fromEntries(
