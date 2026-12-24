@@ -113,7 +113,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["can-bit-timing", "modbus-frame-decoder", "bit-field-extractor"]} />
+        <RelatedTools slugs={["dbc-viewer", "can-bit-timing", "bit-field-extractor"]} />
       </ToolShell>
     </>
   );
