@@ -78,7 +78,7 @@ export function HubPage({ locale }: { locale: SiteLocale }) {
             the document it came from.
           </p>
           <ul className="mt-4 space-y-3">
-            {notesByDate().slice(0, 3).map((n) => (
+            {notesByDate().filter((n) => !n.general).slice(0, 3).map((n) => (
               <li key={n.slug} className="rounded-card border border-line-soft bg-surface p-5">
                 <Link href={`/notes/${n.slug}/`} className="text-sm font-medium text-ink hover:text-mute">
                   {n.title}

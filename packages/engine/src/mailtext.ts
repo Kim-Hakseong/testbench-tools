@@ -163,6 +163,14 @@ export function decodeText(bytes: Uint8Array, charset: string | null): string | 
     const little = startsWith(bytes, [0xff, 0xfe]) || (label === "unicode" && !startsWith(bytes, [0xfe, 0xff]));
     return utf16(bytes, !little).replace(/^\ufeff/, "");
   }
+  // Windows programs write their own set under the name of the ISO one, which has no signs from 80 to 9F.
+  const windows = WINDOWS_FOR_ISO[label];
+  if (windows && bytes.some((b) => b >= 0x80 && b < 0xa0)) {
+    const plain = manyUtf8(bytes);
+    if (plain !== null) return plain;
+    if (label !== "iso-8859-15") return strict(bytes, windows) ?? strict(bytes, label);
+    return strict(bytes, label)!.replace(/[\u0080-\u009f]/g, (c) => C1[c.charCodeAt(0) - 0x80]!);
+  }
   const dos = DOS[label];
   if (dos) return binaryText(bytes).replace(/[\u0080-ÿ]/g, (c) => dos[c.charCodeAt(0) - 0x80]!);
   const known = decoder(label);
@@ -170,7 +178,22 @@ export function decodeText(bytes: Uint8Array, charset: string | null): string | 
     // The commonest wrong label. Bytes that make sense as UTF-8 are UTF-8: Western text does not by chance.
     return isAscii(bytes) ? binaryText(bytes) : strict(bytes, "utf-8") ?? windows1252(bytes);
   }
+  if (known && SINGLE_BYTE.test(known.encoding)) return manyUtf8(bytes) ?? strict(bytes, label);
   return known ? strict(bytes, label) : null;
+}
+
+const WINDOWS_FOR_ISO: Record<string, string> = {
+  "iso-8859-2": "windows-1250", "latin2": "windows-1250", "iso-8859-7": "windows-1253", "greek": "windows-1253", "iso-8859-8": "windows-1255", "iso-8859-8-i": "windows-1255",
+  "iso-8859-13": "windows-1257", "iso-8859-15": "windows-1252",
+};
+/** Without Thai, where any two consonants look like a letter in UTF-8. */
+const SINGLE_BYTE = /^(windows-125[0-8]|iso-8859-(?!11)\d+(-i)?|koi8-[ru]|macintosh)$/;
+
+/** The text as UTF-8 under a wrong label, if it is UTF-8 and has enough letters outside ASCII that this is no accident. */
+function manyUtf8(bytes: Uint8Array): string | null {
+  if (isAscii(bytes)) return null;
+  const text = strict(bytes, "utf-8");
+  return text !== null && (/[\u0800-\uffff]/.test(text) || (text.match(/[^\0-\x7f]/g)?.length ?? 0) >= 3) ? text : null;
 }
 
 export function utf16(bytes: Uint8Array, bigEndian = false): string {
@@ -242,6 +265,11 @@ export function decodeForDisplay(bytes: Uint8Array, charset: string | null): Dec
     if (korean !== null && (korean.match(/[\uac00-\ud7a3]/g)?.length ?? 0) * 2 > (korean.match(/[^\0-\x7f]/g)?.length ?? 0)) return { text: korean, charset: "euc-kr", guessed: true };
   }
   return { text: windows1252(bytes), charset: "windows-1252", guessed: true };
+}
+
+/** 8-bit text of a Windows code page. Some files name UTF-16 (1200) for text that is not: there would be a zero in it. */
+export function decodePage(bytes: Uint8Array, page: number): string {
+  return decodeForDisplay(bytes, (page === 1200 || page === 1201) && !bytes.includes(0) ? null : charsetOfCodepage(page)).text;
 }
 
 /** A Windows code page number as a name decodeText knows. */
@@ -336,8 +364,12 @@ export function decodeQuotedPrintable(data: Uint8Array): Uint8Array {
 /** The first file of a uuencoded text, or null when there is none. */
 export function decodeUu(data: Uint8Array): Uint8Array | null {
   const text = binaryText(data);
-  const begin = /(?:^|[\r\n])begin(?:-base64)? [^\r\n]*[\r\n]+/.exec(text);
+  const begin = /(?:^|[\r\n])begin(-base64)? [^\r\n]*[\r\n]+/.exec(text);
   if (!begin) return null;
+  if (begin[1]) {
+    const from = begin.index + begin[0].length, end = text.indexOf("====", from);
+    return decodeBase64(data.subarray(from, end < 0 ? undefined : end));
+  }
   const out: number[] = [];
   let at = begin.index + begin[0].length;
   while (at < text.length) {
