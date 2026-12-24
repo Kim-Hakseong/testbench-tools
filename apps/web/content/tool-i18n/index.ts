@@ -9,6 +9,7 @@ import { BATCH_A } from "./batch-a";
 import { BATCH_B } from "./batch-b";
 import { BATCH_C } from "./batch-c";
 import { BATCH_D } from "./batch-d";
+import { BATCH_TDMS } from "./batch-tdms";
 import { BATCH_E } from "./batch-e";
 import { BATCH_F } from "./batch-f";
 import { BATCH_G } from "./batch-g";
@@ -30,6 +31,7 @@ const SOURCES = [
   BATCH_B,
   BATCH_C,
   BATCH_D,
+  BATCH_TDMS,
   BATCH_E,
   BATCH_F,
   BATCH_G,

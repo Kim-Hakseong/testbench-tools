@@ -30,6 +30,14 @@ implemented as such; the surrounding explanation is ours and is MIT licensed.
 Where a value could not be traced to a primary source, it is recorded in `spec/`
 as blocked and is deliberately not implemented.
 
+## TDMS reader
+
+`packages/engine/src/files/tdmsread.ts` is our own code, written from NI's
+description of the format. npTDMS (Copyright Adam Reeve, LGPL-3.0) was used as a
+program to make the test files under `packages/engine/vectors/tdms/`, the
+expected values and `apps/web/public/samples/sample-motor.tdms`, and is not part
+of this repository. The measurements in them are made up.
+
 ## Access database reader
 
 `packages/engine/src/mdb.ts`, `mdbquery.ts` and `mdbexport.ts` are our own code.
