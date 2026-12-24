@@ -41,7 +41,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "How large can a spreadsheet be?",
-    a: "The whole file has to fit into the memory of the browser. In our test in desktop Chrome on a fast PC, a sheet with a million rows and five columns opened in about {million}, and scrolling stayed smooth because only the visible cells are drawn. A phone has less memory; large files were not tested on one.",
+    a: "The whole file has to fit into the memory of the browser. In our test in desktop Chrome on a fast PC, a sheet with a million rows and five columns opened in about seven seconds, and scrolling stayed smooth because only the visible cells are drawn. A phone has less memory; large files were not tested on one.",
   },
   {
     q: "Why does a page look different from LibreOffice?",

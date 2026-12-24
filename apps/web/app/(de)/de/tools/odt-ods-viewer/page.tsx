@@ -40,7 +40,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Wie groß darf eine Tabelle sein?",
-    a: "Die ganze Datei muss in den Arbeitsspeicher des Browsers passen. In unserem Test mit Chrome auf einem schnellen PC öffnete sich eine Tabelle mit einer Million Zeilen und fünf Spalten in rund {million}. Sie ließ sich flüssig durchblättern, weil nur die sichtbaren Zellen gezeichnet werden. Ein Smartphone hat weniger Speicher; große Dateien haben wir dort nicht getestet.",
+    a: "Die ganze Datei muss in den Arbeitsspeicher des Browsers passen. In unserem Test mit Chrome auf einem schnellen PC öffnete sich eine Tabelle mit einer Million Zeilen und fünf Spalten in rund sieben Sekunden. Sie ließ sich flüssig durchblättern, weil nur die sichtbaren Zellen gezeichnet werden. Ein Smartphone hat weniger Speicher; große Dateien haben wir dort nicht getestet.",
   },
   {
     q: "Warum sieht das Dokument etwas anders aus als in LibreOffice?",

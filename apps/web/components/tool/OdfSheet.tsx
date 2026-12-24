@@ -303,14 +303,20 @@ export function OdfSheets({ book, file, ask, say, fail }: { book: OdfOpened; fil
         <p className="mt-2 rounded-btn border border-line-soft px-3 py-8 text-center text-sm text-mute">{grid ? say("This sheet is empty.") : say("Reading {name}…", { name: current.name })}</p>
       )}
 
-      <div role="tablist" aria-label={say("Sheets")} className="mt-1.5 flex max-h-28 flex-wrap gap-1 overflow-y-auto">
-        {book.sheets.map((s, i) => (
-          <button key={i} type="button" role="tab" aria-selected={i === sheet} onClick={() => show(i)}
-            className={`max-w-56 truncate rounded-btn border px-2.5 py-1 text-xs transition-colors ${i === sheet ? "border-mute bg-elevated text-ink" : "border-line-soft text-mute hover:text-ink"}`}>
-            {s.name || i + 1}{s.hidden && ` (${say("hidden")})`}
-          </button>
-        ))}
-      </div>
+      {book.sheets.length > 60 ? (
+        <select value={sheet} aria-label={say("Sheets")} className={`${odfField} mt-1.5 max-w-full`} onChange={(e) => show(Number(e.target.value))}>
+          {book.sheets.slice(0, 5000).map((s, i) => <option key={i} value={i}>{s.name || i + 1}{s.hidden && ` (${say("hidden")})`}</option>)}
+        </select>
+      ) : (
+        <div role="tablist" aria-label={say("Sheets")} className="mt-1.5 flex max-h-28 flex-wrap gap-1 overflow-y-auto">
+          {book.sheets.map((s, i) => (
+            <button key={i} type="button" role="tab" aria-selected={i === sheet} onClick={() => show(i)}
+              className={`max-w-56 truncate rounded-btn border px-2.5 py-1 text-xs transition-colors ${i === sheet ? "border-mute bg-elevated text-ink" : "border-line-soft text-mute hover:text-ink"}`}>
+              {s.name || i + 1}{s.hidden && ` (${say("hidden")})`}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="mt-2 font-mono text-xs text-mute">
         {say("{rows} rows × {columns} columns", { rows: current.rows, columns: current.columns })}
         {shape?.sheet === sheet && shape.shape.undrawn > 0 && ` · ${say("{n} more pictures or charts are not shown.", { n: shape.shape.undrawn })}`}

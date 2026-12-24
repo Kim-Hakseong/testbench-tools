@@ -33,6 +33,8 @@ const MAX_ROWS = 16_777_216, MAX_COLUMNS = 16_384;
 /** Merged areas and drawings of one sheet that are kept. */
 const MAX_LISTED = 200_000;
 
+const MAX_FORMULA = 20_000;
+
 /** A list of numbers that grows. */
 class Numbers<T extends Int32Array | Uint32Array | Uint8Array> {
   length = 0;
@@ -432,7 +434,7 @@ export class Workbook {
       if (s.is("office:value-type") || s.is("table:value-type")) v.kind = KIND[s.value()] ?? "empty";
       else if (s.is("office:value") || s.is("office:date-value") || s.is("office:time-value") || s.is("office:boolean-value") || s.is("table:value")) raw = s.value();
       else if (s.is("office:string-value")) string = s.value();
-      else if (s.is("table:formula")) v.formula = s.value();
+      else if (s.is("table:formula")) v.formula = s.string(s.vFrom, Math.min(s.vTo, s.vFrom + MAX_FORMULA));
       else if (s.is("table:number-columns-spanned")) v.columnSpan = Math.max(1, s.integer());
       else if (s.is("table:number-rows-spanned")) v.rowSpan = Math.max(1, s.integer());
     }

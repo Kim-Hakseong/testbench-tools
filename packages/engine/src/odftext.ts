@@ -536,6 +536,10 @@ class Page {
 
   private emit(s: string): void {
     if (s === "") return;
+    if (this.html.length + s.length > LIMITS.html) {
+      s = s.slice(0, Math.max(0, LIMITS.html - this.html.length));
+      addNote(this.pack.notes, "too-much");
+    }
     if (!this.muted) this.text += s;
     const id = this.inserting[this.inserting.length - 1];
     this.html += id !== undefined && this.o.changes === "marked" ? `<ins title="${this.author(id)}">${escapeHtml(s)}</ins>` : escapeHtml(s);
@@ -567,7 +571,7 @@ class Page {
   }
 
   private inline(n: Node): void {
-    if (this.depth >= 200 || this.html.length > LIMITS.html) return;
+    if (this.depth >= 200 || this.full()) return;
     this.depth++;
     this.inlineNode(n);
     this.depth--;
