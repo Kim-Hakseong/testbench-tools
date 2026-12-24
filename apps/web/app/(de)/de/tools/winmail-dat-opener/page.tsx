@@ -90,7 +90,7 @@ export default function Page() {
           </p>
         </Section>
 
-        <Section title="So stellt der Absender es ab">
+        <Section id="sender" title="So stellt der Absender es ab">
           <p>Schicken Sie diese Hinweise an die Person, deren Mails als winmail.dat ankommen:</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
@@ -114,8 +114,8 @@ export default function Page() {
             <li>
               <strong>Ganze Firma mit Microsoft 365 oder Exchange:</strong> Die
               Administration kann TNEF für Mails nach außen abschalten: Exchange
-              Admin Center → E-Mail-Fluss → Remotedomänen → Standard → Format für
-              Rich-Text → Nie.
+              Admin Center → E-Mail-Fluss → Remotedomänen → Standard →
+              Rich-Text-Format verwenden → Nie.
             </li>
           </ul>
           <p>

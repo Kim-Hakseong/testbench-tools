@@ -68,6 +68,9 @@ const extras = {
   "__notes": "apps/web/content/notes.ts",
   "__apps": "apps/web/content/links.json",
   "__hikaecho": "apps/web/public/apps/hikaecho",
+  "__msg-eml": "apps/web/content/msg-eml-page.ts",
+  "__rowhatch": "apps/web/public/apps/rowhatch",
+  "__barhatch": "apps/web/public/apps/barhatch",
 };
 for (const [key, path] of Object.entries(extras)) {
   if (!existsSync(path)) continue;

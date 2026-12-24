@@ -1,6 +1,8 @@
 import Link from "next/link";
 import links from "@/content/links.json";
 import { GitHubIcon } from "@/components/GitHubIcon";
+import { AppleApps } from "@/components/pages/AppleApps";
+import { APPLE_TEXT } from "@/content/apple-apps";
 import { APPS_PAGE, APP_DESC, LOCALE_PREFIX, type SiteLocale } from "@/content/i18n";
 
 export function AppsBody({ locale }: { locale: SiteLocale }) {
@@ -10,6 +12,11 @@ export function AppsBody({ locale }: { locale: SiteLocale }) {
     <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
       <h1 className="text-4xl sm:text-5xl">{t.h1}</h1>
       <p className="mt-3 max-w-2xl text-[15px] text-mute">{t.intro}</p>
+      <p className="mt-3 text-sm">
+        <a href="#app-store" className="text-body underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink">
+          {APPLE_TEXT[locale].jump} ↓
+        </a>
+      </p>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {links.apps.map((app) => {
@@ -108,6 +115,8 @@ export function AppsBody({ locale }: { locale: SiteLocale }) {
       </section>
 
       <p className="mt-10 text-sm text-mute">{t.footerNote}</p>
+
+      <AppleApps locale={locale} />
     </div>
   );
 }
