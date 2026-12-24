@@ -20,6 +20,7 @@ import { BATCH_CANLOG } from "./batch-canlog";
 import { BATCH_I } from "./batch-i";
 import { BATCH_J } from "./batch-j";
 import { BATCH_K } from "./batch-k";
+import { BATCH_STDF } from "./batch-stdf";
 import { BATCH_L } from "./batch-l";
 import { BATCH_M } from "./batch-m";
 import { BATCH_N } from "./batch-n";
@@ -45,6 +46,7 @@ const SOURCES = [
   BATCH_I,
   BATCH_J,
   BATCH_K,
+  BATCH_STDF,
   BATCH_L,
   BATCH_M,
   BATCH_N,
