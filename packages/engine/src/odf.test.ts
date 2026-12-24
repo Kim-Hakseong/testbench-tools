@@ -1,6 +1,6 @@
 import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { columnLetters, OdfError, OdfPackage, Workbook, type CellValue } from "./odf";
+import { columnLetters, ODF_TEMPLATES, OdfError, OdfPackage, TextDocument, Workbook, type CellValue, type RenderOptions } from "./odf";
 import { civilDate, civilDays, durationOf, fixed, general, isoWeek, serialOf } from "./odfnumber";
 import { crc32 } from "./odfzip";
 
@@ -15,6 +15,12 @@ function flat(kind: "text" | "spreadsheet" | "presentation", body: string, auto 
 const book = (body: string, auto = "", styles = GERMAN) => new Workbook(new OdfPackage(flat("spreadsheet", body, auto, styles)));
 const table = (rows: string) => `<table:table table:name="a">${rows}</table:table>`;
 const row = (cells: string, attributes = "") => `<table:table-row${attributes}>${cells}</table:table-row>`;
+const MARKED: RenderOptions = { layout: "page", changes: "marked" };
+const render = (body: string, auto = "", styles = GERMAN, o: RenderOptions = { layout: "page", changes: "accepted" }, kind: "text" | "presentation" = "text") => {
+  const pack = new OdfPackage(flat(kind, body, auto, styles));
+  const r = new TextDocument(pack).render(o);
+  return { ...r, notes: pack.notes, body: r.html.split("</head><body>")[1]! };
+};
 const code = (f: () => unknown): string => {
   try {
     f();
@@ -127,3 +133,69 @@ describe("packages", () => {
     }
   });
 });
+
+describe("text documents", () => {
+  it("keeps spaces, tabs and empty lines", () => {
+    expect(render('<text:p>  Ein   <text:span>Wort</text:span> \n<text:s text:c="3"/>drei<text:tab/>Tab<text:line-break/>neu</text:p><text:p/><text:p>Ende</text:p>').text).toBe("Ein Wort    drei\tTab\nneu\n\nEnde\n");
+  });
+  it("numbers lists and headings", () => {
+    const auto = '<text:list-style style:name="L"><text:list-level-style-number text:level="1" style:num-suffix="." style:num-format="1"/><text:list-level-style-number text:level="2" style:num-suffix=")" style:num-format="a" text:display-levels="2"/></text:list-style>';
+    const outline = '<text:outline-style style:name="Outline"><text:outline-level-style text:level="1" style:num-format="I" style:num-suffix="."/></text:outline-style>';
+    const r = render('<text:p><text:a xlink:href="#I.Kopf|outline">Kopf 1</text:a></text:p><text:h text:outline-level="1">Kopf</text:h><text:list xml:id="a" text:style-name="L"><text:list-item><text:p>eins</text:p><text:list><text:list-item><text:p>unter</text:p></text:list-item></text:list></text:list-item><text:list-item><text:p>zwei</text:p><text:p>weiter</text:p></text:list-item></text:list><text:p>Text</text:p><text:list text:continue-list="a" text:style-name="L"><text:list-item><text:p>drei</text:p></text:list-item></text:list><text:h text:outline-level="1">Zwei</text:h>', auto, GERMAN + outline);
+    expect(r.text).toBe("Kopf 1\nI. Kopf\n1. eins\n1.a) unter\n2. zwei\nweiter\nText\n3. drei\nII. Zwei\n");
+    expect(r.headings.map((h) => h.title)).toEqual(["I. Kopf", "II. Zwei"]);
+    expect(r.body).toContain('href="#o-IKopf"');
+    expect(r.body).toContain('id="o-IKopf"');
+  });
+  it("marks tracked changes, or shows the text as if they were accepted", () => {
+    const body = '<text:tracked-changes><text:changed-region text:id="i"><text:insertion><office:change-info><dc:creator>Eva</dc:creator><dc:date>2026-01-02T03:04:05</dc:date></office:change-info></text:insertion></text:changed-region><text:changed-region text:id="d"><text:deletion><office:change-info><dc:creator>Eva</dc:creator></office:change-info><text:p>weg</text:p></text:deletion></text:changed-region></text:tracked-changes><text:p>Das <text:change text:change-id="d"/><text:change-start text:change-id="i"/>neue<text:change-end text:change-id="i"/> Wort</text:p>';
+    const marked = render(body, "", GERMAN, MARKED);
+    expect(marked.body).toContain('<ins title="Eva, 2026-01-02T03:04:05">neue</ins>');
+    expect(marked.body).toContain("weg</del>");
+    expect(marked.changes).toBe(2);
+    const r = render(body);
+    expect(r.text).toBe("Das neue Wort\n");
+    expect(r.body).not.toMatch(/<ins|weg/);
+  });
+  it("says what it leaves out", () => {
+    const r = render('<text:section text:display="none"><text:p>geheim</text:p></text:section><text:section text:display="none"><text:p/></text:section><text:p><draw:frame svg:width="2cm" svg:height="2cm"><draw:image xlink:href="https://example.com/a.png"/></draw:frame><draw:frame><draw:image xlink:href="Pictures/a.emf"/></draw:frame></text:p>');
+    expect(r.notes.map((n) => [n.code, n.params.n])).toEqual([["pictures", 1], ["hidden", 1], ["linked", 1]]);
+    expect(r.html).not.toMatch(/src="http|geheim/);
+  });
+  it("lets nothing of a file run", () => {
+    const evil = "red}&lt;/style&gt;&lt;script&gt;";
+    const r = render(`<text:p><text:a xlink:href="javascript:alert(1)">x</text:a><text:a xlink:href=" javascript:alert(1)">x</text:a><text:a xlink:href="https://a.b/&quot;&gt;&lt;script&gt;">y</text:a>&lt;script&gt;alert(1)&lt;/script&gt;</text:p><text:p text:style-name="P">z<text:bookmark text:name="&quot; onclick=&quot;alert(1)"/></text:p><text:p><draw:path draw:style-name="G" svg:width="1cm" svg:height="1cm" svg:viewBox="0 0 1 1&quot; onload=&quot;alert(1)" svg:d="M0 0&quot;&gt;&lt;script&gt;"/></text:p>`,
+      `<style:style style:name="P" style:family="paragraph"><style:paragraph-properties fo:text-align="${evil}" fo:margin-left="1cm;${evil}" fo:border="1pt solid url(https://a.b/)" __proto__="x"/><style:text-properties fo:color="${evil}" fo:font-size="1pt;${evil}" fo:font-family="a'${evil}" fo:letter-spacing="${evil}" style:text-position="${evil} ${evil}"/></style:style><style:style style:name="G" style:family="graphic"><style:graphic-properties draw:fill="solid" draw:fill-color="${evil}" svg:stroke-color="${evil}"/></style:style>`);
+    expect(r.html.toLowerCase()).not.toMatch(/<script|javascript:|url\(http|<[^>]* on[a-z]+=/);
+    expect(r.html.split("</style>").length).toBe(2);
+    expect(r.html).toContain("default-src 'none'");
+    expect(({} as Record<string, unknown>)["fo:color"]).toBeUndefined();
+  });
+  it("shows notes, tables and very deep nesting", () => {
+    const r = render(`<text:p>A<text:note><text:note-citation>1</text:note-citation><text:note-body><text:p>Fuß</text:p></text:note-body></text:note></text:p><table:table><table:table-column table:number-columns-repeated="2"/><table:table-row><table:table-cell table:number-columns-spanned="2"><text:p>breit</text:p></table:table-cell><table:covered-table-cell/></table:table-row></table:table>${"<text:section>".repeat(5000)}<text:p>tief</text:p>`);
+    expect(r.body).toContain('colspan="2"');
+    expect(r.body).toContain("Fuß");
+  });
+  it("stops tables that repeat themselves inside each other", () => {
+    let t = "<text:p>x</text:p>";
+    for (let i = 0; i < 8; i++) t = `<table:table><table:table-row table:number-rows-repeated="1000"><table:table-cell table:number-columns-repeated="200">${t}</table:table-cell></table:table-row></table:table>`;
+    const r = render(t);
+    expect(r.html.length).toBeLessThan(80_000_000);
+    expect(r.notes.map((n) => n.code)).toEqual(["too-much"]);
+  });
+  it("does not define entities", () => {
+    const s = new TextDecoder().decode(flat("text", "<text:p>&bomb; &amp; &#x41;</text:p>")).replace("<office:document ", '<!DOCTYPE x [<!ENTITY bomb SYSTEM "file:///etc/passwd">]><office:document ');
+    expect(new TextDocument(new OdfPackage(bytes(s))).render(MARKED).text).toBe("&bomb; & A\n");
+  });
+});
+
+describe("slides", () => {
+  it("shows shapes, text and the notes of the speaker", () => {
+    const r = render('<draw:page><draw:frame svg:x="1cm" svg:y="1cm" svg:width="5cm" svg:height="2cm"><draw:text-box><text:p>Titel</text:p></draw:text-box></draw:frame><draw:custom-shape svg:width="1cm" svg:height="1cm"><text:p>Kasten</text:p></draw:custom-shape><presentation:notes><draw:frame><draw:text-box><text:p>nicht vergessen</text:p></draw:text-box></draw:frame></presentation:notes></draw:page><draw:page/>', "", GERMAN, MARKED, "presentation");
+    expect(r.slides).toBe(2);
+    expect(r.text).toBe("Titel\nKasten\nnicht vergessen\n\n\n");
+    expect(r.body).toContain('left:28.35pt;top:28.35pt;width:141.73pt;height:56.69pt;');
+  });
+});
+
+it("has every text that needs a translation in one list", () => expect(new Set(ODF_TEMPLATES).size).toBe(ODF_TEMPLATES.length));
