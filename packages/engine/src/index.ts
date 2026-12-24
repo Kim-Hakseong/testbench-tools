@@ -16,6 +16,7 @@ export * from "./nmea";
 export * from "./analog";
 export * from "./eseries";
 export * from "./mcu";
+export * from "./cantiming";
 export * from "./cstruct";
 export * from "./firmware";
 export * from "./filetools";
