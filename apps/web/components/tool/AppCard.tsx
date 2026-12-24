@@ -44,7 +44,7 @@ const MAIL_EN: AppEntry = {
 const MAIL_DE: AppEntry = {
   ...MAIL,
   heading: "Auf dem iPhone oder iPad?",
-  text: "Unsere App MSG/EML Viewer öffnet dort dieselben Dateien. Mails öffnen, Anhänge ansehen und einzeln speichern ist kostenlos; alle Anhänge auf einmal speichern und einige weitere Extras sind ein einmaliger Kauf.",
+  text: "Unsere App MSG/EML Viewer öffnet dort dieselben Dateien. Mails öffnen, Anhänge ansehen und einzeln speichern ist kostenlos; alle Anhänge auf einmal zu speichern und einige weitere Extras gibt es als einmaligen Kauf.",
   link: "im App Store",
   src: "winmail-dat-opener-de",
   more: { href: "/de/apps/msg-eml-viewer/", label: "Hilfe und mehr zur App" },
