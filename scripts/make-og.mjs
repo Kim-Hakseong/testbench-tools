@@ -150,6 +150,14 @@ const STATIC_CARDS = [
     href: "/de/tools/winmail-dat-opener/",
   },
   {
+    slug: "pub-viewer-de",
+    name: "PUB-Datei öffnen",
+    description:
+      "Publisher-Dateien ohne Publisher ansehen, drucken und als PDF speichern. Nichts wird hochgeladen.",
+    eyebrow: "Datei-Tools",
+    href: "/de/tools/pub-viewer/",
+  },
+  {
     slug: "odt-ods-viewer-de",
     name: "ODT-Datei öffnen, auch mit Passwort",
     description:

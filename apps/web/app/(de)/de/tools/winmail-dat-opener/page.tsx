@@ -7,7 +7,7 @@ import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternatesDe } from "@/lib/i18n";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
-// The one tool page that exists in German.
+// One of the tool pages that exist in German.
 
 const TITLE = "winmail.dat öffnen – online, kostenlos, ohne Upload";
 
