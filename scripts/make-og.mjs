@@ -6,7 +6,8 @@
 // no network, and the site keeps its "no external requests" property.
 //
 // Chrome is the one already installed on the machine; nothing is added to
-// package.json. Cards are English only, matching the site's default language.
+// package.json. Cards are English, matching the site's default language, except
+// the one of the German mail page.
 //
 //   node scripts/make-og.mjs            # every page
 //   node scripts/make-og.mjs crc-32     # just the slugs named
@@ -123,6 +124,14 @@ const STATIC_CARDS = [
       "Why every calculation runs in your browser, and where the vendor constants come from.",
     eyebrow: "About",
     href: "/about/",
+  },
+  {
+    slug: "winmail-dat-opener-de",
+    name: "winmail.dat öffnen",
+    description:
+      "winmail.dat, Outlook-Dateien (.msg) und .eml im Browser öffnen, Anhänge speichern. Nichts wird hochgeladen.",
+    eyebrow: "Datei-Tools",
+    href: "/de/tools/winmail-dat-opener/",
   },
 ];
 

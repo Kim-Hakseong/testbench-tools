@@ -305,6 +305,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "tdms-viewer": "TDMS 그룹/채널 트리와 속성 확인.",
     "gs1-barcode-decoder": "GS1-128·GS1 DataMatrix 데이터 읽기와 만들기: 모든 응용 식별자 설명, 검사 숫자와 날짜 확인.",
     "mdb-viewer": "Access 없이 .mdb·.accdb 파일 열기: 테이블 보기, 쿼리 SQL 확인, CSV 내보내기.",
+    "winmail-dat-opener": "winmail.dat, Outlook .msg, .eml 파일을 브라우저에서 열기: 메일 읽기, 첨부 저장, 업로드 없음.",
     "csv-waveform-plotter": "CSV 파형 컬럼 플로팅, 전부 클라이언트 사이드.",
     "hex-file-viewer": "파일을 HEX 덤프로 보기 (ASCII 컬럼 포함).",
     "hex-srec-bin": "Intel HEX·S-Record ↔ BIN 펌웨어 이미지 변환.",
@@ -362,6 +363,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "tdms-viewer": "TDMSグループ/チャンネルツリーとプロパティの確認。",
     "gs1-barcode-decoder": "GS1-128・GS1 DataMatrixのデータを読む・作る: 全アプリケーション識別子の説明、チェックデジットと日付の確認。",
     "mdb-viewer": "Accessなしで.mdb/.accdbを開く: テーブル閲覧、クエリのSQL表示、CSV書き出し。",
+    "winmail-dat-opener": "winmail.dat、Outlookの.msg、.emlをブラウザで開く: メールを読む、添付を保存。アップロードなし。",
     "csv-waveform-plotter": "CSV波形カラムのプロット、完全クライアントサイド。",
     "hex-file-viewer": "任意のファイルをHEXダンプ表示（ASCII列つき）。",
     "hex-srec-bin": "Intel HEX・S-Record ↔ BINファームウェア変換。",
@@ -419,6 +421,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "tdms-viewer": "TDMS-Gruppen/Kanal-Baum und Eigenschaften ansehen.",
     "gs1-barcode-decoder": "Daten aus GS1-128 und GS1 DataMatrix lesen und erstellen: alle Application Identifier erklärt, Prüfziffern und Daten geprüft.",
     "mdb-viewer": "Access-Datenbanken ohne Access öffnen: Tabellen ansehen, Abfragen als SQL lesen, nach CSV exportieren.",
+    "winmail-dat-opener": "winmail.dat, Outlook-Dateien (.msg) und .eml im Browser öffnen: Nachricht lesen, Anhänge speichern, ohne Upload.",
     "csv-waveform-plotter": "Wellenform-Spalten aus CSV plotten, komplett clientseitig.",
     "hex-file-viewer": "Beliebige Dateien als Hexdump mit ASCII-Spalte ansehen.",
     "hex-srec-bin": "Firmware zwischen Intel HEX, S-Record und Binär konvertieren.",
@@ -476,6 +479,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "tdms-viewer": "查看 TDMS 组/通道树与属性。",
     "gs1-barcode-decoder": "读取和生成 GS1-128、GS1 DataMatrix 数据：解释所有应用标识符，检查校验位和日期。",
     "mdb-viewer": "无需 Access 即可打开 .mdb/.accdb：浏览表、查看查询 SQL、导出 CSV。",
+    "winmail-dat-opener": "在浏览器中打开 winmail.dat、Outlook .msg 和 .eml：阅读邮件、保存附件，无需上传。",
     "csv-waveform-plotter": "绘制 CSV 波形列，完全本地运行。",
     "hex-file-viewer": "以十六进制转储查看任意文件（含 ASCII 列）。",
     "hex-srec-bin": "Intel HEX、S-Record 与 BIN 固件镜像互转。",
@@ -1174,10 +1178,8 @@ export const APP_DETAIL: Record<SiteLocale, AppDetailStrings> = {
 };
 
 /** Paths that exist per locale (besides en, which has everything). */
-export function localizedPath(locale: SiteLocale, basePath: string, koPaths: Set<string>): string {
+export function localizedPath(locale: SiteLocale, basePath: string, paths: Partial<Record<SiteLocale, Set<string>>>): string {
   if (locale === "en") return basePath;
-  if (locale === "ko" && (basePath === "/" || koPaths.has(basePath))) {
-    return basePath === "/" ? "/ko/" : `/ko${basePath}`;
-  }
+  if (paths[locale]?.has(basePath)) return `/${locale}${basePath}`;
   return LOCALE_PREFIX[locale];
 }

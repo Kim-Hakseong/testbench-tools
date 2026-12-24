@@ -31,6 +31,16 @@ export function toolAlternates(slug: string, locale: "en" | "ko"): Metadata["alt
   };
 }
 
+/** The same for a tool with an English and a German page. */
+export function toolAlternatesDe(slug: string, locale: "en" | "de"): Metadata["alternates"] {
+  const en = `/tools/${slug}/`;
+  const de = `/de/tools/${slug}/`;
+  return {
+    canonical: locale === "en" ? en : de,
+    languages: { en, de, "x-default": en },
+  };
+}
+
 /** ko-only pages (XGT): a self-referencing ko tag only — no English variant. */
 export function koOnlyAlternates(slug: string): Metadata["alternates"] {
   const ko = `/ko/tools/${slug}/`;
