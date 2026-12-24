@@ -8,29 +8,33 @@ import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/tdms-to-csv/" },
-  title: "TDMS to CSV Converter — in your browser, no upload",
+  title: "TDMS to Excel and CSV Converter — online, no upload",
   description:
-    "Free online NI TDMS to CSV converter. Drag in a .tdms file, pick channels and download CSV — parsed by streaming in your browser, nothing is uploaded.",
+    "Free online NI TDMS converter: open a .tdms file, pick channels and save them as Excel or CSV with a time column. Reads DAQmx files with their scaling. Nothing is uploaded.",
   openGraph: { url: "/tools/tdms-to-csv/",
-    images: ["/og/tdms-to-csv.png"], siteName: "TestBench.tools", title: "TDMS to CSV Converter — in your browser, no upload", description: "Free online NI TDMS to CSV converter. Drag in a .tdms file, pick channels and download CSV — parsed by streaming in your browser, nothing is uploaded.", type: "website" },
+    images: ["/og/tdms-to-csv.png"], siteName: "TestBench.tools", title: "TDMS to Excel and CSV Converter — online, no upload", description: "Free online NI TDMS converter: open a .tdms file, pick channels and save them as Excel or CSV with a time column. Reads DAQmx files with their scaling. Nothing is uploaded.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
   {
     q: "Is my TDMS file uploaded to a server?",
-    a: "No. The file is read locally with the browser's File API in 4 MB slices and parsed in JavaScript. It never leaves your machine — which also means confidential measurement data stays confidential.",
+    a: "No. The browser reads the file on your own computer, piece by piece, and it never leaves your machine, so confidential measurement data stays confidential.",
+  },
+  {
+    q: "How do I convert TDMS to Excel without LabVIEW?",
+    a: "Open the file here, tick the channels and press Excel. The workbook has one sheet for each group and one with all properties of the file. A group with more than 1,048,575 samples goes on in a second sheet, because a sheet holds no more. Neither LabVIEW nor NI's add-in for Excel is needed.",
   },
   {
     q: "How large a file can it handle?",
-    a: "The parser streams the file in slices rather than loading it whole, but decoded channel data does live in browser memory. Files beyond a few hundred MB may hit tab memory limits — a warning appears above 200 MB. For batch or multi-GB conversion, a desktop TDMS Converter app is planned.",
+    a: "The page notes where the samples of each channel are and reads them only when they are written out, so a file of several gigabytes opens as fast as a small one. The limit is the result: a CSV or workbook of many millions of values has to fit into the memory of the browser. Export fewer channels at a time then.",
   },
   {
     q: "Which TDMS features are supported?",
-    a: "Standard little-endian segments with non-interleaved raw data and all numeric channel types (i8–i64, u8–u64, f32, f64), plus file/group/channel properties including strings, numerics, booleans and timestamps. Not yet supported: big-endian segments, interleaved data, DAQmx raw scalers and string-typed channel data — those fail with a clear message rather than producing wrong numbers.",
+    a: "All of what LabVIEW, DAQmx logging and DIAdem usually write: integers, floats, booleans, texts, time stamps and complex numbers, interleaved or not, in both byte orders, and raw DAQmx data. The scalings stored with raw values are applied: linear, polynomial, table, thermocouple, RTD, thermistor, strain gauge, and sums of them. Not read: extended-precision floats, fixed-point numbers and the older .tdm format.",
   },
   {
     q: "What does the CSV look like?",
-    a: "One column per selected channel, headed group/channel. Channels of different lengths are padded with empty cells. Values are written in full double precision.",
+    a: "One column for each ticked channel, headed group/channel with its unit. A time column stands in front, and again before a channel that was sampled at another rate. Shorter channels end with empty cells. Values keep their full precision.",
   },
   {
     q: "Why do my channels show fewer samples than expected?",
@@ -38,7 +42,7 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-const PY_SNIPPET = `# The same conversion with the official NI Python package:
+const PY_SNIPPET = `# The same in a script, with the open-source library npTDMS:
 #   pip install nptdms
 from nptdms import TdmsFile
 
@@ -53,7 +57,7 @@ export default function Page() {
     <>
       <JsonLd
         data={toolJsonLd({
-          name: "TDMS to CSV Converter",
+          name: "TDMS to Excel & CSV Converter",
           description: metadata.description!,
           slug: "tdms-to-csv",
           faqs: FAQS,
@@ -64,11 +68,11 @@ export default function Page() {
         <AdSlot id="tdms-to-csv-results" />
 
         <AnswerBox>
-          This tool converts NI TDMS measurement files to CSV entirely in your
-          browser: drop a <code>.tdms</code> file, watch the channel tree appear
-          with sample counts and properties, tick the channels you want and
-          download the CSV. Parsing is streamed in 4 MB slices, so the file is
-          never uploaded and never loaded whole.
+          This tool converts NI TDMS measurement files to Excel or CSV in your
+          browser: open a <code>.tdms</code> file, tick the channels you want
+          and save them, with a time column calculated from the start time and
+          sample interval in the file. Raw values from DAQmx are converted to
+          physical units with the scaling the file holds. Nothing is uploaded.
         </AnswerBox>
 
         <Section title="How it works">
@@ -80,24 +84,29 @@ export default function Page() {
             indexes and properties) and then the raw sample bytes,
             channel-after-channel. Because later segments may reuse the previous
             segment&apos;s raw index, a correct reader tracks object state across the
-            whole chain — this parser does, and it processes bytes incrementally
-            so chunk boundaries can fall anywhere, even mid-value.
+            whole chain.
+          </p>
+          <p>
+            A file logged by NI-DAQmx holds the codes of the converter, not
+            volts. The way back to volts, and on to degrees or strain, is written
+            in the properties of the channel as a chain of scalings
+            (<code>NI_Scale[0]_…</code>). A converter that skips them gives you
+            numbers like 4602 instead of 2.81 A. This one follows the chain, and
+            marks such channels as “scaled” in the list.
           </p>
         </Section>
 
         <Section title="Worked example">
           <DataWell>
-            file: group1 · 2 channels (f64) · 100 samples each · 2 segments
+            sample file: Motor (3 channels, 1 kHz) · Slow (2 channels, 2 Hz)
             <br />
-            → tree: group1 / ch1 (unit=V · gain=1.5), ch2
+            Time [s],Motor/Current [A],Motor/Voltage [V],Motor/Vibration [g]
             <br />
-            → CSV: header “group1/ch1,group1/ch2” + 100 data rows
+            8.001,1.7626953125,267.822265625,-0.003509521484375
             <br />
-            <span className="text-ok">
-              parser output is byte-for-byte identical whether the file is fed
-              whole or 1 byte at a time
-            </span>{" "}
-            (verified in this site&apos;s test suite)
+            8.002,2.808837890625,311.6455078125,0.01434326171875
+            <br />
+            stored as 16-bit codes, scaled with NI_Scale[0]_Linear_Slope
           </DataWell>
         </Section>
 
@@ -106,13 +115,22 @@ export default function Page() {
         <Section title="Parameters">
           <ParamsTable
             rows={[
-              { name: "Input", value: ".tdms (TDMS 2.0)", note: "little-endian, non-interleaved" },
-              { name: "Channel dtypes", value: "i8–i64, u8–u64, f32, f64" },
-              { name: "Properties", value: "string · numeric · bool · timestamp" },
-              { name: "Streaming", value: "4 MB File.slice chunks", note: "no full-file load, no upload" },
-              { name: "Not supported", value: "big-endian · interleaved · DAQmx", note: "explicit error, never silent" },
+              { name: "Input", value: ".tdms", note: "both byte orders, interleaved or not, DAQmx raw data" },
+              { name: "Channel types", value: "int, uint, float, bool, text, time, complex" },
+              { name: "Scalings", value: "linear, polynomial, table, thermocouple, RTD, thermistor, strain", note: "applied unless the file says it is scaled already" },
+              { name: "Excel", value: "one sheet for each group, one for the properties", note: "dates as real Excel dates" },
+              { name: "CSV", value: "one table, UTF-8", note: "decimal point or decimal comma" },
+              { name: "Not read", value: "extended precision · fixed point · .tdm", note: "named by the page" },
             ]}
           />
+          <p>
+            Checked against npTDMS, an independent open-source reader: four
+            public files, 107 from its own tests and 1,301 made for this page,
+            about 110,000 values. The two agree except for the last digit of a
+            time stamp and for type R and S thermocouples around 1150 °C, where
+            they pick different ones of two overlapping formulas of NIST and
+            differ by less than 0.01 °C.
+          </p>
         </Section>
 
         <Section title="Python equivalent">

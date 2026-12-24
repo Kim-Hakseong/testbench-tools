@@ -8,17 +8,17 @@ import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/tools/tdms-viewer/" },
-  title: "TDMS Viewer — inspect groups, channels and properties",
+  title: "TDMS Viewer — open TDMS files online, plot channels",
   description:
-    "Free online NI TDMS viewer: drop a .tdms file and browse its group/channel tree, properties and first samples — parsed by streaming in your browser, no upload.",
+    "Free online NI TDMS viewer: open a .tdms file without LabVIEW, plot its channels and read units, timing and all properties. DAQmx files too. No upload.",
   openGraph: { url: "/tools/tdms-viewer/",
-    images: ["/og/tdms-viewer.png"], siteName: "TestBench.tools", title: "TDMS Viewer — inspect groups, channels and properties", description: "Browse a TDMS file's group/channel tree, properties and first samples in your browser.", type: "website" },
+    images: ["/og/tdms-viewer.png"], siteName: "TestBench.tools", title: "TDMS Viewer — open TDMS files online, plot channels", description: "Plot the channels of a TDMS file and read its properties in your browser. No upload.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
   {
     q: "What does this viewer show that the converter doesn't?",
-    a: "The structure. Before committing to a CSV export you often just need to know what is inside: which groups and channels exist, their data types, sample counts, and the properties (units, scaling hints, timestamps) attached at file, group and channel level. This page answers that in one drop.",
+    a: "A look inside: the groups and channels with their types and sample counts, a plot of each channel over its whole length, and the properties (units, timing, scaling) attached to file, group and channel. The converter writes the values to Excel or CSV.",
   },
   {
     q: "Where do TDMS properties come from?",
@@ -30,11 +30,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Which files are supported?",
-    a: "Standard TDMS 2.0: little-endian segments, non-interleaved raw data, numeric channel types (i8–i64, u8–u64, f32, f64). Big-endian, interleaved and DAQmx-scaler files are rejected with a clear message rather than shown incorrectly.",
+    a: "Files from LabVIEW, DAQmx logging and DIAdem: numbers, booleans, texts, time stamps and complex values, interleaved or not, in both byte orders, and raw DAQmx data with its scaling applied. Extended-precision floats, fixed-point numbers and the older .tdm format are not read.",
   },
   {
     q: "Is my file uploaded?",
-    a: "No. It is read in 4 MB slices with the browser's File API and parsed locally.",
+    a: "No. The browser reads it piece by piece on your own computer.",
   },
 ];
 
@@ -59,8 +59,9 @@ export default function Page() {
           This tool opens an NI TDMS measurement file and shows what is inside
           without converting anything: the group and channel tree, each
           channel&apos;s data type and sample count, file/group/channel
-          properties, and a preview of the first samples. Parsing streams in
-          4 MB slices, so the file never uploads and never loads whole.
+          properties. Open a channel to see it plotted over its whole length,
+          with its smallest, largest and mean value. The file is read piece by
+          piece on your computer and never uploaded.
         </AnswerBox>
 
         <Section title="The three levels, and why it matters">
@@ -119,9 +120,9 @@ export default function Page() {
             parser and often the only way to work out which run a file is.
           </p>
           <p>
-            Property values come back typed: strings, numbers, booleans and
-            timestamps are all read, and the viewer shows the type beside the
-            value so a numeric-looking string is not mistaken for a number.
+            Each point of the plot stands for an equal stretch of samples and
+            shows the smallest and the largest value in it, so a single spike
+            stays visible in a channel of a million samples.
           </p>
         </Section>
 
@@ -168,11 +169,11 @@ export default function Page() {
         <Section title="Parameters">
           <ParamsTable
             rows={[
-              { name: "Input", value: ".tdms (TDMS 2.0)", note: "little-endian, non-interleaved" },
-              { name: "Shown", value: "tree · dtypes · counts · properties · first 10 samples" },
-              { name: "Streaming", value: "4 MB File.slice chunks", note: "no upload, no full load" },
-              { name: "Refused", value: "big-endian · interleaved · DAQmx", note: "named, not guessed at" },
-              { name: "Export", value: "→ TDMS to CSV tool", note: "linked below the tree" },
+              { name: "Input", value: ".tdms", note: "both byte orders, interleaved or not, DAQmx raw data" },
+              { name: "Shown", value: "tree · types · counts · plot · min, max, mean · properties · first 10 samples" },
+              { name: "Large files", value: "read piece by piece", note: "no upload, no full load" },
+              { name: "Not read", value: "extended precision · fixed point · .tdm", note: "named, not guessed at" },
+              { name: "Export", value: "→ TDMS to Excel and CSV", note: "linked below the tree" },
             ]}
           />
         </Section>

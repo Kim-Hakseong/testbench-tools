@@ -1,201 +1,164 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { TdmsParser, tdmsToCsv, tdmsTypeName, type TdmsFile } from "@testbench/bench-core";
+import { useCallback, useEffect, useRef, useState } from "react";
+// Types only: the reader itself is loaded by the worker.
+import type { TdmsPick, TdmsTimeColumn } from "@testbench/bench-core/src/files/tdmsread";
+import type { TdmsInfo, TdmsOut, TdmsRequest } from "@/workers/tdms.worker";
+import { buttonCls, DropFile, fieldCls, fill, primaryCls, problemOf, saveBlob, WorkerClient, type Params, type Problem } from "@/components/tool/filekit";
 import { useToolText } from "@/components/tool/useToolText";
 
-const CHUNK_SIZE = 4 * 1024 * 1024; // 4 MB slices — the file is never fully loaded
-const BIG_FILE = 200 * 1024 * 1024;
-
-type Phase = "idle" | "parsing" | "done" | "error";
+const SAMPLE = "/samples/sample-motor.tdms";
+const id = (p: TdmsPick) => `${p.group}/${p.channel}`;
 
 export function TdmsToCsvTool() {
   const t = useToolText();
-  const [phase, setPhase] = useState<Phase>("idle");
-  const [fileName, setFileName] = useState("");
-  const [fileSize, setFileSize] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [result, setResult] = useState<TdmsFile | null>(null);
-  const [error, setError] = useState("");
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [dragOver, setDragOver] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const say = (template: string, params: Params = {}) => fill(t(template), params);
 
-  const parseFile = useCallback(async (file: File) => {
-    setPhase("parsing");
-    setFileName(file.name);
-    setFileSize(file.size);
-    setProgress(0);
-    setResult(null);
-    setError("");
+  const client = useRef<WorkerClient<TdmsRequest> | null>(null);
+  const [phase, setPhase] = useState<"idle" | "opening" | "ready">("idle");
+  const [name, setName] = useState("");
+  const [info, setInfo] = useState<TdmsInfo | null>(null);
+  const [error, setError] = useState<Problem | null>(null);
+  const [picks, setPicks] = useState<Set<string>>(new Set());
+  const [time, setTime] = useState<TdmsTimeColumn>("seconds");
+  const [decimal, setDecimal] = useState<"." | ",">(".");
+  const [busy, setBusy] = useState(false);
+  const [share, setShare] = useState(0);
+  const [note, setNote] = useState("");
+
+  useEffect(() => () => client.current?.close(), []);
+
+  const open = useCallback(async (file: File) => {
+    client.current?.close();
+    const c = new WorkerClient<TdmsRequest>(() => new Worker(new URL("../../workers/tdms.worker.ts", import.meta.url)));
+    client.current = c;
+    setPhase("opening");
+    setName(file.name);
+    setInfo(null);
+    setError(null);
+    setNote("");
+    setBusy(false);
     try {
-      const parser = new TdmsParser();
-      for (let off = 0; off < file.size; off += CHUNK_SIZE) {
-        const slice = file.slice(off, off + CHUNK_SIZE);
-        parser.push(new Uint8Array(await slice.arrayBuffer()));
-        setProgress(Math.min(1, (off + CHUNK_SIZE) / file.size));
-        // yield to keep the UI responsive between chunks
-        await new Promise((r) => setTimeout(r, 0));
-      }
-      const parsed = parser.finish();
-      setResult(parsed);
-      setSelected(new Set(parsed.groups.flatMap((g) => g.channels.map((c) => c.path))));
-      setPhase("done");
+      const got = await c.send<TdmsInfo>({ type: "open", file });
+      if (client.current !== c) return;
+      setInfo(got);
+      setPicks(new Set(got.groups.flatMap((g, group) => g.channels.flatMap((ch, channel) => (ch.length > 0 ? [id({ group, channel })] : [])))));
+      setPhase("ready");
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setPhase("error");
+      if (client.current !== c) return;
+      setError(problemOf(e));
+      setPhase("idle");
     }
   }, []);
 
-  function onDrop(e: React.DragEvent) {
-    e.preventDefault();
-    setDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) void parseFile(file);
+  async function openSample() {
+    try {
+      const res = await fetch(SAMPLE);
+      if (!res.ok) throw new Error(String(res.status));
+      await open(new File([await res.blob()], "sample-motor.tdms"));
+    } catch {
+      setError({ template: "The sample file could not be loaded. Check your connection and try again.", params: {} });
+    }
   }
 
-  function toggle(path: string) {
-    setSelected((prev) => {
-      const next = new Set(prev);
-      if (next.has(path)) next.delete(path);
-      else next.add(path);
+  function set(list: TdmsPick[], on: boolean) {
+    setNote("");
+    setPicks((old) => {
+      const next = new Set(old);
+      for (const p of list) if (on) next.add(id(p)); else next.delete(id(p));
       return next;
     });
   }
 
-  function downloadCsv() {
-    if (!result) return;
-    const channels = result.groups
-      .flatMap((g) => g.channels)
-      .filter((c) => selected.has(c.path));
-    if (channels.length === 0) return;
-    const csv = tdmsToCsv(channels);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileName.replace(/\.tdms$/i, "") + ".csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+  const channels = info?.groups.flatMap((g) => g.channels) ?? [];
+  const chosen: TdmsPick[] = info?.groups.flatMap((g, group) => g.channels.flatMap((_, channel) => (picks.has(`${group}/${channel}`) ? [{ group, channel }] : []))) ?? [];
+  const hasTime = channels.some((c) => c.waveform), hasClock = channels.some((c) => c.waveform?.start);
+  const used: TdmsTimeColumn = !hasTime ? "none" : time === "clock" && !hasClock ? "seconds" : time;
 
-  const totalSamples = result
-    ? result.groups.reduce((n, g) => n + g.channels.reduce((m, c) => m + c.data.length, 0), 0)
-    : 0;
+  async function write(as: "xlsx" | "csv") {
+    const c = client.current;
+    if (!c) return;
+    setError(null);
+    setNote("");
+    setBusy(true);
+    setShare(0);
+    try {
+      const out = await c.send<TdmsOut>({ type: "write", as, picks: chosen, time: used, decimal }, setShare);
+      if (client.current !== c) return;
+      const to = `${name.replace(/\.tdms$/i, "")}.${as}`;
+      saveBlob(out.blob, to);
+      setNote(`${say("{name} is ready: {n} rows.", { name: to, n: out.rows })}${as === "csv" && out.rows > 1_048_575 ? ` ${t("Excel shows only the first 1,048,576 rows of a file.")}` : ""}`);
+    } catch (e) {
+      if (client.current === c) setError(problemOf(e));
+    } finally {
+      if (client.current === c) setBusy(false);
+    }
+  }
 
   return (
     <div className="rounded-card border border-line-strong bg-surface p-4 sm:p-5">
-      {/* drop zone */}
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragOver(true);
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={onDrop}
-        className={`flex flex-col items-center justify-center rounded-card border border-dashed px-6 py-10 text-center transition-colors ${
-          dragOver ? "border-ok bg-elevated" : "border-line-strong"
-        }`}
-      >
-        <p className="text-sm text-body">{t("Drop a .tdms file here")}</p>
-        <p className="mt-1 text-xs text-mute">{t("or")}</p>
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="mt-2 rounded-btn bg-ink px-4 py-2 text-sm font-medium text-canvas transition hover:opacity-90 active:scale-[0.98]"
-        >
-          {t("Choose file")}
-        </button>
-        <input
-          ref={inputRef}
-          type="file"
-          accept=".tdms"
-          className="hidden"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void parseFile(f);
-            e.target.value = "";
-          }}
-        />
-        <p className="mt-4 font-mono text-xs text-ok">{t("Your file never leaves your browser.")}</p>
-      </div>
+      <DropFile t={t} prompt={t("Drop a .tdms file here")} accept=".tdms" small={phase === "ready"} onFiles={(f) => void open(f[0]!)}>
+        <button type="button" onClick={() => void openSample()} className={buttonCls}>{t("Open the sample measurement")}</button>
+      </DropFile>
+      <div aria-live="polite">{phase === "opening" && <p className="mt-4 font-mono text-xs text-mute">{say("Reading {name}…", { name })}</p>}</div>
+      {error && <p className="mt-4 rounded-btn border border-err/40 px-3 py-2 text-sm text-err" role="alert">{say(error.template, error.params)}</p>}
 
-      {fileSize > BIG_FILE && (
-        <p className="mt-3 rounded-btn border border-warn/40 px-3 py-2 font-mono text-xs text-warn">
-          {t(
-            "File is larger than 200 MB — browser memory limits may apply. The TDMS Converter desktop app (coming soon) handles batch conversion better.",
-          )}
-        </p>
-      )}
-
-      {phase === "parsing" && (
-        <div className="mt-4">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-elevated">
-            <div className="h-full bg-ok transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
-          </div>
-          <p className="mt-1.5 font-mono text-xs text-mute">
-            {t("parsing")} {fileName}… {Math.round(progress * 100)}%
+      {phase === "ready" && info && (
+        <>
+          <p className="mt-4 break-words font-mono text-xs text-mute">
+            <span className="text-ink">{name}</span> · {say("{n} channels in {m} groups", { n: channels.length, m: info.groups.length })}
           </p>
-        </div>
-      )}
+          {info.warnings.map((w, i) => <p key={i} className="mt-1 text-sm text-warn">{say(w.template, w.params)}</p>)}
 
-      {phase === "error" && (
-        <p className="mt-4 rounded-btn border border-err/40 px-3 py-2 font-mono text-sm text-err" role="alert">
-          {error}
-        </p>
-      )}
-
-      {phase === "done" && result && (
-        <div className="mt-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-xs text-mute">
-              {fileName} · {result.groups.length} {t(result.groups.length === 1 ? "group" : "groups")} ·{" "}
-              {result.groups.reduce((n, g) => n + g.channels.length, 0)} {t("channels")} · {totalSamples}{" "}
-              {t("samples")}
-            </p>
-            <button
-              type="button"
-              onClick={downloadCsv}
-              disabled={selected.size === 0}
-              className="rounded-btn bg-ink px-4 py-2 text-sm font-medium text-canvas transition hover:opacity-90 active:scale-[0.98] disabled:opacity-40"
-            >
-              {t("Download CSV")} ({selected.size} ch)
-            </button>
-          </div>
-
-          <div className="mt-3 max-h-80 overflow-y-auto rounded-btn border border-line-soft">
-            {result.groups.map((g) => (
-              <div key={g.path}>
-                <div className="border-b border-line-soft bg-elevated px-3 py-2 font-mono text-xs text-mute">
-                  {g.name}
-                </div>
-                {g.channels.map((c) => (
-                  <label
-                    key={c.path}
-                    className="flex cursor-pointer items-center gap-3 border-b border-line-soft px-3 py-2 last:border-0 hover:bg-elevated"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selected.has(c.path)}
-                      onChange={() => toggle(c.path)}
-                    />
-                    <span className="font-mono text-sm text-ink">{c.name}</span>
-                    <span className="font-mono text-xs text-mute">
-                      {tdmsTypeName(c.dtype)} · {c.data.length} {t("samples")}
-                    </span>
-                    {Object.entries(c.properties).length > 0 && (
-                      <span className="hidden truncate font-mono text-[11px] text-mute sm:inline">
-                        {Object.entries(c.properties)
-                          .map(([k, v]) => `${k}=${String(v)}`)
-                          .join(" · ")}
-                      </span>
-                    )}
+          <div role="group" aria-label={t("Channels")} className="mt-3 max-h-96 overflow-y-auto rounded-btn border border-line-soft">
+            {info.groups.map((g, group) => {
+              const own = g.channels.map((_, channel) => ({ group, channel })), on = own.filter((p) => picks.has(id(p))).length;
+              return (
+                <div key={group}>
+                  <label className="sticky top-0 flex cursor-pointer items-center gap-3 border-b border-line-soft bg-elevated px-3 py-2 font-mono text-xs text-mute">
+                    <input type="checkbox" checked={on > 0 && on === own.length} ref={(el) => { if (el) el.indeterminate = on > 0 && on < own.length; }} disabled={own.length === 0} onChange={(e) => set(own, e.target.checked)} />
+                    <span className="min-w-0 break-words">{g.name}</span>
                   </label>
-                ))}
-              </div>
-            ))}
+                  {g.channels.map((c, channel) => (
+                    <label key={channel} className="flex cursor-pointer flex-wrap items-baseline gap-x-3 border-b border-line-soft px-3 py-1.5 last:border-0 hover:bg-elevated">
+                      <input type="checkbox" className="translate-y-px" checked={picks.has(`${group}/${channel}`)} onChange={(e) => set([{ group, channel }], e.target.checked)} />
+                      <span className="min-w-0 break-words font-mono text-sm text-ink">{c.name}</span>
+                      <span className="font-mono text-xs text-mute">
+                        {[c.type, `${c.length.toLocaleString()} ${t("samples")}`, c.unit, c.waveform && `${Number(c.waveform.step.toPrecision(6))} s`, c.scaled && t("scaled")].filter(Boolean).join(" · ")}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              );
+            })}
+            {channels.length === 0 && <p className="px-3 py-2 text-sm text-mute">{t("This file has no channels.")}</p>}
           </div>
-        </div>
+
+          {channels.length > 0 && (
+            <fieldset className="mt-4 min-w-0 rounded-btn border border-line-soft p-3">
+              <legend className="px-1 font-mono text-[11px] uppercase tracking-wide text-mute">{say("Save {n} channels", { n: chosen.length })}</legend>
+              <div className="flex flex-wrap items-center gap-2">
+                {hasTime && (
+                  <select value={used} onChange={(e) => setTime(e.target.value as TdmsTimeColumn)} aria-label={t("Time column")} className={`${fieldCls} max-w-full`}>
+                    <option value="seconds">{t("With a time column in seconds")}</option>
+                    {hasClock && <option value="clock">{t("With date and time (UTC)")}</option>}
+                    <option value="none">{t("Without a time column")}</option>
+                  </select>
+                )}
+                <button type="button" className={primaryCls} disabled={busy || chosen.length === 0} onClick={() => void write("xlsx")}>Excel</button>
+                <button type="button" className={primaryCls} disabled={busy || chosen.length === 0} onClick={() => void write("csv")}>CSV</button>
+                <select value={decimal} onChange={(e) => setDecimal(e.target.value as "." | ",")} aria-label={t("Number format of the CSV")} className={`${fieldCls} max-w-full`}>
+                  <option value=".">{t("1.5 – columns split by commas")}</option>
+                  <option value=",">{t("1,5 – columns split by semicolons")}</option>
+                </select>
+              </div>
+              <div aria-live="polite">
+                {busy && <p className="mt-2 font-mono text-xs text-mute">{t("Writing…")} {Math.round(share * 100)}%</p>}
+                {note && <p className="mt-2 text-sm text-ok">{note}</p>}
+              </div>
+            </fieldset>
+          )}
+        </>
       )}
     </div>
   );

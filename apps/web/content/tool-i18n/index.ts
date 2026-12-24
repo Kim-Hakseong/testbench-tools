@@ -10,6 +10,7 @@ import { BATCH_B } from "./batch-b";
 import { BATCH_MF4 } from "./batch-mf4";
 import { BATCH_C } from "./batch-c";
 import { BATCH_D } from "./batch-d";
+import { BATCH_TDMS } from "./batch-tdms";
 import { BATCH_E } from "./batch-e";
 import { BATCH_DBC } from "./batch-dbc";
 import { BATCH_F } from "./batch-f";
@@ -34,6 +35,7 @@ const SOURCES = [
   BATCH_MF4,
   BATCH_C,
   BATCH_D,
+  BATCH_TDMS,
   BATCH_E,
   BATCH_DBC,
   BATCH_F,
