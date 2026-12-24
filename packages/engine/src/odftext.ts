@@ -8,7 +8,7 @@
 import { chartSvg } from "./odfchart";
 import { decimal, durationOf, general, serialOf } from "./odfnumber";
 import type { OdfPackage } from "./odfpackage";
-import { cellCss, color, CONTENT, css, NO_LEVEL, NO_VALUES, paragraphCss, points, SHARED, Styles, symbols, textAlign, type ListLevel, type ListStyle, type Scope, type TabStop, type Values } from "./odfstyles";
+import { cellCss, color, CONTENT, css, isDark, NO_LEVEL, NO_VALUES, paragraphCss, points, SHARED, Styles, symbols, textAlign, type ListLevel, type ListStyle, type Scope, type TabStop, type Values } from "./odfstyles";
 import { sharedStyles } from "./odfsheet";
 import { addNote, LIMITS, OdfError } from "./odftypes";
 import { escapeHtml, Node, parseXml } from "./odfxml";
@@ -59,7 +59,10 @@ const MARKS = new Set([
   "text:alphabetical-index-mark", "text:alphabetical-index-mark-start", "text:alphabetical-index-mark-end", "text:user-index-mark", "text:label", "loext:content-control-list-item", "text:meta-field-start",
   "loext:fieldmark-separator", "loext:param", "field:param", "text:execute-macro-event", "svg:title", "svg:desc", "office:event-listeners", "draw:glue-point", "draw:enhanced-geometry",
 ]);
-const PLACEHOLDERS = new Set(["title", "outline", "subtitle", "date-time", "footer", "page-number", "header", "notes"]);
+/** Parts of a master slide that stand for something, and the property of a slide that shows them. */
+const PLACEHOLDERS: Record<string, string | null> = {
+  title: null, outline: null, subtitle: null, notes: null, "date-time": "presentation:display-date-time", footer: "presentation:display-footer", "page-number": "presentation:display-page-number", header: null,
+};
 
 const FIXED_CSS = `*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:#fff}
 body{margin:0 auto;background:#fff;color:#000;font-family:'Times New Roman','Liberation Serif',serif;font-size:calc(12pt*var(--z,1));line-height:1.17;overflow-wrap:break-word}
@@ -179,6 +182,11 @@ class Page {
   private depth = 0;
   private slide = false;
   private slides = 0;
+  private outlineStyle: string | null = null;
+  /** The colour behind the text of the current shape. */
+  private behind: string | undefined;
+  /** Header, footer and date of the current slide, by the name of the field that stands for them. */
+  private readonly slideFields = new Map<string, string>();
   private readonly pagePictures = new Set<string>();
   /** Nothing of the body is written yet: a page break here would leave an empty page. */
   private first = true;
@@ -405,16 +413,20 @@ class Page {
     const name = n.get("text:style-name") ?? "";
     const p = styles.properties(scope, "paragraph", name, true);
     if (n.get("text:is-hidden") === "true" || p.text?.["text:display"] === "none") return this.hide(n);
-    let c = paragraphCss(p.paragraph ?? NO_VALUES) + styles.textCss(p.text ?? NO_VALUES);
-    let prefix = "";
     const { label } = this;
+    let c = "";
+    if (this.outlineStyle !== null && label && label.depth > 0) c = styles.textCss(styles.properties(SHARED, "presentation", `${this.outlineStyle}${Math.min(9, label.depth + 1)}`, false).text ?? NO_VALUES);
+    c += paragraphCss(p.paragraph ?? NO_VALUES) + styles.textCss({ ...p.text, "fo:background-color": undefined }) + this.lineSize(n);
+    let prefix = "", hang = "";
     if (label) {
-      // The list decides the indent unless the paragraph style itself sets one.
+      // Older lists: their indent comes on top of that of the paragraph. Newer ones: the paragraph's own indent wins.
       const own = styles.style(scope, "paragraph", name)?.own.paragraph?.["fo:margin-left"];
       const { left, width } = label.level;
-      if (own === undefined || (width === "" && left !== "" && own === "0cm")) {
-        const at = left === "" ? `${general((label.depth + 1) * 0.635)}cm` : width === "" ? css(left) ?? "0" : `calc(${css(left) ?? "0cm"} + ${css(width) ?? "0cm"})`;
+      const add = width !== "";
+      if (own === undefined || add || (left !== "" && own === "0cm")) {
+        const at = add ? `calc(${css(left) ?? "0cm"} + ${css(width) ?? "0cm"}${(points(own) ?? 0) > 0 ? ` + ${css(own)}` : ""})` : left === "" ? `${general((label.depth + 1) * 0.635)}cm` : css(left) ?? "0";
         c += `margin-left:${at};text-indent:0;`;
+        hang = label.level.hang;
       }
       prefix = label.text ?? "";
     }
@@ -443,7 +455,8 @@ class Page {
     this.lastSpace = true;
     this.label = null;
     if (prefix !== "") {
-      this.html += `<span class="l">${escapeHtml(prefix)}</span>`;
+      const look = (hang === "" ? "" : `margin-left:-${hang};min-width:${hang};margin-right:0;`) + (label?.level.css ?? "");
+      this.html += `<span${this.cls("l", this.use(look))}>${escapeHtml(prefix)}</span>`;
       if (!this.muted) this.text += `${prefix} `;
     }
     const start = this.text.length;
@@ -453,7 +466,10 @@ class Page {
     this.stop = 0;
     const boxed = this.stops.length > 0;
     if (boxed) this.segment(0);
-    for (const x of n.children) this.inline(x);
+    // A colour behind the text ends with the text, not at the margin.
+    const behind = styles.textCss({ "fo:background-color": p.text?.["fo:background-color"] ?? this.behind });
+    if (behind !== "" && behind !== "background-color:transparent;") this.wrap(`<span${this.cls(this.use(behind))}>`, "</span>", n);
+    else for (const x of n.children) this.inline(x);
     if (boxed) this.html += "</span>";
     [this.open, this.stops, this.stop] = outer;
     this.label = label;
@@ -465,6 +481,19 @@ class Page {
     }
     this.html += `</${tag}>`;
     if (!this.muted) this.text += "\n";
+  }
+
+  /** A line is as high as the largest text in it. In a browser the size of the paragraph counts too, so it follows the text. */
+  private lineSize(n: Node): string {
+    let most = 0;
+    for (const c of n.children) {
+      if (c.name === "" && c.text.trim() === "") continue;
+      if (c.name !== "text:span") return "";
+      const s = css(this.styles.properties(this.scope, "text", c.get("text:style-name") ?? "", false).text?.["fo:font-size"]);
+      if (s === null || !s.endsWith("pt")) return "";
+      most = Math.max(most, parseFloat(s));
+    }
+    return most > 0 ? `font-size:calc(${general(most, 2)}pt*var(--z,1));` : "";
   }
 
   /** The tab stops of a paragraph, when its tabs can be set with them. */
@@ -641,6 +670,10 @@ class Page {
         return;
       case "text:p": case "text:h": case "text:list": this.blocks([n]); return; // a paragraph inside a paragraph: damaged files only
       default:
+        if (this.slideFields.has(n.name)) {
+          this.emit(this.slideFields.get(n.name)!);
+          return;
+        }
         if (MARKS.has(n.name) || n.name.startsWith("table:")) return;
         if (n.name.startsWith("draw:")) this.shape(n);
         else this.all(n); // fields keep the text they had when the file was saved
@@ -793,7 +826,8 @@ class Page {
 
   private cell(d: Node, r: Node, head: boolean): void {
     const name = d.get("table:style-name") ?? r.get("table:default-cell-style-name") ?? "";
-    const look = name === "" ? "" : cellCss(this.styles.properties(this.scope, "table-cell", name, true)["table-cell"] ?? NO_VALUES);
+    const values = name === "" ? NO_VALUES : this.styles.properties(this.scope, "table-cell", name, true)["table-cell"] ?? NO_VALUES;
+    const look = cellCss(values) + (isDark(color(values["fo:background-color"])) ? "color:#ffffff;" : "");
     const tag = head ? "th" : "td";
     const span = (a: string, k: string) => {
       const v = times(d.get(a), 1000);
@@ -995,12 +1029,28 @@ class Page {
       if (g["presentation:background-objects-visible"] !== "false") {
         this.scope = SHARED;
         this.muted = true;
-        for (const c of p.node?.children ?? []) if (c.name.startsWith("draw:") && c.get("presentation:placeholder") !== "true" && !PLACEHOLDERS.has(c.get("presentation:class") ?? "")) this.shape(c);
+        this.slideFields.clear();
+        for (const k of ["footer", "date-time"]) {
+          const decl = n.children.find((d) => d.name === `presentation:${k}-decl` && d.get("presentation:name") === s.get(`presentation:use-${k}-name`));
+          // The date of today stands in no file.
+          this.slideFields.set(`presentation:${k}`, decl?.get("presentation:source") === "current-date" ? "" : decl?.words ?? "");
+        }
+        this.slideFields.set("text:page-number", String(i + 1));
+        for (const c of p.node?.children ?? []) {
+          const kind = c.get("presentation:class");
+          const shown = kind === undefined ? undefined : Object.hasOwn(PLACEHOLDERS, kind) ? PLACEHOLDERS[kind] : undefined;
+          if (!c.name.startsWith("draw:") || shown === null || (shown !== undefined && g[shown] !== "true")) continue;
+          if (shown === undefined && c.get("presentation:placeholder") === "true") continue;
+          this.shape(c);
+        }
         this.scope = CONTENT;
         this.muted = false;
       }
+      this.slideFields.clear();
+      this.slideFields.set("text:page-number", String(i + 1));
       for (const c of s.children) if (c.name.startsWith("draw:") || c.name.startsWith("dr3d:")) this.shape(c);
       this.html += "</section>";
+      this.slideFields.clear();
       this.speakerNotes(s, p.width);
       this.text += "\n";
       this.slides++;
@@ -1117,12 +1167,18 @@ class Page {
     const v = g["draw:textarea-vertical-align"] ?? (box ? "top" : "middle");
     const pad = (e: string, otherwise: string) => css(g[`fo:padding-${e}`] ?? g["fo:padding"]) ?? otherwise;
     const scale = (n.child("draw:enhanced-geometry") ? g["loext:fit-to-size-scale"] : undefined) ?? this.styles.style(this.scope, family, name)?.own.graphic?.["loext:fit-to-size-scale"] ?? g["draw:fit-to-size-scale"];
+    const dark = (g["draw:fill"] ?? (g["draw:fill-color"] === undefined ? "none" : "solid")) === "solid" && isDark(color(g["draw:fill-color"]));
     const shrink = scale === undefined ? NaN : parseFloat(scale);
-    this.html += `<div class="tx" style="justify-content:${v === "middle" ? "center" : v === "bottom" ? "flex-end" : "flex-start"};padding:${pad("top", ".125cm")} ${pad("right", ".25cm")} ${pad("bottom", ".125cm")} ${pad("left", ".25cm")};${Number.isFinite(shrink) ? `--z:${f2(between(shrink, 10, 100) / 100)};` : ""}${this.styles.textCss(p.text ?? NO_VALUES)}${textAlign(p.paragraph?.["fo:text-align"])}">`;
-    const { label } = this;
+    this.html += `<div class="tx" style="justify-content:${v === "middle" ? "center" : v === "bottom" ? "flex-end" : "flex-start"};padding:${pad("top", ".125cm")} ${pad("right", ".25cm")} ${pad("bottom", ".125cm")} ${pad("left", ".25cm")};${Number.isFinite(shrink) ? `--z:${f2(between(shrink, 10, 100) / 100)};` : ""}${dark ? "color:#ffffff;" : ""}${this.styles.textCss({ ...p.text, "fo:background-color": undefined })}${textAlign(p.paragraph?.["fo:text-align"])}">`;
+    const { label, outlineStyle, behind } = this;
     this.label = null;
+    this.behind = p.text?.["fo:background-color"];
+    // The text of an outline takes its size from the style of its level: "…-outline2" and so on.
+    this.outlineStyle = n.get("presentation:class") === "outline" ? this.styles.outlineOf(this.scope, name) : null;
     this.blocks(inside);
     this.label = label;
+    this.outlineStyle = outlineStyle;
+    this.behind = behind;
     this.html += "</div>";
   }
 }

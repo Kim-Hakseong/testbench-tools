@@ -69,7 +69,7 @@ export const LIMITS = {
   /** Elements and texts of a document that is read as a tree. */
   nodes: 4_000_000,
   /** Characters of the page made from a document. */
-  html: 60_000_000,
+  html: 12_000_000,
   /** Cells that a workbook stores, repeated ones counted once. */
   cells: 40_000_000,
 };

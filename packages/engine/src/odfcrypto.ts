@@ -13,8 +13,8 @@ function be32(v: Uint32Array | Int32Array, size: number): Uint8Array {
 }
 
 /** The message with its end mark and length, in whole blocks of 64 bytes. */
-function padded(m: Uint8Array): Uint8Array {
-  const p = new Uint8Array((((m.length + 8) >> 6) + 1) * 64);
+function padded(m: Uint8Array, extra = 0): Uint8Array {
+  const p = new Uint8Array((((m.length + 8) >> 6) + 1 + extra) * 64);
   p.set(m);
   p[m.length] = 0x80;
   const v = new DataView(p.buffer);
@@ -50,9 +50,13 @@ function sha1Block(h: Int32Array, w: Int32Array): void {
 
 const SHA1_START = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
 
-export function sha1(m: Uint8Array): Uint8Array {
+/**
+ * `faulty`: with the mistake of old versions of LibreOffice and OpenOffice, which began a block too many
+ * where 52 to 55 bytes stood in the last one. Files protected with such a long password need it.
+ */
+export function sha1(m: Uint8Array, faulty = false): Uint8Array {
   const h = Int32Array.from(SHA1_START, (v) => v | 0);
-  const p = padded(m);
+  const p = padded(m, faulty && (m.length & 63) >= 52 && (m.length & 63) <= 55 ? 1 : 0);
   for (let at = 0; at < p.length; at += 64) {
     read32(p, at, w80, 16);
     sha1Block(h, w80);

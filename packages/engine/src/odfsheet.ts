@@ -5,7 +5,7 @@
 
 import { decimal, durationOf, fixed, general, Locale, serialOf, civilDate } from "./odfnumber";
 import type { OdfPackage } from "./odfpackage";
-import { cellCss, color, CONTENT, NO_VALUES, points, Styles, textAlign } from "./odfstyles";
+import { cellCss, color, CONTENT, isDark, NO_VALUES, points, Styles, textAlign } from "./odfstyles";
 import { addNote, LIMITS, OdfError } from "./odftypes";
 import { Interner, Node, parseXml, T_CDATA, T_CLOSE, T_END, T_OPEN, T_TEXT, XmlScanner } from "./odfxml";
 
@@ -532,8 +532,9 @@ export class Workbook {
       const align = cell["style:text-align-source"] === "value-type" ? "" : textAlign(p.paragraph?.["fo:text-align"]);
       const wraps = cell["fo:wrap-option"] === "wrap";
       const back = color(cell["fo:background-color"]);
+      const font = this.styles.textCss({ ...text, "fo:background-color": undefined });
       l = {
-        css: this.styles.textCss(text) + cellCss(back === "transparent" ? { ...cell, "fo:background-color": undefined } : cell) + align + (wraps ? "white-space:pre-wrap;" : ""),
+        css: font + (isDark(back) && !/(^|;)color:/.test(font) ? "color:#ffffff;" : "") + cellCss(back === "transparent" ? { ...cell, "fo:background-color": undefined } : cell) + align + (wraps ? "white-space:pre-wrap;" : ""),
         overflows: !wraps, aligned: align !== "",
       };
       this.looks.set(name, l);

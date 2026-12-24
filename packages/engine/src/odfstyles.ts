@@ -56,10 +56,14 @@ export interface ListLevel {
   bullet: string;
   left: string;
   width: string;
+  /** How far the label stands out to the left of the text, or "". */
+  hang: string;
+  /** Colour and size of the label. */
+  css: string;
   sync: boolean;
 }
 
-export const NO_LEVEL: ListLevel = { number: false, format: "", prefix: "", suffix: "", pattern: undefined, levels: 1, start: 1, bullet: "•", left: "", width: "", sync: false };
+export const NO_LEVEL: ListLevel = { number: false, format: "", prefix: "", suffix: "", pattern: undefined, levels: 1, start: 1, bullet: "•", left: "", width: "", hang: "", css: "", sync: false };
 
 export class ListStyle {
   readonly levels: (ListLevel | undefined)[] = new Array<ListLevel | undefined>(10).fill(undefined);
@@ -70,13 +74,17 @@ export class ListStyle {
       if (l === null || l < 1 || l > 10) continue;
       const p = e.child("style:list-level-properties");
       const a = p?.child("style:list-level-label-alignment");
+      const t = e.child("style:text-properties");
+      const paint = t?.get("style:use-window-font-color") === "true" ? null : color(t?.get("fo:color")), size = lengthOf(t?.get("fo:font-size"));
+      const width = (a ? "" : p?.get("text:min-label-width")) ?? "", indent = a?.get("fo:text-indent") ?? "";
       this.levels[l - 1] = {
         number: e.name === "text:list-level-style-number" || e.name === "text:outline-level-style",
         format: e.get("style:num-format") ?? "", prefix: e.get("style:num-prefix") ?? "", suffix: e.get("style:num-suffix") ?? "",
         pattern: e.get("loext:num-list-format") ?? e.get("style:num-list-format"),
         levels: Math.max(1, whole(e.get("text:display-levels")) ?? 1), start: whole(e.get("text:start-value")) ?? 1,
         bullet: (e.name === "text:list-level-style-bullet" && e.get("text:bullet-char")) || "•",
-        left: (a ? a.get("fo:margin-left") : p?.get("text:space-before")) ?? "", width: (a ? "" : p?.get("text:min-label-width")) ?? "",
+        left: (a ? a.get("fo:margin-left") : p?.get("text:space-before")) ?? "", width, hang: a ? (indent.startsWith("-") ? css(indent.slice(1)) ?? "" : "") : css(width) ?? "",
+        css: (paint && paint !== "transparent" ? `color:${paint};` : "") + (size?.[1] === "%" && size[0] >= 10 && size[0] <= 400 ? `font-size:${general(size[0], 1)}%;` : ""),
         sync: e.get("style:num-letter-sync") === "true",
       };
     }
@@ -158,6 +166,12 @@ export function points(s: string | undefined): number | null {
 export function color(s: string | undefined): string | null {
   if (s === undefined) return null;
   return s === "transparent" ? s : /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : null;
+}
+
+/** Whether text in the automatic colour is white on this background. */
+export function isDark(c: string | null): boolean {
+  const v = c?.startsWith("#") ? parseInt(c.slice(1, 7), 16) : 0xffffff;
+  return ((v >> 16) * 77 + ((v >> 8) & 255) * 151 + (v & 255) * 28) >> 8 <= 62;
 }
 
 function fontFamily(name: string, generic: string | undefined, pitch: string | undefined): string {
@@ -256,6 +270,8 @@ export class Styles {
   private readonly lists = [new Map<string, ListStyle>(), new Map<string, ListStyle>()] as const;
   private readonly numbers = [new Map<string, NumberFormat>(), new Map<string, NumberFormat>()] as const;
   outline: ListStyle | null = null;
+  /** Some text is drawn as an outline, so the other text has to say that it is not. */
+  private contours = false;
   private readonly masters = new Map<string, Node>();
   private readonly layouts = new Map<string, Node>();
   readonly fills = new Map<string, Node>();
@@ -292,6 +308,7 @@ export class Styles {
     switch (n.name) {
       case "style:style": {
         const s = new Style(n);
+        if (s.own.text?.["style:text-outline"] === "true") this.contours = true;
         (named ? this.named : this.automatic[scope]).set(`${s.family}|${name ?? ""}`, s);
         // Presentation styles carry their list style inside.
         const l = n.child("style:graphic-properties")?.child("text:list-style");
@@ -346,6 +363,13 @@ export class Styles {
     return undefined;
   }
 
+  /** The name of the outline styles that a presentation style comes from, without its number. */
+  outlineOf(scope: Scope, name: string): string | null {
+    if (/outline1$/.test(name)) return name.slice(0, -1);
+    const s = this.chain(scope, "presentation", name).find((x) => x.parent !== undefined && /outline1$/.test(x.parent));
+    return s?.parent?.slice(0, -1) ?? null;
+  }
+
   private readonly cache = new Map<string, Properties>();
 
   /** Everything that applies to a style. `base` adds the defaults of the family. */
@@ -387,7 +411,7 @@ export class Styles {
     const c = color(p["fo:color"]);
     if (c && c !== "transparent" && p["style:use-window-font-color"] !== "true") o += `color:${c};`;
     const b = color(p["fo:background-color"]);
-    if (b) o += `background-color:${b};`;
+    if (b) o += `background-color:${b};${o === "" && isDark(b) ? "color:#ffffff;" : ""}`;
     const w = p["fo:font-weight"];
     if (w !== undefined) o += `font-weight:${w === "bold" || Number(w) >= 600 ? "bold" : "normal"};`;
     const i = p["fo:font-style"];
@@ -397,6 +421,9 @@ export class Styles {
     const f = p["style:font-name"], g = p["fo:font-family"];
     if (f !== undefined) o += `font-family:${this.fonts.get(f) ?? fontFamily(f, undefined, undefined)};`;
     else if (g !== undefined) o += `font-family:${fontFamily(g, p["style:font-family-generic"], p["style:font-pitch"])};`;
+    const contour = this.contours ? p["style:text-outline"] : undefined;
+    if (contour === "true") o += "-webkit-text-fill-color:#fff;-webkit-text-stroke:.02em currentcolor;";
+    else if (contour !== undefined) o += "-webkit-text-fill-color:currentcolor;-webkit-text-stroke:0;";
     const lines: string[] = [];
     const drawn = (v: string | undefined) => v !== undefined && v !== "none";
     if (drawn(p["style:text-underline-style"] ?? p["style:text-underline"])) lines.push("underline");
@@ -442,6 +469,8 @@ export class Styles {
     const p = this.layouts.get(m?.get("style:page-layout-name") ?? "")?.child("style:page-layout-properties");
     const all = css(p?.get("fo:margin"));
     const side = (e: string) => css(p?.get(`fo:margin-${e}`)) ?? all ?? "2cm";
-    return { width: css(p?.get("fo:page-width")) ?? "21cm", height: css(p?.get("fo:page-height")) ?? "29.7cm", margins: [side("top"), side("right"), side("bottom"), side("left")], node: m };
+    // Between one and a hundred inches; anything else is a mistake of the program that wrote it.
+    const size = (v: string | undefined, otherwise: string) => { const x = points(v) ?? 0; return x >= 72 && x <= 7200 ? css(v)! : otherwise; };
+    return { width: size(p?.get("fo:page-width"), "21cm"), height: size(p?.get("fo:page-height"), "29.7cm"), margins: [side("top"), side("right"), side("bottom"), side("left")], node: m };
   }
 }

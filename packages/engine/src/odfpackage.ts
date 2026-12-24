@@ -56,6 +56,8 @@ export class OdfPackage {
   private secrets = new Map<string, Secret>();
   private readonly keys = new Map<string, Uint8Array>();
   private readonly password: Uint8Array;
+  /** See sha1(). */
+  private faulty = false;
   private budget = LIMITS.total;
 
   constructor(data: Uint8Array, password: string | null = null) {
@@ -96,7 +98,12 @@ export class OdfPackage {
       let first: string | null = null;
       const size = (name: string) => { const e = z.entry(name)!; return e.end - e.start; };
       for (const name of this.secrets.keys()) if (name.endsWith(".xml") && z.entry(name) && (first === null || size(name) < size(first))) first = name;
-      if (first !== null && !this.decrypt(z.raw(z.entry(first)!), this.secrets.get(first)!)) throw new OdfError("wrong-password");
+      const fits = () => first === null || this.decrypt(z.raw(z.entry(first)!), this.secrets.get(first)!) !== null;
+      if (!fits()) {
+        const n = this.password.length & 63;
+        this.faulty = n >= 52 && n <= 55;
+        if (!this.faulty || !fits()) throw new OdfError("wrong-password");
+      }
     }
     if (z.entries.some((e) => /^(Basic|Scripts)\//.test(e.name) && !/(\/|script-lc\.xml)$/.test(e.name))) addNote(this.notes, "macros");
   }
@@ -133,10 +140,10 @@ export class OdfPackage {
     const argon = s.derivation.includes("argon2id");
     if (argon && (s.passes < 1 || s.lanes < 1 || s.lanes > 64 || s.memory < 8 * s.lanes || s.memory > 1_048_576 || s.passes * s.memory > 2_000_000)) throw new OdfError("damaged", "encryption");
     if (!argon && (s.derivation === "" || s.derivation.includes("pgp"))) throw new OdfError("recipient-keys");
-    const id = [argon, s.startKey, s.salt, s.rounds, s.keySize, s.passes, s.memory, s.lanes].join("|");
+    const id = [this.faulty, argon, s.startKey, s.salt, s.rounds, s.keySize, s.passes, s.memory, s.lanes].join("|");
     let key = this.keys.get(id);
     if (!key) {
-      const start = s.startKey.includes("sha256") ? sha256(this.password) : sha1(this.password);
+      const start = s.startKey.includes("sha256") ? sha256(this.password) : sha1(this.password, this.faulty);
       key = argon
         ? argon2id(start, s.salt, { passes: s.passes, kibibytes: s.memory, lanes: s.lanes, length: s.keySize })
         : pbkdf2Sha1(start, s.salt, s.rounds, s.keySize);
