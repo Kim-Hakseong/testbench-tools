@@ -6,5 +6,7 @@
 
 export * from "./odftypes";
 export { OdfPackage, type OdfInfo, type OdfKind } from "./odfpackage";
-export { columnLetters, exactText, shownFormula, Workbook, type CellKind, type CellValue, type Drawing, type Look, type Merge, type Sheet, type ShownCell } from "./odfsheet";
+export { columnLetters } from "./odfname";
+export { exactText, shownFormula, Workbook, type CellKind, type CellValue, type Drawing, type Look, type Merge, type Sheet, type ShownCell } from "./odfsheet";
 export { pictureType, renderDrawing, TextDocument, type OdfPicture, type Rendered, type RenderOptions } from "./odftext";
+export { sheetPage, type PrintedSheet } from "./odfprint";

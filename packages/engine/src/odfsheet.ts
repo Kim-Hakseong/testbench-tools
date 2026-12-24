@@ -3,6 +3,7 @@
 // Cells stay in the XML and are read when they are asked for. The index holds
 // five numbers for each, so a sheet with a million rows opens in seconds.
 
+import { columnLetters } from "./odfname";
 import { decimal, durationOf, fixed, general, Locale, serialOf, civilDate } from "./odfnumber";
 import type { OdfPackage } from "./odfpackage";
 import { cellCss, color, CONTENT, isDark, NO_VALUES, points, Styles, textAlign } from "./odfstyles";
@@ -755,11 +756,4 @@ export function exactText(v: CellValue, always: boolean): string {
 function clock(ms: number): string {
   const s = Math.floor(ms / 1000), rest = ms % 1000;
   return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":") + (rest > 0 ? `.${String(rest).padStart(3, "0")}` : "");
-}
-
-/** 0 is A, 26 is AA. */
-export function columnLetters(c: number): string {
-  let s = "";
-  for (let n = c + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
-  return s;
 }
