@@ -103,7 +103,7 @@ GS1 AISBL; this site is not affiliated with GS1.
 
 ## Trademarks
 
-Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, OpenOffice, Affinity, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, OpenOffice, Affinity, TestStand, TDMS, CANape, INCA, Teradyne, Advantest, AUTOSAR, Vector, CANoe, CANalyzer, PEAK, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not
