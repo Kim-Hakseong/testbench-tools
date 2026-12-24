@@ -1,16 +1,16 @@
 // The HTML of a mail, made safe to show. Mail is written by strangers.
 //
 // Nothing of the source is copied as markup. It is read the way a browser reads
-// it, and a new document is written from a list of allowed tags and attributes,
-// so a trick in the markup has no way into the result. Addresses that would
-// fetch something are left out and counted; pictures that the mail carries are
-// put in as data. The page shows the result in a frame without scripts, and the
+// it (but for a missing quote), and a new document is written from a list of
+// allowed tags and attributes, so a trick in the markup has no way into the
+// result. Addresses that would fetch something are left out and counted;
+// pictures that the mail carries are put in as data. The page shows the result in a frame without scripts, and the
 // policy in its head forbids requests, should this file miss one. That is a
 // second wall, not a reason to be careless here: Firefox 162 fetches a remote
 // srcset before it reads the policy.
 // Pure TS, no DOM.
 
-import { binaryText } from "./mailtext";
+import { binaryText, trimOff } from "./mailtext";
 import type { MailFile, MailMessage } from "./mailtypes";
 
 export interface MailDocument {
@@ -93,8 +93,17 @@ function readTag(s: string, at: number): Tag | null {
       const quote = s[i];
       if (quote === '"' || quote === "'") {
         const end = s.indexOf(quote, i + 1);
+        value = s.slice(i + 1, end < 0 ? s.length : end);
+        // A ">" inside quotes belongs to the value, if these are its quotes. Where one is missing, as in
+        // <font color="red>Hello</font><font color="blue">, the next one opens another value: the tag ends at
+        // its ">", or the text up to that quote would be lost. (A browser loses it.)
+        const sign = end < 0 || !/^[\s/>]?$/.test(s[end + 1] ?? "") ? value.indexOf(">") : -1;
+        if (sign >= 0) {
+          if (!tag.attributes.has(name)) tag.attributes.set(name, value.slice(0, sign));
+          tag.end = i + 1 + sign + 1;
+          return tag;
+        }
         if (end < 0) return null;
-        value = s.slice(i + 1, end);
         i = end + 1;
       } else {
         const from = i;
@@ -123,7 +132,7 @@ function decodeReferences(s: string): string {
 const escapeAttribute = (s: string): string => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Browsers skip these inside an address. */
-const cleanUrl = (s: string): string => decodeReferences(s).replace(/[\t\n\r]/g, "").replace(/^[\0- ]+|[\0- ]+$/g, "");
+const cleanUrl = (s: string): string => trimOff(decodeReferences(s).replace(/[\t\n\r]/g, ""), /[\0- ]/);
 
 // ---------------------------------------------------------------------------
 // Writing the new document

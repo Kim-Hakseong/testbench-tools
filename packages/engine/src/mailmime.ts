@@ -1,7 +1,7 @@
 // Internet mail (.eml): the parts of a message (RFC 2045, 2046) and what each
 // of them is for. Pure TS, no DOM.
 
-import { decodeForDisplay, decodeText, decodeTransfer, isBlank, normaliseLines, startsWith } from "./mailtext";
+import { decodeForDisplay, decodeText, decodeTransfer, isBlank, lineBreakEnd, normaliseLines, startsWith } from "./mailtext";
 import { decodeHeaders, decodeWords, field, headerFields, parseAddresses, parseDate, parseParams, splitMessage, type ParamValue, type RawField } from "./mailheader";
 import { isTnef, readTnef } from "./mailtnef";
 import { addNote, emptyMessage, MailError, MAX_DEPTH, type MailFile, type MailMessage, type MailNote } from "./mailtypes";
@@ -33,7 +33,7 @@ export function splitParts(data: Uint8Array, boundary: string): Uint8Array[] {
     for (let line = 0; line < data.length;) {
       let end = line;
       while (end < data.length && data[end] !== 0x0a && data[end] !== 0x0d) end++;
-      const next = data[end] === 0x0d && data[end + 1] === 0x0a ? end + 2 : end + 1;
+      const next = lineBreakEnd(data, end);
       if (data[line] === 0x2d && end - line >= marker.length && startsWith(data.subarray(line, end), marker)) {
         // "b" is often the beginning of the boundary "b-alt" further in, so the line must end here.
         let at = line + marker.length;

@@ -1,6 +1,6 @@
 // Outlook messages (.msg, [MS-OXMSG]): a message in a compound file. Pure TS, no DOM.
 
-import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, utf16 } from "./mailtext";
+import { charsetOfCodepage, decodeForDisplay, isBlank, normaliseLines, trimOff, utf16 } from "./mailtext";
 import { decodeHeaders, field, headerFields, parseAddresses } from "./mailheader";
 import { CompoundFile, isCompoundFile, type CfbEntry } from "./mailcfb";
 import { codepageOfLocale, fileTime, mimeOfName } from "./mailmapi";
@@ -61,10 +61,10 @@ class Bag {
   /** A text, in whichever of the two forms the file has. */
   text(id: number): string | null {
     const wide = this.stream(id, 0x1f);
-    if (wide) return utf16(this.file.read(wide)).replace(/\0+$/, "");
+    if (wide) return trimOff(utf16(this.file.read(wide)), /\0/, false);
     const narrow = this.stream(id, 0x1e);
     if (!narrow) return null;
-    return decodeForDisplay(this.file.read(narrow), charsetOfCodepage(this.page)).text.replace(/\0+$/, "");
+    return trimOff(decodeForDisplay(this.file.read(narrow), charsetOfCodepage(this.page)).text, /\0/, false);
   }
 
   /** The first of several texts that is not empty. */
