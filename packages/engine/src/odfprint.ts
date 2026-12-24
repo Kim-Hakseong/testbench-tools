@@ -39,6 +39,7 @@ export function sheetPage(w: Workbook, t: Sheet, most = 60_000): PrintedSheet {
     body += `<tr style="height:${general(h, 2)}pt">`;
     const row = cells.get(r);
     for (const c of shown) {
+      if (body.length > MOST_TEXT) break;
       if (taken.has(`${r},${c}`)) continue;
       const cell = row?.get(c);
       if (!cell) {

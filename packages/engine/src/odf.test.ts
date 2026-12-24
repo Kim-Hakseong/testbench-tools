@@ -1,6 +1,6 @@
 import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { columnLetters, ODF_TEMPLATES, OdfError, OdfPackage, TextDocument, Workbook, type CellValue, type RenderOptions } from "./odf";
+import { columnLetters, ODF_TEMPLATES, OdfError, OdfPackage, sheetPage, TextDocument, Workbook, type CellValue, type RenderOptions } from "./odf";
 import { civilDate, civilDays, durationOf, fixed, general, isoWeek, serialOf } from "./odfnumber";
 import { crc32 } from "./odfzip";
 
@@ -102,6 +102,15 @@ describe("sheets", () => {
     expect([t.sheets[0]!.rowCount, t.csv(t.sheets[0]!, { separator: ",", exact: false }, (x) => x).parts.join("")]).toEqual([0, "\r\n"]);
     const full = book(table(row('<table:table-cell office:value-type="string" table:number-columns-repeated="16384"><text:p>x</text:p></table:table-cell>', ' table:number-rows-repeated="16777216"')));
     expect(full.csv(full.sheets[0]!, { separator: ",", exact: false }, (x) => x.length).complete).toBe(false);
+  });
+  it("prints a sheet, and only the beginning of an endless one", () => {
+    const p = sheetPage(w, s);
+    expect(p.rows).toBe(6);
+    expect(p.html).toContain('<td class="s0" colspan="2">a &quot;b&quot;\nc;d</td>');
+    const long = book(table(row(`<table:table-cell office:value-type="string" table:number-columns-repeated="16384"><text:p>${"long text ".repeat(1000)}</text:p></table:table-cell>`, ' table:number-rows-repeated="1000"')));
+    const q = sheetPage(long, long.sheets[0]!);
+    expect(q.html.length).toBeLessThan(25_000_000);
+    expect(q.rows).toBeLessThan(1000);
   });
   it("names columns", () => expect([0, 25, 26, 701, 702].map(columnLetters)).toEqual(["A", "Z", "AA", "ZZ", "AAA"]));
 });
