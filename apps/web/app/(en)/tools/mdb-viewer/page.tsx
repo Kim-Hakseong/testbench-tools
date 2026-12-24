@@ -28,11 +28,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Which versions of Access does it read?",
-    a: "Files in the formats of Access 97 to Access 2019, .mdb and .accdb. It was tested on the 103 sample databases of the open-source Jackcess project: 99 open, and the other four are encrypted .accdb files, which it refuses. Files from Access 2.0 and older were not tested.",
+    a: "Files in the formats of Access 97 to Access 2019, .mdb and .accdb. It was tested on the 103 sample databases of the open-source Jackcess project and on 218 real ones from public sources: 315 open, and the other six are encrypted .accdb files, which it refuses. In the real ones, every cell was compared with a second reader. Files from Access 2.0 and older were not tested.",
   },
   {
     q: "How large can the database be?",
-    a: "The file is read in pieces and all the work runs in the background, so the page stays usable. In our test in desktop Chrome, a 100 MB file with 2.3 million rows opened in about a second and sorted in about two. A phone will be slower.",
+    a: "There is no fixed limit. The file is read in pieces and the work runs in the background, so the page stays usable. In our tests in desktop Chrome, files up to 1.5 GB opened in about five seconds, and the page used up to 1 GB of memory. Sorting a table of about two million rows took 6 to 13 seconds. A search in every column of such a table can take half a minute; a search in one column is about three times faster. On a PC with little memory, stay under about 500 MB. Large files were not tested on a phone.",
   },
   {
     q: "Can it open a database with a password?",
@@ -48,11 +48,11 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "Are the numbers exact after an export?",
-    a: "Currency, Decimal and Large Number values keep every digit in the CSV. The program that opens the CSV may round them: Excel keeps only 15 significant digits.",
+    a: "Currency, Decimal and Large Number values keep every digit in the CSV. The program that opens the CSV may change them: Excel keeps only 15 significant digits, 32,767 characters in a cell and 1,048,576 rows on a sheet.",
   },
   {
     q: "What happens to attachments and OLE objects?",
-    a: "An attachment column shows the names of the attached files, a multi-value column shows its values. OLE objects are shown as a size in bytes. The files inside cannot be saved from this page.",
+    a: "An attachment column shows the names of the attached files, a multi-value column shows its values. OLE objects, such as pictures, are shown as a size in bytes. In the CSV they are written as hexadecimal text up to 64 KB, and above that as their size only. The files inside cannot be saved from this page.",
   },
 ];
 
@@ -85,7 +85,8 @@ export default function Page() {
             how it works. The number beside each table is its row count. A
             click on a column heading sorts up, a second click sorts down, a
             third returns to the order in the file. The filter looks in every
-            column until you choose one.
+            column until you choose one; pictures and other binary data are not
+            searched.
           </p>
           <p>
             Long text is shortened in the table. Click a row number to read that
@@ -132,7 +133,8 @@ export default function Page() {
           </p>
           <p>
             Dates in Access have no time zone, and none is added. A date without
-            a time is shown as a date only.
+            a time is shown as a date only, and a time without a date as a time
+            only.
           </p>
         </Section>
 
@@ -145,7 +147,7 @@ export default function Page() {
               { name: "Shown", value: "tables · queries as SQL · link targets", note: "no forms, reports, macros or VBA" },
               { name: "CSV", value: "one table, UTF-8", note: "with the current filter and sort; Yes/No as 1/0" },
               { name: "Refused", value: "encrypted .accdb", note: "remove the password in Access first" },
-              { name: "Damaged files", value: "readable rows are kept", note: "values that are lost are counted, not guessed" },
+              { name: "Damaged files", value: "readable rows are kept", note: "a file cut short is named as such; lost values are counted, not guessed" },
             ]}
           />
         </Section>

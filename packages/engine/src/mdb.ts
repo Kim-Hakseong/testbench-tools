@@ -42,7 +42,7 @@ export class MdbError extends Error {
 }
 
 export interface MdbWarning {
-  code: "damaged-table" | "links" | "password" | "codepage";
+  code: "cut-short" | "cut-rows" | "damaged-table" | "links" | "password" | "codepage";
   template: string;
   params: Params;
 }
@@ -130,10 +130,14 @@ class JetFile {
   readonly jet3: boolean;
   readonly pageSize: number;
   readonly pageCount: number;
+  /** Pages the file holds in full. A copy that was cut short can end inside a page. */
+  readonly fullPages: number;
   readonly codepage: number;
   readonly hasPassword: boolean;
   /** Long values that a damaged file no longer holds. */
   unreadable = 0;
+  /** True when a table definition goes on past the end of the file. */
+  isCut = false;
   private readonly source: MdbSource;
   private readonly key: number;
   private readonly cache = new Map<number, Uint8Array>();
@@ -156,6 +160,7 @@ class JetFile {
       throw new MdbError("truncated", "This file is cut short. The database header or catalog is missing, so the copy or download is probably incomplete.");
     }
     this.pageCount = Math.ceil(source.size / this.pageSize);
+    this.fullPages = Math.floor(source.size / this.pageSize);
 
     // The header itself is RC4 coded with a fixed key.
     const h = new Uint8Array(source.read(0, this.pageSize)); // a copy: the caller's bytes stay as they are
@@ -237,18 +242,21 @@ class JetFile {
     return null;
   }
 
-  /** Page numbers listed by a usage map. */
-  usedPages(mapPage: number, mapRow: number): number[] {
+  /** Page numbers listed by a usage map, and how many of them the file ends before. */
+  usedPages(mapPage: number, mapRow: number): { pages: number[]; lost: number } {
+    const pages: number[] = [];
+    let lost = mapPage >= this.fullPages ? 1 : 0;
     const map = this.slot(mapPage, mapRow)?.bytes;
-    if (!map || map.length <= 5) return [];
-    const out: number[] = [];
+    if (!map || map.length <= 5) return { pages, lost };
     const bits = (d: Uint8Array, from: number, base: number) => {
       for (let i = from; i < d.length; i++) {
         const byte = d[i]!;
         if (byte === 0) continue;
         for (let b = 0; b < 8; b++) {
           const n = base + (i - from) * 8 + b;
-          if (byte & (1 << b) && n > 0 && n < this.pageCount) out.push(n);
+          if ((byte & (1 << b)) === 0 || n === 0) continue;
+          if (n < this.pageCount) pages.push(n);
+          if (n >= this.fullPages) lost++;
         }
       }
     };
@@ -259,11 +267,12 @@ class JetFile {
       for (let i = 0; i < Math.floor((map.length - 1) / 4); i++) {
         const number = u32(map, 1 + i * 4);
         if (number === 0) continue;
+        if (number >= this.fullPages) lost++;
         const p = this.page(number);
         if (u8(p, 0) === 5) bits(p, 4, i * perPage);
       }
     }
-    return out;
+    return { pages, lost };
   }
 
   /** Every data page that names `owner` as its table, found by looking at the whole file once. */
@@ -425,28 +434,34 @@ export class MdbDate {
   readonly ms: number;
   /** 100 ns steps below the millisecond, 0 to 9999. Only Date/Time Extended has them. */
   readonly ticks: number;
-  constructor(ms: number, ticks = 0) {
+  /** A time of day without a date. Access stores it on its day zero, 1899-12-30, and shows the time alone. */
+  readonly isTimeOnly: boolean;
+  constructor(ms: number, ticks = 0, isTimeOnly = false) {
     this.ms = ms;
     this.ticks = ticks;
+    this.isTimeOnly = isTimeOnly;
   }
-  /** `2019-01-31`, with the time added when it is not midnight. */
+  /** `2019-01-31`, with the time added when it is not midnight, or only `16:10:00`. */
   toString(): string {
+    if (this.isTimeOnly) return this.full().slice(11).replace(/\.000$/, "");
+    if (this.ticks === 0 && this.ms % 86_400_000 === 0) return this.full().slice(0, -13);
+    return this.ticks === 0 ? this.full().replace(/\.000$/, "") : this.full();
+  }
+  /** Date and time to the last digit, whatever they are: `2019-01-31 00:00:00.000`. */
+  full(): string {
     const d = new Date(this.ms);
     const two = (n: number) => String(n).padStart(2, "0");
     const year = d.getUTCFullYear();
     const date = `${year < 0 ? "-" : ""}${String(Math.abs(year)).padStart(4, "0")}-${two(d.getUTCMonth() + 1)}-${two(d.getUTCDate())}`;
-    const millis = d.getUTCMilliseconds();
-    if (this.ticks === 0 && this.ms % 86_400_000 === 0) return date;
-    const time = `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}:${two(d.getUTCSeconds())}`;
-    if (this.ticks !== 0) return `${date} ${time}.${String(millis).padStart(3, "0")}${String(this.ticks).padStart(4, "0")}`;
-    return `${date} ${time}${millis === 0 ? "" : `.${String(millis).padStart(3, "0")}`}`;
+    const time = `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}:${two(d.getUTCSeconds())}.${String(d.getUTCMilliseconds()).padStart(3, "0")}`;
+    return `${date} ${time}${this.ticks === 0 ? "" : String(this.ticks).padStart(4, "0")}`;
   }
 }
 
 export type MdbCell = null | boolean | number | bigint | string | MdbDecimal | MdbDate | Uint8Array;
 
 /** Binary data longer than this is described, not written out. */
-const BLOB_LIMIT = 64 * 1024;
+export const BLOB_LIMIT = 64 * 1024;
 
 const HEX = Array.from({ length: 256 }, (_, i) => i.toString(16).toUpperCase().padStart(2, "0"));
 
@@ -543,7 +558,8 @@ function guid(d: Uint8Array): string {
 export function dateFromDays(days: number): MdbDate | null {
   if (!Number.isFinite(days) || Math.abs(days) >= 3_000_000) return null;
   const whole = Math.trunc(days);
-  return new MdbDate(whole * 86_400_000 + Math.round(Math.abs(days - whole) * 86_400_000) - 2_209_161_600_000);
+  const time = Math.round(Math.abs(days - whole) * 86_400_000);
+  return new MdbDate(whole * 86_400_000 + time - 2_209_161_600_000, 0, whole === 0 && time < 86_400_000);
 }
 
 /** "days:100ns units:digits" in ASCII, days counted from 0001-01-01. */
@@ -635,6 +651,8 @@ class JetTable {
   private mapRow = 0;
   private hasVariable = false;
   private cachedRows: number[] | null = null;
+  /** Usage maps of the pages with long texts and pictures. */
+  private readonly longMaps: { page: number; row: number }[] = [];
 
   private constructor(readonly file: JetFile, readonly text: JetText, private readonly definitionPage: number) {}
 
@@ -652,6 +670,7 @@ class JetTable {
     const seen = new Set([this.definitionPage]);
     for (let next = u32(first, 4); next !== 0 && !seen.has(next); ) {
       seen.add(next);
+      if (next >= file.fullPages) file.isCut = true;
       const p = file.page(next);
       if (u8(p, 0) !== 2) break;
       parts.push(p.subarray(8));
@@ -685,7 +704,8 @@ class JetTable {
         length: u16(d, c + (jet3 ? 16 : 23)),
         scale: type === T.numeric ? u8(d, c + (jet3 ? 10 : 12)) : 0,
         isFixed: (flags & 0x01) !== 0,
-        isAutoNumber: (flags & 0x44) !== 0 && type !== T.complex,
+        // Access 97 sets 0x40 on columns of any type; it means "new GUID" on a GUID column only.
+        isAutoNumber: (type === T.int32 && (flags & 0x04) !== 0) || (type === T.guid && (flags & 0x40) !== 0),
         isCalculated: !jet3 && (u8(d, c + 16) & 0xc0) !== 0,
         complexId: jet3 ? 0 : u32(d, c + 11),
         note: "",
@@ -700,7 +720,10 @@ class JetTable {
       at += length;
     }
     this.readPrimaryKey(d, at, realIndexCount, indexCount);
-    this.columns = columns.sort((a, b) => a.number - b.number);
+    this.readLongMaps(d, at, realIndexCount, indexCount);
+    // In the order of the definition, which is the order Access shows. A column that was
+    // inserted or moved keeps its old number, so the numbers do not give the order.
+    this.columns = columns;
     this.hasVariable = columns.some((c) => !c.isFixed);
     return true;
   }
@@ -737,10 +760,31 @@ class JetTable {
     }
   }
 
+  /** After the index names: a column, then the maps of the pages its long values own and have room on. */
+  private readLongMaps(d: Uint8Array, start: number, realIndexCount: number, indexCount: number): void {
+    const { jet3 } = this.file;
+    let at = start + realIndexCount * (jet3 ? 39 : 52) + indexCount * (jet3 ? 20 : 28);
+    for (let i = 0; i < indexCount; i++) at += jet3 ? 1 + u8(d, at) : 2 + u16(d, at);
+    for (; at + 10 <= d.length && u16(d, at) !== 0xffff; at += 10) {
+      this.longMaps.push({ row: u8(d, at + 2), page: u24(d, at + 3) });
+    }
+  }
+
+  /** What the file ends before: pages with rows, and pages with long texts and pictures. */
+  get lost(): { rows: number; long: number } {
+    const count = (page: number, row: number) => this.file.usedPages(page, row).lost;
+    return { rows: count(this.mapPage, this.mapRow), long: this.longMaps.reduce((n, m) => n + count(m.page, m.row), 0) };
+  }
+
+  /** The number of rows Access noted down. Often right, but not kept up exactly. */
+  get statedRows(): number {
+    return this.statedRowCount;
+  }
+
   /** Every live row in page order. Reads page headers only, not the rows. */
   get rows(): number[] {
     if (this.cachedRows) return this.cachedRows;
-    let found = this.collect(this.file.usedPages(this.mapPage, this.mapRow));
+    let found = this.collect(this.file.usedPages(this.mapPage, this.mapRow).pages);
     // The map is an index of the data, not the data. If rows are missing, look at every page.
     if (found.length < this.statedRowCount) {
       const all = this.collect(this.file.ownedPages(this.definitionPage));
@@ -875,10 +919,11 @@ export function cellMatches(v: MdbCell, op: MdbFilterOp, needle: string): boolea
   if (op === "empty") return isEmpty;
   if (op === "not-empty") return !isEmpty;
   if (v === null) return false;
-  let text = mdbText(v);
+  // Pictures and other binary data are shown as a size, so their bytes are not searched.
+  if (v instanceof Uint8Array) return op === "not-equals";
+  const text = mdbText(v);
   if (op === "contains") {
-    if (typeof v === "boolean") text = `${text} ${v ? "yes true" : "no false"}`;
-    return text.toLowerCase().includes(needle.toLowerCase());
+    return (typeof v === "boolean" ? `${text} ${v ? "yes true" : "no false"}` : text).toLowerCase().includes(needle.toLowerCase());
   }
   let order: number;
   const target = needle.trim();
@@ -889,10 +934,11 @@ export function cellMatches(v: MdbCell, op: MdbFilterOp, needle: string): boolea
     const exact = typeof v === "number" ? null : MdbDecimal.parse(target);
     order = exact ? asDecimal(v as bigint | MdbDecimal).compare(exact) : Number(String(v)) - (target === "" ? NaN : Number(target));
   } else if (v instanceof MdbDate) {
-    // 2019-01-01 08:30:00 also answers to "2019-01-01" and "2019-01-01 08:30".
-    const wanted = target.replace("T", " ");
-    if (wanted.length >= 10 && wanted.length < text.length) text = text.slice(0, wanted.length);
-    order = text < wanted ? -1 : text > wanted ? 1 : 0;
+    // 2019-01-01 08:30:00 also answers to "2019-01-01" and "2019-01-01 08:30", and a time alone to "8:30".
+    const wanted = /^\d{1,2}:\d\d/.test(target) ? `1899-12-30 ${target.padStart(target.indexOf(":") === 1 ? target.length + 1 : 0, "0")}` : target.replace("T", " ");
+    const full = v.full();
+    const known = wanted.length >= 10 ? full.slice(0, wanted.length) : full;
+    order = known < wanted ? -1 : known > wanted ? 1 : 0;
   } else {
     const same = text.toLowerCase() === needle.toLowerCase();
     if (op === "equals") return same;
@@ -977,11 +1023,11 @@ export class MdbReader {
     this.text = new JetText(this.file.jet3, this.file.codepage);
     const objects = JetTable.read(this.file, this.text, 2);
     if (objects) this.readCatalog(objects);
-    if (this.catalog.length === 0) {
+    if (!objects || this.catalog.length === 0) {
       throw new MdbError("no-catalog", "The list of tables in this database could not be read. The file may be damaged.");
     }
     if (this.file.version > 1) this.readComplexColumns();
-    this.readObjects();
+    this.readObjects(objects);
     this.file.unreadable = 0;
   }
 
@@ -1041,11 +1087,14 @@ export class MdbReader {
     }
   }
 
-  private readObjects(): void {
+  private readObjects(objects: JetTable): void {
     const users = this.catalog
       .filter((e) => (e.flags & SYSTEM_FLAGS) === 0 && !/^(MSys|~|USys)/.test(e.name))
       .sort((a, b) => collatorPlain.compare(a.name, b.name));
     const pages = new Set<number>();
+    const cut: MdbWarning[] = [];
+    // A table whose definition is past the end of the file, or a list of tables that is.
+    let isCut = objects.lost.rows + objects.lost.long > 0 || this.catalog.some((e) => e.type === 1 && e.page >= this.file.fullPages);
     for (const e of users) {
       if (e.type !== 1 || ((e.flags & HIDDEN_FLAG) !== 0 && e.name.startsWith("f_"))) continue;
       const table = JetTable.read(this.file, this.text, e.page);
@@ -1059,6 +1108,15 @@ export class MdbReader {
       const columns = table.columns.filter(isShown);
       this.jet.push({ table, columns });
       this.tables.push({ name: e.name, columns: describe(columns, table.primaryKey) });
+      const { rows, long } = table.lost;
+      if (rows + long > 0) isCut = true;
+      if (rows > 0 && table.rows.length < table.statedRows) {
+        cut.push({ code: "cut-rows", template: "Table “{name}”: only {n} of {total} rows are in this file.", params: { name: e.name, n: table.rows.length, total: table.statedRows } });
+      }
+    }
+    if (isCut || this.file.isCut) {
+      this.warnings.unshift({ code: "cut-short", template: "This file is cut short: it ends before all of its data. Tables, rows or long texts may be missing. The copy or download is probably incomplete.", params: {} }, ...cut.slice(0, 10));
+      if (cut.length > 10) this.warnings.push({ code: "cut-rows", template: "{n} more tables have fewer rows here than they should.", params: { n: cut.length - 10 } });
     }
     for (const e of users) {
       if (e.type !== 4 && e.type !== 6) continue;
@@ -1120,11 +1178,18 @@ export class MdbReader {
 
   /** Cells of `limit` rows from `offset`, in stored order unless sorted. */
   rows(table: number, offset: number, limit: number, sort: MdbSort | null = null, filters: MdbFilter[] = []): MdbCell[][] {
+    return this.rowIds(table, sort, filters).slice(offset, offset + limit).map((id) => this.cells(table, id));
+  }
+
+  /** The same rows one at a time, so that pictures and long texts need not be held together. */
+  *each(table: number, sort: MdbSort | null = null, filters: MdbFilter[] = []): Generator<MdbCell[]> {
+    for (const id of this.rowIds(table, sort, filters)) yield this.cells(table, id);
+  }
+
+  private cells(table: number, id: number): MdbCell[] {
     const { table: t, columns } = this.at(table);
-    return this.rowIds(table, sort, filters).slice(offset, offset + limit).map((id) => {
-      const r = t.record(id);
-      return columns.map((c) => (r ? this.value(c, t, r) : null));
-    });
+    const r = t.record(id);
+    return columns.map((c) => (r ? this.value(c, t, r) : null));
   }
 
   private rowIds(table: number, sort: MdbSort | null, filters: MdbFilter[]): number[] {
@@ -1134,7 +1199,8 @@ export class MdbReader {
     if (this.view.key === key) return this.view.rows;
     let ids = t.rows;
     for (const f of filters) {
-      const over = f.column < 0 ? columns : columns.slice(f.column, f.column + 1);
+      const bytesCount = f.op === "empty" || f.op === "not-empty" || f.op === "not-equals";
+      const over = (f.column < 0 ? columns : columns.slice(f.column, f.column + 1)).filter((c) => bytesCount || c.type !== T.ole);
       ids = ids.filter((id) => {
         const r = t.record(id);
         return r !== null && over.some((c) => cellMatches(this.value(c, t, r), f.op, f.value));
@@ -1144,7 +1210,8 @@ export class MdbReader {
     if (by) {
       const keys = ids.map((id) => {
         const r = t.record(id);
-        return r ? this.value(by, t, r) : null;
+        const v = r && this.value(by, t, r);
+        return v instanceof Uint8Array ? v.length : v; // pictures sort by size
       });
       const sign = sort.descending ? -1 : 1;
       ids = Array.from(ids, (_, i) => i).sort((a, b) => sign * compareCells(keys[a]!, keys[b]!)).map((i) => ids[i]!);
