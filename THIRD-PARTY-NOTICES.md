@@ -83,6 +83,14 @@ by tests only and are not part of the website.
 `apps/web/public/samples/sample-flyer.pub` is ours; its street, school and fair
 are made up.
 
+## CAN databases
+
+`packages/engine/src/files/dbc.ts` is our own code. cantools (Copyright Erik
+Moqvist, MIT) was used as a program to check it and to make the expected values
+in `packages/engine/vectors/dbc.json`. The vehicle in
+`apps/web/public/samples/sample-vehicle.dbc` is made up.
+
+
 ## OpenDocument reader
 
 `packages/engine/src/odf*.ts` is our own code. It was written after the reader

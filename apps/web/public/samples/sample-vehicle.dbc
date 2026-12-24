@@ -1,0 +1,73 @@
+VERSION "1.0"
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+	SIG_VALTYPE_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: Engine Gearbox Brakes Battery Dashboard
+
+BO_ 256 EngineData: 8 Engine
+ SG_ EngineSpeed : 0|16@1+ (0.25,0) [0|16383.75] "rpm" Gearbox,Dashboard
+ SG_ EngineTorque : 16|12@1- (0.5,0) [-1024|1023.5] "Nm" Gearbox
+ SG_ ThrottlePosition : 28|8@1+ (0.4,0) [0|100] "%" Gearbox
+ SG_ EngineState : 36|3@1+ (1,0) [0|4] "" Dashboard
+ SG_ CoolantTemperature : 40|8@1+ (1,-40) [-40|215] "degC" Dashboard
+ SG_ EngineCounter : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ EngineChecksum : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+
+BO_ 288 WheelSpeeds: 8 Brakes
+ SG_ WheelFrontLeft : 7|16@0+ (0.01,0) [0|655.35] "km/h" Engine,Dashboard
+ SG_ WheelFrontRight : 23|16@0+ (0.01,0) [0|655.35] "km/h" Engine
+ SG_ WheelRearLeft : 39|16@0+ (0.01,0) [0|655.35] "km/h" Engine
+ SG_ WheelRearRight : 55|16@0+ (0.01,0) [0|655.35] "km/h" Engine
+
+BO_ 416 GearboxStatus: 4 Gearbox
+ SG_ Gear : 0|4@1+ (1,0) [0|8] "" Engine,Dashboard
+ SG_ GearboxOilTemperature : 15|10@0- (0.25,0) [-128|127.75] "degC" Dashboard
+ SG_ ClutchClosed : 16|1@1+ (1,0) [0|1] "" Engine
+
+BO_ 1024 BatteryCells: 8 Battery
+ SG_ CellGroup M : 0|2@1+ (1,0) [0|2] "" Dashboard
+ SG_ CellVoltage1 m0 : 8|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ CellVoltage2 m0 : 24|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ CellVoltage3 m0 : 40|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ CellVoltage4 m1 : 8|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ CellVoltage5 m1 : 24|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ CellVoltage6 m1 : 40|13@1+ (0.001,0) [0|8.191] "V" Dashboard
+ SG_ PackCurrent m2 : 8|32@1- (1,0) [-500|500] "A" Dashboard
+ SG_ PackTemperature m2 : 40|8@1- (0.5,0) [-64|63.5] "degC" Dashboard
+
+BO_ 2566845950 AmbientConditions: 8 Dashboard
+ SG_ AmbientTemperature : 0|16@1+ (0.03125,-273) [-273|1735] "degC" Engine
+ SG_ BarometricPressure : 16|8@1+ (0.5,0) [0|125] "kPa" Engine
+
+CM_ "A made-up vehicle for trying out CAN tools. Free to use.";
+CM_ BU_ Battery "High-voltage battery controller";
+CM_ BO_ 256 "Main engine values";
+CM_ SG_ 256 EngineTorque "Torque at the crankshaft. Negative: the engine brakes the vehicle.";
+CM_ SG_ 256 EngineCounter "Rises by one with every frame, to notice lost ones";
+CM_ BO_ 288 "Motorola byte order";
+CM_ SG_ 416 GearboxOilTemperature "Ten bits across two bytes, signed, Motorola byte order";
+CM_ BO_ 1024 "CellGroup says which cells the frame holds";
+CM_ BO_ 2566845950 "J1939 parameter group 65269. The last byte of the identifier is the sender.";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgCycleTime" BO_ 288 20;
+BA_ "GenMsgCycleTime" BO_ 416 100;
+BA_ "GenMsgCycleTime" BO_ 1024 200;
+BA_ "GenMsgCycleTime" BO_ 2566845950 1000;
+BA_ "VFrameFormat" BO_ 2566845950 3;
+VAL_ 256 EngineState 0 "off" 1 "cranking" 2 "idle" 3 "running" 4 "stopping";
+VAL_ 416 Gear 0 "neutral" 7 "reverse" 8 "park";
+VAL_ 416 ClutchClosed 0 "open" 1 "closed";
+SIG_VALTYPE_ 1024 PackCurrent : 1;
