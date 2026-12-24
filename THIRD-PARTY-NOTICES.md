@@ -19,6 +19,14 @@ own.
 
 The full OFL 1.1 text ships with each font upstream at the URLs above.
 
+## STDF reader
+
+`packages/engine/src/files/stdf.ts` is our own code, written from the STDF V4
+specification. pystdf (Copyright Casey Marshall, GPL-2.0) was used as a program
+to make the expected values in `packages/engine/vectors/stdf.json` and is not
+part of this repository. The lots under `packages/engine/vectors/stdf/` and in
+`apps/web/public/samples/sample-lot.stdf.gz` are made up.
+
 ## Standards data and vendor constants
 
 Files under `spec/` record where each implemented constant came from —

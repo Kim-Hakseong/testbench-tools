@@ -159,7 +159,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["tdms-viewer", "csv-waveform-plotter", "hex-file-viewer"]} />
+        <RelatedTools slugs={["tdms-viewer", "stdf-viewer", "csv-waveform-plotter"]} />
       </ToolShell>
     </>
   );
