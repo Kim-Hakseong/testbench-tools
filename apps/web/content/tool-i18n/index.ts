@@ -12,6 +12,7 @@ import { BATCH_D } from "./batch-d";
 import { BATCH_E } from "./batch-e";
 import { BATCH_F } from "./batch-f";
 import { BATCH_G } from "./batch-g";
+import { BATCH_CAN_TIMING } from "./batch-can-timing";
 import { BATCH_H } from "./batch-h";
 import { BATCH_I } from "./batch-i";
 import { BATCH_J } from "./batch-j";
@@ -33,6 +34,7 @@ const SOURCES = [
   BATCH_E,
   BATCH_F,
   BATCH_G,
+  BATCH_CAN_TIMING,
   BATCH_H,
   BATCH_I,
   BATCH_J,
