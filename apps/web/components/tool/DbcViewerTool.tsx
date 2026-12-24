@@ -202,7 +202,7 @@ export function DbcViewerTool() {
                       {decoded && <th className={`${cellCls} font-medium`}>{t("Value")}</th>}
                       <th className={`${cellCls} font-medium`}>{t("Bits")}</th>
                       <th className={`${cellCls} font-medium`}>{t("Factor, offset")}</th>
-                      <th className={`${cellCls} font-medium`}>{t("Range")}</th>
+                      <th className={`${cellCls} font-medium`}>{t("Value range")}</th>
                       <th className={`${cellCls} font-medium`}>{t("Meaning")}</th>
                     </tr>
                   </thead>

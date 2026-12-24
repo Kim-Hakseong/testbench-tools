@@ -209,7 +209,7 @@ export function StdfViewerTool() {
   const chosen = test !== null ? info?.tests[test] : undefined;
   const bins: StdfBin[] = info ? (soft ? info.soft : info.hard) : [];
   const facts: [string, string][] = info ? ([
-    ["Lot", [info.lot.lot, info.lot.sublot].filter(Boolean).join(" / ")], ["Device", info.lot.part], ["Test program", [info.lot.program, info.lot.revision].filter(Boolean).join(" ")],
+    ["Lot", [info.lot.lot, info.lot.sublot].filter(Boolean).join(" / ")], ["Part type", info.lot.part], ["Test program", [info.lot.program, info.lot.revision].filter(Boolean).join(" ")],
     ["Tester", [info.lot.tester, info.lot.testerType].filter(Boolean).join(", ")], ["Test step", info.lot.flow], ["Temperature", info.lot.temperature],
     ["Started", info.lot.started ? new Date(info.lot.started * 1000).toISOString().slice(0, 16).replace("T", " ") : ""], ["Sites", String(info.sites)],
   ] as [string, string][]).filter(([, v]) => v) : [];
@@ -293,7 +293,7 @@ export function StdfViewerTool() {
             <table className="min-w-full border-separate border-spacing-0 text-left text-[13px]">
               <thead className="sticky top-0 bg-elevated text-ink">
                 <tr>
-                  <th className={`${cellCls} font-medium`}>{t("Test")}</th>
+                  <th className={`${cellCls} font-medium`}>{t("Test name")}</th>
                   {["Failures", "Low limit", "High limit", "Mean", "Deviation", "Cpk"].map((h) => <th key={h} className={`${cellCls} text-right font-medium`}>{t(h)}</th>)}
                 </tr>
               </thead>
