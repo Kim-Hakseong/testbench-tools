@@ -188,7 +188,8 @@ export function MdbViewerTool() {
 
   function choose(next: Item) {
     setItem(next);
-    setPage(null);
+    // The rows of a table that is already open stay: with nothing changed, none would be asked for again.
+    if (next.kind !== item.kind || next.index !== item.index) setPage(null);
     setNotes([]);
     resetView();
   }
@@ -222,6 +223,7 @@ export function MdbViewerTool() {
       save(out.blob, to);
       const lines = [say("{name} is ready.", { name: to })];
       if (out.unreadable > 0) lines.push(say("{n} values could not be read because the file is damaged. They are left empty.", { n: out.unreadable }));
+      if (out.shortened > 0) lines.push(say("{n} pictures or other binary values over 64 KB are in the CSV as their size only.", { n: out.shortened }));
       setNotes(lines);
     } catch (e) {
       if (client.current === c) fail(e);

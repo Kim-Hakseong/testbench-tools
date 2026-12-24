@@ -61,6 +61,11 @@ export const BATCH_N: Record<SiteLocale, ToolDict> = {
       "Microsoft Access 데이터베이스가 아닙니다. 파일이 Access 헤더로 시작하지 않습니다.",
     "This file is cut short. The database header or catalog is missing, so the copy or download is probably incomplete.":
       "파일이 중간에 끊겼습니다. 데이터베이스 헤더나 목록이 없으므로 복사나 다운로드가 덜 된 것 같습니다.",
+    "This file is cut short: it ends before all of its data. Tables, rows or long texts may be missing. The copy or download is probably incomplete.":
+      "파일이 중간에 끊겼습니다. 데이터가 끝나기 전에 파일이 끝납니다. 테이블, 행 또는 긴 텍스트가 빠졌을 수 있습니다. 복사나 다운로드가 덜 된 것 같습니다.",
+    "Table “{name}”: only {n} of {total} rows are in this file.": "테이블 “{name}”: {total}행 중 {n}행만 이 파일에 있습니다.",
+    "{n} more tables have fewer rows here than they should.": "테이블 {n}개도 원래보다 행이 적습니다.",
+    "{n} pictures or other binary values over 64 KB are in the CSV as their size only.": "64KB가 넘는 그림이나 이진 값 {n}개는 CSV에 크기만 적었습니다.",
     "This database is encrypted with a password. Remove the password in Microsoft Access, then open the file again.":
       "이 데이터베이스는 암호로 암호화되어 있습니다. Microsoft Access에서 암호를 해제한 뒤 다시 여세요.",
     "This database was made by a version of Access this page does not know (format {n}).": "이 페이지가 모르는 Access 버전으로 만든 데이터베이스입니다 (형식 {n}).",
@@ -126,6 +131,11 @@ export const BATCH_N: Record<SiteLocale, ToolDict> = {
       "Microsoft Access のデータベースではありません。ファイルの先頭に Access のヘッダーがありません。",
     "This file is cut short. The database header or catalog is missing, so the copy or download is probably incomplete.":
       "ファイルが途中で切れています。ヘッダーまたはカタログがないため、コピーやダウンロードが不完全だと思われます。",
+    "This file is cut short: it ends before all of its data. Tables, rows or long texts may be missing. The copy or download is probably incomplete.":
+      "ファイルが途中で切れています。データの終わりより前でファイルが終わっています。テーブル、行、長いテキストが欠けている可能性があります。コピーまたはダウンロードが完了していないと思われます。",
+    "Table “{name}”: only {n} of {total} rows are in this file.": "テーブル「{name}」: {total} 行のうち {n} 行だけがこのファイルにあります。",
+    "{n} more tables have fewer rows here than they should.": "ほかに {n} 個のテーブルでも行が足りません。",
+    "{n} pictures or other binary values over 64 KB are in the CSV as their size only.": "64 KB を超える画像などのバイナリ値 {n} 個は、CSV にはサイズだけを書き出しました。",
     "This database is encrypted with a password. Remove the password in Microsoft Access, then open the file again.":
       "このデータベースはパスワードで暗号化されています。Microsoft Access でパスワードを解除してから、もう一度開いてください。",
     "This database was made by a version of Access this page does not know (format {n}).": "このページが対応していないバージョンの Access で作られたデータベースです (形式 {n})。",
@@ -194,6 +204,12 @@ export const BATCH_N: Record<SiteLocale, ToolDict> = {
       "Das ist keine Microsoft-Access-Datenbank. Die Datei beginnt nicht mit einem Access-Header.",
     "This file is cut short. The database header or catalog is missing, so the copy or download is probably incomplete.":
       "Diese Datei ist abgeschnitten. Header oder Katalog der Datenbank fehlen, wahrscheinlich ist die Kopie oder der Download unvollständig.",
+    "This file is cut short: it ends before all of its data. Tables, rows or long texts may be missing. The copy or download is probably incomplete.":
+      "Diese Datei ist abgeschnitten: Sie endet vor dem Ende ihrer Daten. Tabellen, Zeilen oder lange Texte können fehlen. Wahrscheinlich ist die Kopie oder der Download unvollständig.",
+    "Table “{name}”: only {n} of {total} rows are in this file.": "Tabelle „{name}“: Nur {n} von {total} Zeilen sind in dieser Datei.",
+    "{n} more tables have fewer rows here than they should.": "In {n} weiteren Tabellen fehlen ebenfalls Zeilen.",
+    "{n} pictures or other binary values over 64 KB are in the CSV as their size only.":
+      "{n} Bilder oder andere Binärwerte über 64 KB stehen in der CSV nur als Größenangabe.",
     "This database is encrypted with a password. Remove the password in Microsoft Access, then open the file again.":
       "Diese Datenbank ist mit einem Kennwort verschlüsselt. Entfernen Sie das Kennwort in Microsoft Access und öffnen Sie die Datei erneut.",
     "This database was made by a version of Access this page does not know (format {n}).":
@@ -262,6 +278,11 @@ export const BATCH_N: Record<SiteLocale, ToolDict> = {
     "This is not a Microsoft Access database. The file does not start with an Access header.": "这不是 Microsoft Access 数据库。文件开头没有 Access 标头。",
     "This file is cut short. The database header or catalog is missing, so the copy or download is probably incomplete.":
       "文件不完整。缺少数据库标头或目录，可能是复制或下载未完成。",
+    "This file is cut short: it ends before all of its data. Tables, rows or long texts may be missing. The copy or download is probably incomplete.":
+      "此文件不完整：文件在数据结束之前就结束了。可能缺少表、行或长文本。复制或下载很可能没有完成。",
+    "Table “{name}”: only {n} of {total} rows are in this file.": "表“{name}”：此文件中只有 {total} 行中的 {n} 行。",
+    "{n} more tables have fewer rows here than they should.": "另有 {n} 个表的行数少于应有的数量。",
+    "{n} pictures or other binary values over 64 KB are in the CSV as their size only.": "有 {n} 个超过 64 KB 的图片或其他二进制值在 CSV 中只写了大小。",
     "This database is encrypted with a password. Remove the password in Microsoft Access, then open the file again.":
       "此数据库已用密码加密。请在 Microsoft Access 中移除密码后重新打开。",
     "This database was made by a version of Access this page does not know (format {n}).": "此数据库由本页面不认识的 Access 版本创建（格式 {n}）。",

@@ -49,6 +49,8 @@ export interface MdbRows {
 export interface MdbFileOut {
   blob: Blob;
   unreadable: number;
+  /** Binary values too long to write out, given as their size. */
+  shortened: number;
 }
 
 export type MdbResponse =
@@ -118,11 +120,13 @@ function run(id: number, req: MdbRequest): MdbInfo | MdbRows | MdbFileOut {
     return { rows, count: db.rowCount(req.table, req.filters), unreadable: db.unreadableValues - before };
   }
   const before = db.unreadableValues;
+  let shortened = 0;
   const parts = mdbToCsv(db, req.table, req.sort, req.filters, {
     keep: (bytes) => new Blob([bytes as BlobPart]),
     progress: (rows) => self.postMessage({ id, kind: "progress", rows } satisfies MdbResponse),
+    shortened: () => shortened++,
   });
-  return { blob: new Blob(parts, { type: "text/csv" }), unreadable: db.unreadableValues - before };
+  return { blob: new Blob(parts, { type: "text/csv" }), unreadable: db.unreadableValues - before, shortened };
 }
 
 self.onmessage = async (e: MessageEvent<{ id: number; req: MdbRequest }>) => {
