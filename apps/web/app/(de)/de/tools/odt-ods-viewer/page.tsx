@@ -122,7 +122,7 @@ export default function Page() {
             <li>Von beschädigten Dateien wird gezeigt, was lesbar ist, mit einem Hinweis, dass etwas fehlt.</li>
           </ul>
           <p>
-            Wir haben die Seite an 551 öffentlichen Dateien mit LibreOffice 26.2 verglichen,
+            Wir haben die Seite an 548 öffentlichen Dateien mit LibreOffice 26.2 verglichen,
             die meisten aus den Open-Data-Portalen Frankreichs, Großbritanniens, Deutschlands,
             Italiens und Kanadas. Von 12,6 Millionen Zellen sind 99,3 % genau gleich, und 99,98 % haben
             dieselben Ziffern; meist steht nur ein Komma, wo das englisch eingestellte LibreOffice

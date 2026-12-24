@@ -213,6 +213,7 @@ async function find(w: Workbook, wanted: string): Promise<Found> {
 
 async function run(req: OdfRequest): Promise<unknown> {
   if (req.type === "open") {
+    search++; // a search in the old file stops
     pack = book = text = data = null; // room for the next file
     ({ reader, view } = req);
     data = new Uint8Array(await req.file.arrayBuffer());

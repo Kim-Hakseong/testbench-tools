@@ -116,7 +116,7 @@ export default function Page() {
             ]}
           />
           <p>
-            We compared this page with LibreOffice 26.2 on 551 public files, most of them
+            We compared this page with LibreOffice 26.2 on 548 public files, most of them
             from the open-data portals of France, Britain, Germany, Italy and
             Canada. In the spreadsheets, 12.6 million cells: 99.3 % read exactly the same and
             99.98 % have the same digits; most of the rest is a comma where the

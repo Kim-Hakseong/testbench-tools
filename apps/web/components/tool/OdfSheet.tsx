@@ -403,7 +403,7 @@ function SheetView({ grid, sheet, ask, fail, range, setRange, goal, drawings, co
       look();
     }, (e) => {
       waiting.current = false;
-      fail(e);
+      if (box.current) fail(e);
     });
   }, [ask, fail, grid, sheet, squeeze]);
 

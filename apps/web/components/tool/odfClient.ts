@@ -20,7 +20,7 @@ export class OdfClient {
   alive = true;
   notes: OdfNote[] = [];
   private readonly worker = new Worker(new URL("../../workers/odf.worker.ts", import.meta.url));
-  private readonly waiting = new Map<number, { resolve: (r: never) => void; reject: (e: Error) => void; timer: number }>();
+  private readonly waiting = new Map<number, { resolve: (r: never) => void; reject: (e: Error) => void; timer: number; since: number; type: OdfRequest["type"] }>();
   private next = 0;
 
   /** `lost`: the worker is gone, and with it the open file. */
@@ -57,13 +57,18 @@ export class OdfClient {
     return new Promise<T>((resolve, reject) => {
       const limit = req.type === "csv" || req.type === "find" || req.type === "copy" ? LONG_LIMIT : TIME_LIMIT;
       const timer = window.setTimeout(() => this.fail("This file takes too long to read, so it was stopped. It may be damaged."), limit);
-      this.waiting.set(id, { resolve, reject, timer });
+      this.waiting.set(id, { resolve, reject, timer, since: Date.now(), type: req.type });
       this.worker.postMessage({ id, req });
     });
   };
 
+  /**
+   * At work on something long, so that another file is quicker in a new worker. Not for every small question:
+   * a new worker has to be loaded, and the connection may be cut by now. A search stops by itself.
+   */
   get busy() {
-    return this.waiting.size > 0;
+    for (const w of this.waiting.values()) if (w.type !== "find" && Date.now() - w.since > 1000) return true;
+    return false;
   }
 
   private stop() {
