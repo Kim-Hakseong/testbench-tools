@@ -226,6 +226,6 @@ describe("files that are damaged or made to harm", () => {
 
 it("has every message in the dictionaries of the site", () => {
   expect(new Set(PUB_TEMPLATES).size).toBe(PUB_TEMPLATES.length);
-  const dictionary = ["batch-q", "batch-p"].map((f) => readFileSync(new URL(`../../../apps/web/content/tool-i18n/${f}.ts`, import.meta.url), "utf8")).join("");
+  const dictionary = ["batch-r", "batch-p"].map((f) => readFileSync(new URL(`../../../apps/web/content/tool-i18n/${f}.ts`, import.meta.url), "utf8")).join("");
   for (const t of PUB_TEMPLATES) expect(dictionary.split(JSON.stringify(t)).length, t).toBe(5);
 });
