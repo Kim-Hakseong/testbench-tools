@@ -93,6 +93,18 @@ description of Blowfish. No code of LibreOffice or OpenOffice was used.
 `apps/web/public/samples/sample-letter.odt` and `sample-budget.ods` are ours;
 their people, companies and numbers are made up.
 
+## Measurement system analysis
+
+`packages/engine/src/msa*.ts` and `xlsx.ts` are our own code, written from the
+published statistics: two-way analysis of variance with random factors, least
+squares, Shewhart control charts, Cohen's and Fleiss' kappa, the Clopper-Pearson
+interval, and ECMA-376 for the workbook files. The constants d2 and d3 are
+calculated, not copied. No text or table of the AIAG manual is reproduced.
+`packages/engine/vectors/msa.json` holds random studies of ours with results from
+statsmodels, SciPy and scikit-learn; none of that software is part of the website.
+`apps/web/public/samples/gage-rr-*` is ours: the workbook, the report about its
+check and the example, whose readings are simulated.
+
 ## GS1 application identifiers
 
 `packages/engine/src/gs1table.ts` is made from the GS1 Barcode Syntax
@@ -103,7 +115,7 @@ GS1 AISBL; this site is not affiliated with GS1.
 
 ## Trademarks
 
-Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, OpenOffice, Affinity, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
+Minitab, Microsoft Access, Excel, Outlook, Exchange, Publisher, Word, WordArt, LibreOffice, OpenOffice, Affinity, TestStand, TDMS, MELSEC, SIMATIC, Allen-Bradley, Modbus, XGT, Keysight, Fluke, Keithley,
 Siglent, Vishay and other product names are trademarks of their respective
 owners. They appear here only to identify the formats, protocols, modules and
 instruments these tools work with. TestBench.tools is independent and is not

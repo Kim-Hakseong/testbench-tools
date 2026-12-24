@@ -150,6 +150,14 @@ const STATIC_CARDS = [
     href: "/de/tools/winmail-dat-opener/",
   },
   {
+    slug: "gage-rr-calculator-de",
+    name: "Gage-R&R-Rechner",
+    description:
+      "Hunderte Merkmale auf einmal: ANOVA, % der Toleranz, ndc, Cg und Cgk. Nichts wird hochgeladen.",
+    eyebrow: "Messsystemanalyse",
+    href: "/de/tools/gage-rr-calculator/",
+  },
+  {
     slug: "pub-viewer-de",
     name: "PUB-Datei öffnen",
     description:

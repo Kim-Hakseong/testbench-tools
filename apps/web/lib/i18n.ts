@@ -41,6 +41,12 @@ export function toolAlternatesDe(slug: string, locale: "en" | "de"): Metadata["a
   };
 }
 
+/** The same for a tool with an English, a Korean and a German page. */
+export function toolAlternatesKoDe(slug: string, locale: "en" | "ko" | "de"): Metadata["alternates"] {
+  const languages = { en: `/tools/${slug}/`, ko: `/ko/tools/${slug}/`, de: `/de/tools/${slug}/` };
+  return { canonical: languages[locale], languages: { ...languages, "x-default": languages.en } };
+}
+
 /** ko-only pages (XGT): a self-referencing ko tag only — no English variant. */
 export function koOnlyAlternates(slug: string): Metadata["alternates"] {
   const ko = `/ko/tools/${slug}/`;
