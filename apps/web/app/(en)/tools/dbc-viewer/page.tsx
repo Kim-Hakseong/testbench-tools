@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, DataWell, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { DbcViewerTool } from "@/components/tool/DbcViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -67,6 +67,12 @@ export default function Page() {
           decodes a frame you paste, and saves the whole database as an Excel or
           CSV table.
         </AnswerBox>
+
+        <Section title="Example result">
+          <ExampleShot src="/examples/dbc-viewer.webp" width={1690} height={1863} alt="DBC file opened in the browser: the message EngineData with its decoded signals and a map of their bits in the frame">
+            The built-in sample with one frame decoded: 2000 rpm, 150 Nm, 90 °C, and below it the place of every signal in the eight bytes.
+          </ExampleShot>
+        </Section>
 
         <Section title="Decoding a frame">
           <p>

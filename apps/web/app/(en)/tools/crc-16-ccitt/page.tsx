@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, DataWell, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, DataWell, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { CrcModels } from "@/components/tool/CrcModels";
 import { CrcTool } from "@/components/tool/CrcTool";
@@ -127,6 +127,9 @@ export default function Page() {
             <br />
             IBM-SDLC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 0x906E
           </DataWell>
+          <ExampleShot src="/examples/crc-16-ccitt.webp" width={1690} height={632} alt="CRC-16/CCITT-FALSE of 123456789: 0x29B1, with both byte orders and the decimal value">
+            The same input in the calculator above: the result as a number, in both byte orders and in decimal.
+          </ExampleShot>
         </Section>
 
         <AdSlot id="crc-16-ccitt-content" />

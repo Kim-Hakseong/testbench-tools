@@ -18,6 +18,18 @@ export function Section({ title, id, children }: { title: string; id?: string; c
   );
 }
 
+/** What the tool shows for its built-in sample, as a picture. A link to the full size, because phones shrink it. */
+export function ExampleShot({ src, width, height, alt, children }: { src: string; width: number; height: number; alt: string; children: React.ReactNode }) {
+  return (
+    <figure className="max-w-3xl">
+      <a href={src} className="block overflow-hidden rounded-card border border-line-soft">
+        <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
+      </a>
+      <figcaption className="mt-2 text-sm text-mute">{children}</figcaption>
+    </figure>
+  );
+}
+
 /** Data well for worked examples — everything inside is data, so mono. */
 export function DataWell({ children }: { children: React.ReactNode }) {
   return (

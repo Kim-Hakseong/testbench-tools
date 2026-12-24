@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { MdfViewerTool } from "@/components/tool/MdfViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -74,6 +74,12 @@ export default function Page() {
           and writes them to a CSV. The file stays on your computer and is only
           read, never changed.
         </AnswerBox>
+
+        <Section title="Example result">
+          <ExampleShot src="/examples/mf4-viewer.webp" width={1690} height={1007} alt="MF4 file opened in the browser: channel list on the left, plots of EngineSpeed and VehicleSpeed over ten minutes">
+            The built-in sample: ten minutes of a made-up drive, 8 channels in 3 groups, with engine speed and vehicle speed on one time axis.
+          </ExampleShot>
+        </Section>
 
         <Section title="How to use it">
           <p>

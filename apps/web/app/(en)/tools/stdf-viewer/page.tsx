@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { StdfViewerTool } from "@/components/tool/StdfViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -65,6 +65,12 @@ export default function Page() {
           failed and where on the wafer, and turns the results into a table for
           Excel or a CSV. Nothing is uploaded.
         </AnswerBox>
+
+        <Section title="Example result">
+          <ExampleShot src="/examples/stdf-viewer.webp" width={1690} height={2548} alt="STDF lot opened in the browser: 93.5 % yield, bins, a wafer map, ten tests with Cpk and a histogram">
+            The built-in sample lot, made up: 757 of 810 parts passed. The wafer map shows where the failures sit, the histogram where test 3001 crosses its upper limit.
+          </ExampleShot>
+        </Section>
 
         <Section title="Where the yield went">
           <p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
-import { AnswerBox, DataWell, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { AnswerBox, DataWell, ExampleShot, Faq, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { DbcViewerTool } from "@/components/tool/DbcViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternates } from "@/lib/i18n";
@@ -53,6 +53,12 @@ export default function Page() {
           붙여 넣으면 각 신호를 물리값으로 해석하고, 데이터베이스 전체를 Excel이나
           CSV로 저장합니다. 파일은 내 컴퓨터 밖으로 나가지 않습니다.
         </AnswerBox>
+
+        <Section title="결과 예시">
+          <ExampleShot src="/examples/dbc-viewer-ko.webp" width={1690} height={1865} alt="브라우저에서 연 DBC 파일: EngineData 메시지의 해석된 신호와 프레임 안의 비트 위치">
+            내장 예제에서 프레임 하나를 해석한 결과입니다. 2000 rpm, 150 Nm, 90 °C이고, 아래에는 각 신호가 8바이트 안에서 차지하는 자리가 보입니다.
+          </ExampleShot>
+        </Section>
 
         <Section title="프레임 해석하기">
           <p>
