@@ -114,8 +114,8 @@ export default function Page() {
             <li>
               <strong>Ganze Firma mit Microsoft 365 oder Exchange:</strong> Die
               Administration kann TNEF für Mails nach außen abschalten: Exchange
-              Admin Center → E-Mail-Fluss → Remotedomänen → Standard → Format für
-              Rich-Text → Nie.
+              Admin Center → E-Mail-Fluss → Remotedomänen → Standard →
+              Rich-Text-Format verwenden → Nie.
             </li>
           </ul>
           <p>
