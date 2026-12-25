@@ -18,7 +18,7 @@ export function ResultCard({
         <div className="text-[11px] uppercase tracking-wide text-mute">{label}</div>
         <div
           key={value}
-          className={`tb-flash truncate font-mono text-ink ${size === "lg" ? "text-2xl" : "text-sm"}`}
+          className={`tb-flash max-h-40 overflow-y-auto break-words font-mono text-ink ${size === "lg" ? "text-2xl" : "text-sm"}`}
         >
           {value}
         </div>

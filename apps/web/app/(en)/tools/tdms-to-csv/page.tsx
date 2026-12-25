@@ -4,10 +4,11 @@ import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { TdmsToCsvTool } from "@/components/tool/TdmsToCsvTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
+import { toolAlternates } from "@/lib/i18n";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/tools/tdms-to-csv/" },
+  alternates: toolAlternates("tdms-to-csv", "en"),
   title: "TDMS to Excel and CSV Converter — online, no upload",
   description:
     "Free online NI TDMS converter: open a .tdms file, pick channels and save them as Excel or CSV with a time column. Reads DAQmx files with their scaling. Nothing is uploaded.",

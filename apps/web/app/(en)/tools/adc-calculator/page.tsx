@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
+import { AdcResolutions } from "@/components/tool/AdcResolutions";
 import { AdcTool } from "@/components/tool/AdcTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternates } from "@/lib/i18n";
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
 const FAQS: FaqItem[] = [
   {
     q: "Which conversion convention does this calculator use?",
-    a: "ratio = count / (2^N − 1), i.e. the all-ones code corresponds exactly to Vref. Some datasheets instead use count / 2^N, where full scale is Vref × (1 − 1/2^N). The difference is one LSB at full scale — check your converter's datasheet, and mind the convention when comparing numbers.",
+    a: "You choose it under “LSB size”. The setting at the start is ratio = count / (2^N − 1), i.e. the all-ones code corresponds exactly to Vref. Many datasheets instead use count / 2^N, where full scale is Vref × (1 − 1/2^N). The difference is one LSB at full scale — check your converter's datasheet, and mind the convention when comparing numbers.",
   },
   {
     q: "What is an LSB in volts?",
-    a: "One least-significant-bit step equals Vref / (2^N − 1) under this convention. For a 12-bit ADC at 3.3 V that is 3.3 / 4095 ≈ 0.805861 mV — the smallest voltage change the converter can represent.",
+    a: "One least-significant-bit step equals Vref / (2^N − 1) under the convention set at the start, or Vref / 2^N under the other one. For a 12-bit ADC at 3.3 V that is 3.3 / 4095 ≈ 0.805861 mV — the smallest voltage change the converter can represent.",
   },
   {
     q: "Why does count 2048 not give exactly half of 3.3 V?",
@@ -31,6 +32,18 @@ const FAQS: FaqItem[] = [
   {
     q: "Does this account for ADC error sources?",
     a: "No — it computes the ideal transfer function only. Offset, gain error, INL/DNL and reference drift add on top; consult the datasheet for those terms.",
+  },
+  {
+    q: "How do I convert the code of a differential or ±Vref ADC?",
+    a: "Choose “−Vref … +Vref, two's complement” or “offset binary” as the datasheet says, and enter the raw bits in hex or the signed number. A 16-bit converter with ±4.096 V and an LSB of Vref / 2^15 gives 125 µV per step, and the code 0xFF38 is −200, that is −25 mV.",
+  },
+  {
+    q: "How do I include a voltage divider?",
+    a: "Open “Voltage divider or amplifier before the ADC” and enter both resistors. With 30 kΩ and 10 kΩ, 1.65 V at the pin is 6.6 V at the input. The result, the LSB and the input range of the code then refer to the voltage before the divider.",
+  },
+  {
+    q: "What is ENOB?",
+    a: "The number of bits an ideal converter would need for the noise and distortion you measure: ENOB = (SINAD − 1.76 dB) / 6.02 dB. A 12-bit converter with a SINAD of 68 dB has 11 effective bits; the lowest bit is lost in noise.",
   },
   {
     q: "Is my data uploaded?",
@@ -64,10 +77,13 @@ export default function Page() {
 
         <AnswerBox>
           This tool converts ADC counts to input voltage and back for 8- to
-          24-bit converters, and reports the LSB size. It uses the{" "}
-          <code>count / (2ᴺ − 1)</code> convention — stated on the panel, since
-          mixing conventions is the classic source of one-LSB disagreements
-          between calculated and datasheet values.
+          32-bit converters, and reports the LSB size and the range of input
+          voltages behind a code. It starts with the{" "}
+          <code>count / (2ᴺ − 1)</code> convention and can use{" "}
+          <code>count / 2ᴺ</code> instead, since mixing the two is the classic
+          source of one-LSB disagreements between calculated and datasheet
+          values. Bipolar codes, rounding down, an input divider and ENOB are
+          covered as well.
         </AnswerBox>
 
         <Section title="How it works">
@@ -94,15 +110,26 @@ export default function Page() {
           </DataWell>
         </Section>
 
+        <Section title="Resolution table: LSB for 8 to 24 bits">
+          <p>
+            The two conventions differ by half a percent at 8 bits and by
+            nothing you could measure at 16 bits. The last column is the
+            signal-to-noise ratio of an ideal converter, 6.02 · N + 1.76 dB: a
+            real one stays below it.
+          </p>
+          <AdcResolutions />
+        </Section>
+
         <AdSlot id="adc-calculator-content" />
 
         <Section title="Parameters">
           <ParamsTable
             rows={[
-              { name: "Resolution", value: "8 / 10 / 12 / 14 / 16 / 24 bit" },
-              { name: "Convention", value: "ratio = count / (2ᴺ − 1)", note: "full scale = all-ones code" },
-              { name: "LSB", value: "Vref / (2ᴺ − 1)" },
-              { name: "Reverse", value: "round + clamp", note: "0 … 2ᴺ − 1" },
+              { name: "Resolution", value: "8 to 24 bit, 32 bit" },
+              { name: "Convention", value: "count / (2ᴺ − 1) or count / 2ᴺ", note: "full scale = all-ones code, or one step above it" },
+              { name: "Output code", value: "binary, two's complement, offset binary", note: "0…Vref or −Vref…+Vref" },
+              { name: "LSB", value: "Vref / (2ᴺ − 1) or Vref / 2ᴺ", note: "bipolar: 2ᴺ⁻¹ instead of 2ᴺ" },
+              { name: "Reverse", value: "round or down, then clamp", note: "0 … 2ᴺ − 1" },
             ]}
           />
         </Section>

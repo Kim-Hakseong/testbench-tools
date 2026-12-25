@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   alternates: toolAlternates("custom-crc", "ko"),
   title: TITLE,
   description:
-    "온라인 CRC 계산기: Modbus RTU CRC-16, CCITT, XMODEM, CRC-8, CRC-32 등 43가지 모델을 HEX나 ASCII 입력으로 바로 계산합니다. 다항식을 직접 정할 수도 있고, 전송 바이트 순서도 보여 줍니다.",
+    "온라인 CRC 계산기: Modbus RTU CRC-16, CCITT, XMODEM, CRC-8, CRC-32 등 51가지 모델을 HEX나 ASCII 입력으로 바로 계산합니다. 다항식을 직접 정할 수도 있고, 전송 바이트 순서도 보여 줍니다.",
   openGraph: { url: "/ko/tools/custom-crc/",
-    images: ["/og/custom-crc.png"], siteName: "TestBench.tools", locale: "ko_KR", title: TITLE, description: "Modbus RTU CRC-16, CCITT, CRC-8, CRC-32 등 43가지 모델과 직접 정한 다항식으로 CRC를 계산하세요.", type: "website" },
+    images: ["/og/custom-crc.png"], siteName: "TestBench.tools", locale: "ko_KR", title: TITLE, description: "Modbus RTU CRC-16, CCITT, CRC-8, CRC-32 등 51가지 모델과 직접 정한 다항식으로 CRC를 계산하세요.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
@@ -35,6 +35,10 @@ const FAQS: FaqItem[] = [
   {
     q: "XMODEM과 CCITT-FALSE는 무엇이 다른가요?",
     a: "다항식은 둘 다 0x1021이고 초기값만 다릅니다. XMODEM은 0x0000, CCITT-FALSE는 0xFFFF입니다. 문자열 123456789의 결과는 각각 0x31C3과 0x29B1입니다.",
+  },
+  {
+    q: "파일의 CRC도 계산할 수 있나요?",
+    a: "네. 파일을 고르거나 놓으면 CRC-32뿐 아니라 목록의 어떤 모델로도 계산합니다. 펌웨어 HEX 파일은 텍스트 형식이므로 먼저 BIN으로 바꾼 뒤 계산하세요.",
   },
   {
     q: "입력한 데이터가 서버로 전송되나요?",
@@ -71,7 +75,7 @@ export default function Page() {
 
         <AnswerBox>
           HEX나 ASCII 데이터를 넣으면 CRC를 바로 계산합니다. 처음에는 Modbus RTU의
-          CRC-16으로 설정되어 있고, 목록에서 CCITT, XMODEM, CRC-8, CRC-32 등 43가지
+          CRC-16으로 설정되어 있고, 목록에서 CCITT, XMODEM, CRC-8, CRC-32 등 51가지
           모델을 고르거나 폭·다항식·초기값·반전·최종 XOR을 직접 정할 수 있습니다.
         </AnswerBox>
 
@@ -102,6 +106,7 @@ export default function Page() {
             입력 바이트와 결과의 비트 순서를 뒤집을지, <strong className="font-medium text-ink">XorOut</strong>은
             마지막에 XOR할 값을 정합니다. 문서에 다항식이 0xA001처럼 적혀 있으면 이미
             비트를 뒤집은 값이므로, 여기에는 0x8005를 넣고 RefIn과 RefOut을 켜세요.
+            뒤집은 값을 그대로 넣으면 툴이 알려 줍니다.
           </p>
         </Section>
 

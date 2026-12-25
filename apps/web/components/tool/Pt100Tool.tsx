@@ -1,22 +1,23 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { rtdResistance, rtdTemperature } from "@testbench/bench-core";
+import { rtdCelsius, rtdOhms, rtdTolerance } from "@testbench/bench-core";
 import { ResultCard } from "@/components/tool/ResultCard";
 import { useToolText } from "@/components/tool/useToolText";
 
 function num(s: string): number | null {
-  const v = Number(s.trim());
+  const v = Number(s.trim().replace(/−/g, "-").replace(/^([+-]?\d+),(\d+)$/, "$1.$2"));
   return s.trim() === "" || Number.isNaN(v) ? null : v;
 }
 
 const fieldCls =
   "mt-1.5 w-full rounded-btn border bg-well px-3 py-2 font-mono text-sm text-ink outline-none transition-colors focus:border-mute";
 
-export function Pt100Tool() {
+/** `toT`: opens with a measured resistance instead of a temperature. */
+export function Pt100Tool({ toT = false }: { toT?: boolean }) {
   const t = useToolText();
   const [r0, setR0] = useState(100);
-  const [direction, setDirection] = useState<"toR" | "toT">("toR");
+  const [direction, setDirection] = useState<"toR" | "toT">(toT ? "toT" : "toR");
   const [tempText, setTempText] = useState("100");
   const [resText, setResText] = useState("108.5");
   const [d, setD] = useState({ tempText, resText });
@@ -32,22 +33,20 @@ export function Pt100Tool() {
   const result = useMemo(() => {
     if (direction === "toR") {
       if (temp === null) return { error: t("Enter a temperature.") };
-      const r = rtdResistance(temp, r0);
+      const r = rtdOhms(temp, r0);
       if (r === null)
         return {
-          error: t(
-            "Supported range is 0…850 °C (the T < 0 °C branch of IEC 60751 is not implemented here).",
-          ),
+          error: t("IEC 60751 covers −200 … 850 °C."),
         };
-      return { r };
+      return { r, at: temp };
     }
     if (res === null) return { error: t("Enter a resistance.") };
-    const temperature = rtdTemperature(res, r0);
+    const temperature = rtdCelsius(res, r0);
     if (temperature === null)
       return {
-        error: t("Supported range is R ≥ R0 ({r0} Ω), i.e. T ≥ 0 °C.").replace("{r0}", String(r0)),
+        error: t("IEC 60751 covers −200 … 850 °C.") + ` (${(rtdOhms(-200, r0)!).toFixed(2)} … ${(rtdOhms(850, r0)!).toFixed(2)} Ω)`,
       };
-    return { t: temperature };
+    return { t: temperature, at: temperature };
   }, [direction, temp, res, r0, t]);
 
   return (
@@ -101,13 +100,13 @@ export function Pt100Tool() {
         <div>
           {direction === "toR" ? (
             <>
-              <label htmlFor="pt-t" className="text-xs font-medium uppercase tracking-wide text-mute">{t("Temperature")} (°C, 0…850)</label>
+              <label htmlFor="pt-t" className="text-xs font-medium uppercase tracking-wide text-mute">{t("Temperature")} (°C, −200…850)</label>
               <input id="pt-t" value={tempText} onChange={(e) => setTempText(e.target.value)} spellCheck={false}
                 className={`${fieldCls} ${"error" in result ? "border-err" : "border-line-strong"}`} />
             </>
           ) : (
             <>
-              <label htmlFor="pt-r" className="text-xs font-medium uppercase tracking-wide text-mute">{t("Resistance")} (Ω, ≥ {r0})</label>
+              <label htmlFor="pt-r" className="text-xs font-medium uppercase tracking-wide text-mute">{t("Resistance")} (Ω)</label>
               <input id="pt-r" value={resText} onChange={(e) => setResText(e.target.value)} spellCheck={false}
                 className={`${fieldCls} ${"error" in result ? "border-err" : "border-line-strong"}`} />
             </>
@@ -116,8 +115,8 @@ export function Pt100Tool() {
             <p className="mt-1.5 font-mono text-xs text-err" role="alert">{result.error}</p>
           )}
           <p className="mt-3 font-mono text-xs text-mute">
-            R(T) = R0·(1 + A·T + B·T²)
-            <br />A = 3.9083×10⁻³ · B = −5.775×10⁻⁷
+            R(T) = R0·(1 + A·T + B·T² [+ C·(T − 100)·T³, T &lt; 0])
+            <br />A = 3.9083×10⁻³ · B = −5.775×10⁻⁷ · C = −4.183×10⁻¹²
           </p>
         </div>
 
@@ -129,6 +128,9 @@ export function Pt100Tool() {
           ) : (
             <p className="text-sm text-mute">{t("Fix the input to see results.")}</p>
           )}
+          {"at" in result && result.at !== undefined && (["A", "B"] as const).map((cls) => (
+            <ResultCard key={cls} label={t("Tolerance, class {cls}").replace("{cls}", cls)} value={`± ${rtdTolerance(result.at, cls).toFixed(2)} °C`} />
+          ))}
         </div>
       </div>
     </div>

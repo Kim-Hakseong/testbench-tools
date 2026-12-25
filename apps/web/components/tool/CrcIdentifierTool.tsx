@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  asciiToBytes,
   identifyFromCatalog,
   matchPresetName,
   parseHex,
@@ -64,7 +63,7 @@ export function CrcIdentifierTool() {
         continue;
       }
       let data: Uint8Array | null = null;
-      if (mode === "ascii") data = asciiToBytes(row.dataText);
+      if (mode === "ascii") data = new TextEncoder().encode(row.dataText);
       else {
         const r = parseHex(row.dataText);
         data = r.ok ? r.bytes : null;

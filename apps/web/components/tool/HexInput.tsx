@@ -20,7 +20,8 @@ export function HexInput({
   value: string;
   onChange: (v: string) => void;
   mode: InputMode;
-  onModeChange: (m: InputMode) => void;
+  /** Left out where the tool reads hex only: then there is no switch. */
+  onModeChange?: (m: InputMode) => void;
   error?: HexParseError;
   label?: string;
 }) {
@@ -31,22 +32,24 @@ export function HexInput({
         <label htmlFor="tool-input" className="text-xs font-medium uppercase tracking-wide text-mute">
           {t(label)}
         </label>
-        <div className="flex rounded-btn border border-line-strong p-0.5" role="tablist" aria-label={t("Input mode")}>
-          {(["hex", "ascii"] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              role="tab"
-              aria-selected={mode === m}
-              onClick={() => onModeChange(m)}
-              className={`rounded-[6px] px-2.5 py-1 font-mono text-xs transition-colors ${
-                mode === m ? "bg-elevated text-ink" : "text-mute hover:text-body"
-              }`}
-            >
-              {m.toUpperCase()}
-            </button>
-          ))}
-        </div>
+        {onModeChange && (
+          <div className="flex rounded-btn border border-line-strong p-0.5" role="tablist" aria-label={t("Input mode")}>
+            {(["hex", "ascii"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                onClick={() => onModeChange(m)}
+                className={`rounded-[6px] px-2.5 py-1 font-mono text-xs transition-colors ${
+                  mode === m ? "bg-elevated text-ink" : "text-mute hover:text-body"
+                }`}
+              >
+                {m.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <textarea
         id="tool-input"

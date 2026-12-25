@@ -18,11 +18,15 @@ export const metadata: Metadata = {
 const FAQS: FaqItem[] = [
   {
     q: "Which equation and coefficients are used?",
-    a: "The IEC 60751 Callendar-Van Dusen equation for T ≥ 0 °C: R(T) = R0·(1 + A·T + B·T²), with A = 3.9083×10⁻³ and B = −5.775×10⁻⁷. Temperature from resistance is the exact quadratic inverse, not a lookup-table approximation.",
+    a: "The IEC 60751 Callendar-Van Dusen equation. For T ≥ 0 °C: R(T) = R0·(1 + A·T + B·T²), with A = 3.9083×10⁻³ and B = −5.775×10⁻⁷. Below 0 °C the term C·(T − 100)·T³ is added, with C = −4.183×10⁻¹². Temperature from resistance is the exact quadratic inverse above 0 °C and an iteration below, not a lookup-table approximation.",
   },
   {
-    q: "Why is the range limited to 0…850 °C?",
-    a: "Below 0 °C the standard adds a C-term quartic, a different equation branch that this calculator does not yet implement. Above 850 °C is outside the IEC 60751 platinum range. Inputs outside the supported range are rejected explicitly rather than silently extrapolated.",
+    q: "Does it work below 0 °C?",
+    a: "Yes, down to −200 °C, the lower end of IEC 60751. A PT100 reads 80.306 Ω at −50 °C and 60.256 Ω at −100 °C. Below −200 °C and above 850 °C the standard gives no values, so such inputs are refused rather than silently extrapolated.",
+  },
+  {
+    q: "How accurate is a PT100?",
+    a: "IEC 60751 allows ±(0.15 + 0.002·|t|) °C for class A and ±(0.3 + 0.005·|t|) °C for class B. At 100 °C that is ±0.35 °C and ±0.8 °C. The calculator shows both for the temperature you enter. Wiring and the measuring device come on top.",
   },
   {
     q: "What is the difference between PT100 and PT1000?",
@@ -80,7 +84,7 @@ export default function Page() {
         <AnswerBox>
           This tool converts platinum RTD resistance to temperature and back
           for PT100 and PT1000 sensors, using the IEC 60751 Callendar-Van Dusen
-          equation over 0…850 °C, and lists the resistance table both sensors
+          equation over −200…850 °C, and lists the resistance table both sensors
           follow. Reference points: 100 °C ↔ 138.5055 Ω on a PT100 and
           1385.055 Ω on a PT1000; a measured 108.5 Ω ↔ 21.8189 °C.
         </AnswerBox>
@@ -91,15 +95,16 @@ export default function Page() {
             temperature. IEC 60751 captures the curvature with{" "}
             <code>R(T) = R0·(1 + A·T + B·T²)</code> for T ≥ 0 °C, where{" "}
             <code>A = 3.9083×10⁻³</code> and <code>B = −5.775×10⁻⁷</code>.
-            Because that is a quadratic in T, the reverse direction has a
+            Because that is a quadratic in T, the reverse direction there has a
             closed-form solution via the quadratic formula — this calculator
             uses it directly, so resistance → temperature → resistance
             round-trips to within 10⁻⁵ Ω.
           </p>
           <p>
-            The negative branch of the standard (with its additional C
-            coefficient) is intentionally not implemented; out-of-range inputs
-            are refused with the supported range stated.
+            Below 0 °C the standard adds a fourth-degree term with the
+            coefficient <code>C = −4.183×10⁻¹²</code>. It has no closed-form
+            inverse, so the temperature is found by iteration there, to far
+            below a millikelvin. Inputs outside −200…850 °C are refused.
           </p>
         </Section>
 
@@ -169,8 +174,8 @@ export default function Page() {
             straight-line approximation throws away — invert a pure{" "}
             <code>R = R0(1 + A·T)</code> line and a sensor actually sitting at
             400 °C (2470.920 Ω) reads back as about 376 °C, some 24 °C low.
-            Values below 0 °C are deliberately absent: that branch of IEC 60751
-            adds a C coefficient and is not implemented here.
+            For values below 0 °C use the calculator above: that branch of
+            IEC 60751 adds a C coefficient.
           </p>
         </Section>
 
@@ -228,7 +233,8 @@ export default function Page() {
               { name: "A", value: "3.9083 × 10⁻³ °C⁻¹" },
               { name: "B", value: "−5.775 × 10⁻⁷ °C⁻²" },
               { name: "R0", value: "100 Ω (PT100) / 1000 Ω (PT1000)" },
-              { name: "Range", value: "0 … 850 °C", note: "T < 0 branch (C term) not implemented" },
+              { name: "C", value: "−4.183 × 10⁻¹² °C⁻⁴", note: "below 0 °C only" },
+              { name: "Range", value: "−200 … 850 °C" },
             ]}
           />
         </Section>

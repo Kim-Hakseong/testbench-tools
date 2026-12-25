@@ -36,7 +36,7 @@ export function toolJsonLd(opts: {
   description: string;
   slug: string;
   faqs: FaqItem[];
-  locale?: "en" | "ko" | "de";
+  locale?: "en" | "ko" | "de" | "ja";
   category?: string;
 }): object[] {
   const url = `${SITE}${LOCALE_PREFIX[opts.locale ?? "en"]}tools/${opts.slug}/`;

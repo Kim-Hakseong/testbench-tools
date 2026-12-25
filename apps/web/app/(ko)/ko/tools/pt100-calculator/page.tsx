@@ -10,19 +10,23 @@ import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 export const metadata: Metadata = {
   title: "PT100 / PT1000 계산기 — 저항 ↔ 온도 (IEC 60751)",
   description:
-    "PT100/PT1000 RTD의 저항을 온도로, 온도를 저항으로 변환. IEC 60751 Callendar-Van Dusen 식(0~850°C) 사용. 100% 브라우저 내 계산.",
+    "PT100/PT1000 RTD의 저항을 온도로, 온도를 저항으로 변환. IEC 60751 Callendar-Van Dusen 식(−200~850°C) 사용. 100% 브라우저 내 계산.",
   alternates: toolAlternates("pt100-calculator", "ko"),
-  openGraph: { url: "/ko/tools/pt100-calculator/", images: ["/og/pt100-calculator.png"], siteName: "TestBench.tools", title: "PT100 / PT1000 계산기 — 저항 ↔ 온도 (IEC 60751)", description: "PT100/PT1000 RTD의 저항을 온도로, 온도를 저항으로 변환. IEC 60751 Callendar-Van Dusen 식(0~850°C) 사용. 100% 브라우저 내 계산.", type: "website" },
+  openGraph: { url: "/ko/tools/pt100-calculator/", images: ["/og/pt100-calculator.png"], siteName: "TestBench.tools", title: "PT100 / PT1000 계산기 — 저항 ↔ 온도 (IEC 60751)", description: "PT100/PT1000 RTD의 저항을 온도로, 온도를 저항으로 변환. IEC 60751 Callendar-Van Dusen 식(−200~850°C) 사용. 100% 브라우저 내 계산.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
   {
     q: "어떤 식과 계수를 사용하나요?",
-    a: "T ≥ 0°C 구간의 IEC 60751 Callendar-Van Dusen 식 R(T) = R0·(1 + A·T + B·T²), A = 3.9083×10⁻³, B = −5.775×10⁻⁷입니다. 저항→온도는 근사 테이블이 아니라 2차식의 정확한 역산(근의 공식)입니다.",
+    a: "IEC 60751의 Callendar-Van Dusen 식입니다. T ≥ 0°C에서는 R(T) = R0·(1 + A·T + B·T²), A = 3.9083×10⁻³, B = −5.775×10⁻⁷이고, 0°C 아래에서는 C·(T − 100)·T³ 항(C = −4.183×10⁻¹²)이 더해집니다. 저항을 온도로 바꿀 때 0°C 이상은 근의 공식으로, 0°C 미만은 반복 계산으로 구하며 근사 테이블은 쓰지 않습니다.",
   },
   {
-    q: "왜 0~850°C로 제한되나요?",
-    a: "0°C 아래에서는 표준에 C항이 붙은 4차식 분기가 추가되는데, 이 계산기는 아직 그 분기를 구현하지 않았습니다. 850°C 초과는 IEC 60751 백금 범위 밖입니다. 범위 밖 입력은 조용히 외삽하지 않고 명시적으로 거부합니다.",
+    q: "영하 온도도 계산되나요?",
+    a: "네, IEC 60751의 하한인 −200°C까지 계산합니다. PT100은 −50°C에서 80.306Ω, −100°C에서 60.256Ω입니다. −200°C 미만과 850°C 초과는 표준에 값이 없으므로 외삽하지 않고 거부합니다.",
+  },
+  {
+    q: "PT100의 허용 오차는 얼마인가요?",
+    a: "IEC 60751 기준으로 A급은 ±(0.15 + 0.002·|t|)°C, B급은 ±(0.3 + 0.005·|t|)°C입니다. 100°C에서는 각각 ±0.35°C와 ±0.8°C입니다. 입력한 온도에서의 값이 결과에 함께 표시됩니다. 배선 저항과 계측기 오차는 별도입니다.",
   },
   {
     q: "PT100과 PT1000의 차이는요?",
@@ -68,7 +72,7 @@ export default function Page() {
 
         <AnswerBox>
           이 툴은 PT100·PT1000 백금 측온저항체의 저항을 온도로, 온도를 저항으로
-          변환합니다. 0…850°C 구간의 IEC 60751 Callendar-Van Dusen 식을 그대로
+          변환합니다. −200…850°C 구간의 IEC 60751 Callendar-Van Dusen 식을 그대로
           사용하며, 기준점은 100°C ↔ 138.5055Ω, 실측 108.5Ω ↔ 21.8189°C(PT100)
           입니다.
         </AnswerBox>
@@ -83,8 +87,9 @@ export default function Page() {
             10⁻⁵Ω 이내입니다.
           </p>
           <p>
-            표준의 음수 온도 분기(C 계수 포함)는 의도적으로 구현하지 않았으며,
-            범위 밖 입력은 지원 범위를 안내하며 거부합니다.
+            0°C 아래에서는 계수 <code>C = −4.183×10⁻¹²</code>가 붙은 4차 항이
+            더해집니다. 이 구간은 역함수를 식으로 쓸 수 없어 반복 계산으로 온도를
+            구합니다. −200…850°C를 벗어난 입력은 거부합니다.
           </p>
         </Section>
 
@@ -105,12 +110,14 @@ export default function Page() {
 
         <Section title="파라미터">
           <ParamsTable
+            locale="ko"
             rows={[
               { name: "표준", value: "IEC 60751", note: "Callendar-Van Dusen" },
               { name: "A", value: "3.9083 × 10⁻³ °C⁻¹" },
               { name: "B", value: "−5.775 × 10⁻⁷ °C⁻²" },
               { name: "R0", value: "100 Ω (PT100) / 1000 Ω (PT1000)" },
-              { name: "범위", value: "0 … 850 °C", note: "T < 0 분기(C항) 미구현" },
+              { name: "C", value: "−4.183 × 10⁻¹² °C⁻⁴", note: "0°C 미만에서만" },
+              { name: "범위", value: "−200 … 850 °C" },
             ]}
           />
         </Section>

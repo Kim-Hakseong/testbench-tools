@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  asciiToBytes,
   bytesToHex,
   crc,
   crcBytes,
@@ -44,7 +43,7 @@ export function CrcTool({
     bytes: Uint8Array | null;
     error?: HexParseError;
   } => {
-    if (mode === "ascii") return { bytes: asciiToBytes(debounced) };
+    if (mode === "ascii") return { bytes: new TextEncoder().encode(debounced) };
     const r = parseHex(debounced);
     return r.ok ? { bytes: r.bytes } : { bytes: null, error: r.error };
   }, [debounced, mode]);

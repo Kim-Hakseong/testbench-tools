@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
+import { AdcResolutions } from "@/components/tool/AdcResolutions";
 import { AdcTool } from "@/components/tool/AdcTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
 import { toolAlternates } from "@/lib/i18n";
@@ -18,7 +19,15 @@ export const metadata: Metadata = {
 const FAQS: FaqItem[] = [
   {
     q: "어떤 변환 규약을 사용하나요?",
-    a: "ratio = count / (2^N − 1), 즉 전체 비트가 1인 코드가 정확히 Vref에 대응하는 규약입니다. 데이터시트에 따라 count / 2^N 규약(풀스케일 = Vref × (1 − 1/2^N))을 쓰는 경우도 있으며, 두 규약의 차이는 풀스케일에서 1 LSB입니다. 값을 비교할 때 규약부터 확인하세요.",
+    a: "“LSB 크기”에서 고를 수 있습니다. 처음 설정은 count / (2^N − 1)로, 모든 비트가 1인 코드가 정확히 Vref가 됩니다. 데이터시트에는 count / 2^N(풀스케일 = Vref × (1 − 1/2^N))도 많이 나옵니다. 두 방식의 차이는 풀스케일에서 1 LSB이니 값을 비교할 때 먼저 확인하세요.",
+  },
+  {
+    q: "차동 입력이나 음전압은 어떻게 계산하나요?",
+    a: "입력 범위에서 “−Vref … +Vref, 2의 보수”를 고르고 읽은 값을 16진수 그대로 넣으세요. 16비트, ±4.096 V라면 1 LSB는 4.096 / 2^15 = 125 µV이고, 0xFF38은 −200이므로 −25 mV입니다.",
+  },
+  {
+    q: "분압 저항을 거친 전압도 계산되나요?",
+    a: "네. “ADC 앞단의 분압 저항 또는 증폭기”에 R1과 R2를 넣으면 분압하기 전의 전압으로 결과를 보여 줍니다. 30 kΩ과 10 kΩ이라면 핀에서 1.65 V일 때 입력은 6.6 V입니다.",
   },
   {
     q: "LSB는 몇 볼트인가요?",
@@ -64,10 +73,11 @@ export default function Page() {
         <AdSlot id="ko-adc-calculator-results" />
 
         <AnswerBox>
-          이 툴은 8~24비트 ADC의 카운트를 입력 전압으로(또는 반대로) 변환하고
-          LSB 크기를 알려줍니다. 규약은 <code>count / (2ᴺ − 1)</code>이며 패널에
-          명시되어 있습니다 — 계산값과 데이터시트가 1 LSB 어긋나는 고전적 원인이
-          규약 혼동이기 때문입니다.
+          이 툴은 ADC 카운트를 입력 전압으로, 전압을 카운트로 변환하고 LSB 크기와 그
+          코드가 나오는 전압 범위를 알려줍니다. <code>count / (2ᴺ − 1)</code>과{" "}
+          <code>count / 2ᴺ</code> 가운데 데이터시트에 맞는 식을 고를 수 있습니다. 계산값이
+          데이터시트와 1 LSB 어긋나는 원인은 대개 이 차이입니다. 2의 보수 출력, 분압 저항,
+          유효 비트 수(ENOB)도 계산합니다.
         </AnswerBox>
 
         <Section title="동작 원리">
@@ -93,15 +103,25 @@ export default function Page() {
           </DataWell>
         </Section>
 
+        <Section title="비트 수별 분해능">
+          <p>
+            분해능(1 LSB)은 구분할 수 있는 가장 작은 전압 차이입니다. 마지막 열은 이상적인
+            컨버터의 신호 대 잡음비로 6.02 × N + 1.76 dB이며, 실제 부품은 이보다 낮습니다.
+          </p>
+          <AdcResolutions locale="ko" />
+        </Section>
+
         <AdSlot id="ko-adc-calculator-content" />
 
         <Section title="파라미터">
           <ParamsTable
+            locale="ko"
             rows={[
-              { name: "해상도", value: "8 / 10 / 12 / 14 / 16 / 24 bit" },
-              { name: "규약", value: "ratio = count / (2ᴺ − 1)", note: "풀스케일 = 전체 1 코드" },
-              { name: "LSB", value: "Vref / (2ᴺ − 1)" },
-              { name: "역방향", value: "반올림 + 클램프", note: "0 … 2ᴺ − 1" },
+              { name: "분해능", value: "8–24비트, 32비트" },
+              { name: "계산식", value: "count / (2ᴺ − 1) 또는 count / 2ᴺ" },
+              { name: "출력 코드", value: "2진수, 2의 보수, 오프셋 바이너리" },
+              { name: "LSB", value: "Vref / (2ᴺ − 1) 또는 Vref / 2ᴺ" },
+              { name: "역방향", value: "반올림 또는 내림 후 클램프", note: "0 … 2ᴺ − 1" },
             ]}
           />
         </Section>

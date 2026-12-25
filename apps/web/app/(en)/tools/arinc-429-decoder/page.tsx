@@ -56,8 +56,20 @@ const FAQS: FaqItem[] = [
     a: "Label assignments live in the ARINC 429 specification and in per-aircraft interface control documents, which are paid, controlled documents. Publishing a guessed table would produce silently wrong readings, so this tool reports the octal label and leaves the meaning to your ICD. The same applies to equipment IDs.",
   },
   {
+    q: "Can I decode a whole capture at once?",
+    a: "Yes. Paste one word on each line, or the lines of a log: every hex number of eight digits on a line is taken as a word, so time stamps and channel names do no harm. The list shows label, SDI, SSM, data, value and parity of each word and can be saved as CSV. The format and range you set apply to all words, so paste the words of one label if you need values.",
+  },
+  {
+    q: "What do I enter as significant bits?",
+    a: "The number of data bits below the sign that the ICD gives for a BNR parameter. The most significant one is always bit 28, so a parameter with 10 significant bits uses bits 28–19 and its resolution is the full-scale range divided by 2^10. The lower bits are padding, or hold something else, and are left out of the value.",
+  },
+  {
+    q: "My analyser shows A14006E0 instead of E00640A1. Is that the same word?",
+    a: "Yes, with the four bytes in reverse, so that the label byte comes first. Set “Byte order of the hex words” to “label first”. This is independent of the bit order inside the label byte.",
+  },
+  {
     q: "Is my data uploaded?",
-    a: "No. The word is decoded entirely in your browser.",
+    a: "No. The words are decoded entirely in your browser.",
   },
 ];
 
@@ -70,7 +82,7 @@ export default function Page() {
         <AdSlot id="arinc-429-decoder-results" />
 
         <AnswerBox>
-          This tool decodes a 32-bit ARINC 429 word. Paste it as hex and it
+          This tool decodes 32-bit ARINC 429 words, one or a whole list. Paste them as hex and it
           returns the octal label — under both bit-order conventions, because
           published sources disagree — plus the SDI, the SSM read for your data
           format, the BNR and BCD views of the data field, and an odd-parity
@@ -131,6 +143,7 @@ export default function Page() {
               { name: "Bit 29", value: "BNR sign", note: "1 = negative" },
               { name: "Bits 30–31", value: "SSM", note: "meaning follows the format" },
               { name: "Bit 32", value: "Parity", note: "odd, over all 32 bits" },
+              { name: "BNR range", value: "full scale / 2ⁿ", note: "resolution with n significant bits below the sign" },
               { name: "BCD", value: "5 digits", note: "top digit is 3 bits" },
               { name: "Bit rate", value: "12.5 or 100 kbit/s" },
             ]}

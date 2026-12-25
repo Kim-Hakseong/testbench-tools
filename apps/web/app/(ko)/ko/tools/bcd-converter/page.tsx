@@ -100,6 +100,7 @@ export default function Page() {
 
         <Section title="파라미터">
           <ParamsTable
+            locale="ko"
             rows={[
               { name: "인코딩", value: "패킹 BCD", note: "니블당 10진 숫자 1개" },
               { name: "숫자 범위", value: "니블당 0 – 9", note: "0xA–0xF는 오류" },
