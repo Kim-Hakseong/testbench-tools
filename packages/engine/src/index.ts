@@ -4,14 +4,17 @@
 export const ENGINE_VERSION = "0.0.1";
 
 export * from "./checksum";
+export * from "./crcwide";
 export * from "./e2e";
 export * from "./convert";
 export * from "./modbus";
 export * from "./identify";
 export * from "./scaling";
+export * from "./adc";
 export * from "./rtd";
 export * from "./tdms";
 export * from "./bits";
+export * from "./endian";
 export * from "./nmea";
 export * from "./analog";
 export * from "./eseries";
