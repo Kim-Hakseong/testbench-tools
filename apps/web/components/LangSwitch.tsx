@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { rememberLang } from "@/components/useActiveLang";
 import { TOOLS } from "@/content/tools-meta";
 import { NOCTRA_WAITLIST, noctraPath } from "@/content/noctra";
 import {
@@ -11,7 +12,7 @@ import {
   type SiteLocale,
 } from "@/content/i18n";
 
-// Tool and Noctra paths that also exist under /ko/, tool paths under /de/, and
+// Tool and Noctra paths that also exist under /ko/, tool paths under /de/ and /ja/, and
 // the page of the iPhone app under /de/ and /ja/
 const MAIL_APP = "/apps/msg-eml-viewer/";
 const PATHS = {
@@ -23,7 +24,7 @@ const PATHS = {
     ...NOCTRA_WAITLIST.map((p) => noctraPath("en", p.slug)),
   ]),
   de: new Set<string>([MAIL_APP, ...TOOLS.filter((t) => t.deName).map((t) => `/tools/${t.slug}/`)]),
-  ja: new Set<string>([MAIL_APP]),
+  ja: new Set<string>([MAIL_APP, ...TOOLS.filter((t) => t.jaName).map((t) => `/tools/${t.slug}/`)]),
 };
 
 /**
@@ -37,12 +38,7 @@ export function LangSwitch({ current }: { current: SiteLocale }) {
   const pathname = usePathname() ?? "/";
 
   function onChange(next: SiteLocale) {
-    try {
-      // "en" is stored explicitly so the root-path auto-detect respects it
-      localStorage.setItem("lang", next);
-    } catch {
-      // storage unavailable — navigation still works
-    }
+    rememberLang(next);
     // strip the current locale prefix to get the base (EN) path
     // (/fr/, /it/ and /es/ hold one page each and are no site languages)
     let base = pathname.replace(/^\/(fr|it|es)\//, "/");
@@ -58,7 +54,9 @@ export function LangSwitch({ current }: { current: SiteLocale }) {
       }
     }
     if (!base.endsWith("/")) base += "/";
-    router.push(localizedPath(next, base, PATHS));
+    const to = localizedPath(next, base, PATHS);
+    // English chosen on an English page: the texts change in place (useActiveLang).
+    if (to !== pathname && to !== `${pathname}/`) router.push(to);
   }
 
   return (
