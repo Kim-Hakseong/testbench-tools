@@ -99,6 +99,7 @@ export default function Page() {
 
         <Section title="파라미터">
           <ParamsTable
+            locale="ko"
             rows={[
               { name: "라이브 제로", value: "4 mA", note: "범위 하한" },
               { name: "풀 스케일", value: "20 mA", note: "범위 상한" },

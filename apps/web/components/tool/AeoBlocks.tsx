@@ -45,15 +45,20 @@ export interface ParamRow {
   note?: string;
 }
 
-export function ParamsTable({ rows }: { rows: ParamRow[] }) {
+const PARAM_HEADS = {
+  en: ["Parameter", "Value", "Notes"],
+  ko: ["항목", "값", "비고"],
+  de: ["Angabe", "Wert", "Hinweis"],
+  ja: ["項目", "内容", "備考"],
+};
+
+export function ParamsTable({ rows, locale = "en" }: { rows: ParamRow[]; locale?: keyof typeof PARAM_HEADS }) {
   return (
     <div className="overflow-x-auto rounded-card border border-line-soft">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-line-soft text-xs uppercase tracking-wide text-mute">
-            <th className="px-4 py-2.5 font-medium">Parameter</th>
-            <th className="px-4 py-2.5 font-medium">Value</th>
-            <th className="px-4 py-2.5 font-medium">Notes</th>
+            {PARAM_HEADS[locale].map((h) => <th key={h} className="px-4 py-2.5 font-medium">{h}</th>)}
           </tr>
         </thead>
         <tbody>

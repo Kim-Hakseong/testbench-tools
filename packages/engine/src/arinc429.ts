@@ -480,3 +480,59 @@ export function buildArinc429(fields: Arinc429BuildFields): Arinc429BuildResult 
   const raw = withOddParity(body);
   return { ok: true, word: { raw, hex: toHex(raw), parityBit: arinc429Bit(raw, 32) } };
 }
+
+// ---------------------------------------------------------------------------
+// Several words, and values with the ICD's resolution
+// ---------------------------------------------------------------------------
+
+/** How a tool prints the four bytes of a word: bit 32 first, or the label byte first. */
+export type Arinc429ByteOrder = "bit32-first" | "label-first";
+
+const swapped = (w: number): number => (((w & 0xff) << 24) | ((w & 0xff00) << 8) | ((w >>> 8) & 0xff00) | (w >>> 24)) >>> 0;
+
+export type Arinc429ListResult = { ok: true; words: number[] } | { ok: false; line: number; text: string };
+
+/**
+ * Reads words from text. A line holds one word in hex, with or without 0x and
+ * spaces between the bytes, or 32 binary digits, bit 32 first. A line with more
+ * on it, such as a log of an analyser with time stamps, gives every hex number of
+ * eight digits on it. Empty lines are skipped.
+ */
+export function parseArinc429List(text: string, order: Arinc429ByteOrder = "bit32-first"): Arinc429ListResult {
+  const words: number[] = [], lines = text.split(/\r\n|\n|\r/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!.trim();
+    if (line === "") continue;
+    const joined = line.replace(/[\s_]/g, "").replace(/^0x/i, "");
+    if (/^[01]{32}$/.test(joined)) {
+      words.push(parseInt(joined, 2)); // written bit by bit, so there are no bytes to reorder
+      continue;
+    }
+    let found = /^[0-9a-f]{1,8}$/i.test(joined) ? [joined] : line.split(/[^0-9a-z.]+/i).map((x) => x.replace(/^0x/i, "")).filter((x) => /^[0-9a-f]{8}$/i.test(x));
+    const bytes = line.split(/\s+/);
+    if (!found.length && bytes.length % 4 === 0 && bytes.every((b) => /^[0-9a-f]{2}$/i.test(b))) found = joined.match(/.{8}/g)!;
+    if (!found.length) return { ok: false, line: i + 1, text: line };
+    for (const hex of found) {
+      const w = parseInt(hex, 16);
+      words.push(order === "label-first" ? swapped(w) : w);
+    }
+  }
+  return { ok: true, words };
+}
+
+/**
+ * A BNR parameter that uses the sign and the `significant` bits below it (1-18, the
+ * ICD's "significant bits"). Lower bits are padding or carry something else and
+ * are left out of the value.
+ */
+export function bnrValue(signed: number, fullScale: number, significant: number = BNR_MAGNITUDE_BITS): number {
+  return (Math.floor(signed / 2 ** (BNR_MAGNITUDE_BITS - significant)) * fullScale) / 2 ** significant;
+}
+
+/** The BCD number with its sign (SSM 11 is minus) and the ICD's resolution, or null for an invalid digit. */
+export function bcdValue(bcd: Arinc429Bcd, ssm: number, resolution = 1): number | null {
+  if (bcd.value === null) return null;
+  // 25786 · 0.1 is 2578.6000000000004 in floating point.
+  const v = Number((bcd.value * resolution).toPrecision(12));
+  return ssm === 3 && v !== 0 ? -v : v;
+}

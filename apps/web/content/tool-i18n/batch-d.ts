@@ -25,10 +25,6 @@ export const BATCH_D: Record<SiteLocale, ToolDict> = {
     "Sensor type": "센서 종류",
     "Enter a temperature.": "온도를 입력하세요.",
     "Enter a resistance.": "저항값을 입력하세요.",
-    "Supported range is 0…850 °C (the T < 0 °C branch of IEC 60751 is not implemented here).":
-      "지원 범위는 0…850 °C입니다 (IEC 60751의 T < 0 °C 구간은 여기서 미구현).",
-    "Supported range is R ≥ R0 ({r0} Ω), i.e. T ≥ 0 °C.":
-      "지원 범위는 R ≥ R0 ({r0} Ω), 즉 T ≥ 0 °C입니다.",
     Temperature: "온도",
     Resistance: "저항",
 
@@ -143,10 +139,6 @@ export const BATCH_D: Record<SiteLocale, ToolDict> = {
     "Sensor type": "センサー種別",
     "Enter a temperature.": "温度を入力してください。",
     "Enter a resistance.": "抵抗値を入力してください。",
-    "Supported range is 0…850 °C (the T < 0 °C branch of IEC 60751 is not implemented here).":
-      "対応範囲は 0…850 °C です (IEC 60751 の T < 0 °C 側は未実装)。",
-    "Supported range is R ≥ R0 ({r0} Ω), i.e. T ≥ 0 °C.":
-      "対応範囲は R ≥ R0 ({r0} Ω)、つまり T ≥ 0 °C です。",
     Temperature: "温度",
     Resistance: "抵抗",
 
@@ -254,10 +246,6 @@ export const BATCH_D: Record<SiteLocale, ToolDict> = {
     "Sensor type": "Sensortyp",
     "Enter a temperature.": "Temperatur eingeben.",
     "Enter a resistance.": "Widerstand eingeben.",
-    "Supported range is 0…850 °C (the T < 0 °C branch of IEC 60751 is not implemented here).":
-      "Unterstützter Bereich ist 0…850 °C (der Zweig T < 0 °C aus IEC 60751 ist hier nicht implementiert).",
-    "Supported range is R ≥ R0 ({r0} Ω), i.e. T ≥ 0 °C.":
-      "Unterstützter Bereich ist R ≥ R0 ({r0} Ω), also T ≥ 0 °C.",
     Temperature: "Temperatur",
     Resistance: "Widerstand",
 
@@ -365,10 +353,6 @@ export const BATCH_D: Record<SiteLocale, ToolDict> = {
     "Sensor type": "传感器类型",
     "Enter a temperature.": "请输入温度。",
     "Enter a resistance.": "请输入电阻值。",
-    "Supported range is 0…850 °C (the T < 0 °C branch of IEC 60751 is not implemented here).":
-      "支持范围为 0…850 °C（IEC 60751 中 T < 0 °C 的分支未实现）。",
-    "Supported range is R ≥ R0 ({r0} Ω), i.e. T ≥ 0 °C.":
-      "支持范围为 R ≥ R0（{r0} Ω），即 T ≥ 0 °C。",
     Temperature: "温度",
     Resistance: "电阻",
 

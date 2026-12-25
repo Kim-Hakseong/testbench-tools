@@ -317,6 +317,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "blf-to-csv": "Vector BLF·ASC, PEAK TRC, candump 로그를 브라우저에서 변환하고 DBC로 신호 해석. 업로드 없음.",
     "hex-file-viewer": "파일을 HEX 덤프로 보기 (ASCII 컬럼 포함).",
     "hex-srec-bin": "Intel HEX·S-Record ↔ BIN 펌웨어 이미지 변환.",
+    "hex-file-compare": "Intel HEX, S19, BIN 펌웨어 두 개를 주소 기준으로 비교. 업로드 없음.",
   },
   ja: {
     "crc-16-modbus": "HEX・ASCII入力のCRC-16/MODBUS計算、LE/BEバイト順を表示。",
@@ -383,6 +384,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "blf-to-csv": "VectorのBLF・ASC、PEAKのTRC、candumpのログをブラウザで変換し、DBCで信号を解読。アップロードなし。",
     "hex-file-viewer": "任意のファイルをHEXダンプ表示（ASCII列つき）。",
     "hex-srec-bin": "Intel HEX・S-Record ↔ BINファームウェア変換。",
+    "hex-file-compare": "Intel HEX・S レコード・BIN のファームウェア 2 つをアドレスごとに比較。アップロードなし。",
   },
   de: {
     "crc-16-modbus": "CRC-16/MODBUS über Hex- oder ASCII-Eingabe, mit LE/BE-Bytereihenfolge.",
@@ -449,6 +451,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "blf-to-csv": "CAN-Logs (.blf, .asc, .trc, candump) im Browser umwandeln und mit einer DBC-Datei dekodieren. Ohne Upload.",
     "hex-file-viewer": "Beliebige Dateien als Hexdump mit ASCII-Spalte ansehen.",
     "hex-srec-bin": "Firmware zwischen Intel HEX, S-Record und Binär konvertieren.",
+    "hex-file-compare": "Zwei Firmware-Dateien (Intel HEX, S19, BIN) nach Adressen vergleichen. Ohne Upload.",
   },
   zh: {
     "crc-16-modbus": "对 HEX/ASCII 输入计算 CRC-16/MODBUS，显示 LE/BE 字节序。",
@@ -515,6 +518,7 @@ export const CARD_DESC: Partial<Record<SiteLocale, Record<string, string>>> = {
     "blf-to-csv": "在浏览器中转换 Vector BLF、ASC、PEAK TRC 和 candump 日志，并用 DBC 解码信号。无需上传。",
     "hex-file-viewer": "以十六进制转储查看任意文件（含 ASCII 列）。",
     "hex-srec-bin": "Intel HEX、S-Record 与 BIN 固件镜像互转。",
+    "hex-file-compare": "按地址比较两个固件文件（Intel HEX、S19、BIN）。无需上传。",
   },
 };
 

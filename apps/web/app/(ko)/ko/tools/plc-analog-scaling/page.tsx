@@ -100,6 +100,7 @@ export default function Page() {
 
         <Section title="파라미터">
           <ParamsTable
+            locale="ko"
             rows={[
               { name: "Siemens S7", value: "0 … 27648", note: "검증 완료 프리셋" },
               { name: "Allen-Bradley", value: "—", note: "매뉴얼 검증 대기" },

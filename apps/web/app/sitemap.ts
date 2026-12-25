@@ -55,6 +55,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (tool.deName) {
       urls.push({ url: `${SITE}/de/tools/${tool.slug}/`, priority: 0.8, lastModified: modified });
     }
+    if (tool.jaName) {
+      urls.push({ url: `${SITE}/ja/tools/${tool.slug}/`, priority: 0.8, lastModified: modified });
+    }
     if (tool.locale !== "en") {
       urls.push({ url: `${SITE}/ko/tools/${tool.slug}/`, priority: 0.7, lastModified: modified });
     }

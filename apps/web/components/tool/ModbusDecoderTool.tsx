@@ -53,7 +53,6 @@ export function ModbusDecoderTool() {
             value={input}
             onChange={setInput}
             mode="hex"
-            onModeChange={() => {}}
             error={parsed.ok ? undefined : parsed.error}
             label={t("Frame bytes (hex)")}
           />

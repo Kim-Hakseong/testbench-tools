@@ -10,7 +10,8 @@ import { useToolText } from "@/components/tool/useToolText";
 const SAMPLE = "/samples/sample-motor.tdms";
 const id = (p: TdmsPick) => `${p.group}/${p.channel}`;
 
-export function TdmsToCsvTool() {
+/** `comma`: the CSV starts with decimal comma and semicolon, as a German Excel expects. */
+export function TdmsToCsvTool({ comma = false }: { comma?: boolean }) {
   const t = useToolText();
   const say = (template: string, params: Params = {}) => fill(t(template), params);
 
@@ -21,7 +22,7 @@ export function TdmsToCsvTool() {
   const [error, setError] = useState<Problem | null>(null);
   const [picks, setPicks] = useState<Set<string>>(new Set());
   const [time, setTime] = useState<TdmsTimeColumn>("seconds");
-  const [decimal, setDecimal] = useState<"." | ",">(".");
+  const [decimal, setDecimal] = useState<"." | ",">(comma ? "," : ".");
   const [busy, setBusy] = useState(false);
   const [share, setShare] = useState(0);
   const [note, setNote] = useState("");

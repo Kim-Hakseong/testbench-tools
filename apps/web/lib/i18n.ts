@@ -23,13 +23,14 @@ export function hubAlternates(locale: SiteLocale): Metadata["alternates"] {
  * hreflang alternates for a tool page: every language the catalogue says this
  * tool has a page in, mutual, with x-default = English.
  */
-export function toolAlternates(slug: string, locale: "en" | "ko" | "de"): Metadata["alternates"] {
+export function toolAlternates(slug: string, locale: "en" | "ko" | "de" | "ja"): Metadata["alternates"] {
   const tool = TOOLS.find((t) => t.slug === slug);
   if (!tool) throw new Error(`Unknown tool slug: ${slug}`);
   const en = `/tools/${slug}/`;
   const languages: Record<string, string> = { en };
   if (tool.locale !== "en") languages.ko = `/ko/tools/${slug}/`;
   if (tool.deName) languages.de = `/de/tools/${slug}/`;
+  if (tool.jaName) languages.ja = `/ja/tools/${slug}/`;
   const canonical = languages[locale];
   if (!canonical) throw new Error(`${slug} has no ${locale} page in tools-meta.ts`);
   return { canonical, languages: { ...languages, "x-default": en } };

@@ -28,19 +28,19 @@ function matches(tool: ToolMeta, locale: SiteLocale, q: string): boolean {
 function ToolCard({ tool, locale }: { tool: ToolMeta; locale: SiteLocale }) {
   const t = HUB[locale];
   const hasKoPage = tool.locale !== "en" && tool.status === "live";
-  const hasDePage = locale === "de" && tool.deName !== undefined;
+  const ownName = locale === "de" ? tool.deName : locale === "ja" ? tool.jaName : undefined;
   // Non-EN locales link into /ko/ when a Korean page exists (ko locale only);
-  // the same goes for /de/. Everything else goes to the English tool page, marked with an EN chip.
+  // the same goes for /de/ and /ja/. Everything else goes to the English tool page, marked with an EN chip.
   const href =
-    hasDePage
-      ? `/de/tools/${tool.slug}/`
+    ownName
+      ? `/${locale}/tools/${tool.slug}/`
       : locale === "ko" && hasKoPage
       ? `/ko/tools/${tool.slug}/`
       : tool.locale === "ko"
         ? `/ko/tools/${tool.slug}/`
         : `/tools/${tool.slug}/`;
-  const pageIsEnglish = locale !== "en" && !(locale === "ko" && hasKoPage) && !hasDePage && tool.locale !== "ko";
-  const name = locale === "ko" && tool.koName ? tool.koName : hasDePage ? tool.deName : tool.name;
+  const pageIsEnglish = locale !== "en" && !(locale === "ko" && hasKoPage) && !ownName && tool.locale !== "ko";
+  const name = locale === "ko" && tool.koName ? tool.koName : ownName ?? tool.name;
 
   const inner = (
     <>

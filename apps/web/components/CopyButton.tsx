@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useToolText } from "@/components/tool/useToolText";
 
 export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+  const t = useToolText();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -29,7 +31,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
           : "border-line-strong text-mute hover:border-mute hover:text-body"
       }`}
     >
-      {copied ? "Copied" : label}
+      {t(copied ? "Copied" : label)}
     </button>
   );
 }

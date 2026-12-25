@@ -51,8 +51,8 @@ function readCatalogue() {
   const tools = [];
   for (const line of src.split("\n")) {
     const slug = /slug: "([a-z0-9-]+)"/.exec(line);
-    const name = /(?<!ko)[nN]ame: "([^"]+)"/.exec(line);
-    const description = /(?<!ko)[dD]escription: "([^"]+)"/.exec(line);
+    const name = /(?<![a-z])name: "([^"]+)"/.exec(line);
+    const description = /(?<![a-z])description: "([^"]+)"/.exec(line);
     const category = /category: "([a-z-]+)"/.exec(line);
     if (!slug || !name || !description || !category) continue;
     tools.push({

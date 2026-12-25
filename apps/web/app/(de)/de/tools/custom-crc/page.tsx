@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   alternates: toolAlternates("custom-crc", "de"),
   title: TITLE,
   description:
-    "CRC online berechnen: Modbus RTU, CRC-16 CCITT, XMODEM, CRC-8, CRC-32 und weitere, insgesamt 43 Modelle, oder mit eigenem Polynom. Für HEX und ASCII, mit Bytefolge zum Senden.",
+    "CRC online berechnen: Modbus RTU, CRC-16 CCITT, XMODEM, CRC-8, CRC-32 und weitere, insgesamt 51 Modelle, oder mit eigenem Polynom. Für HEX und ASCII, mit Bytefolge zum Senden.",
   openGraph: { url: "/de/tools/custom-crc/",
-    images: ["/og/custom-crc-de.png"], siteName: "TestBench.tools", locale: "de_DE", title: TITLE, description: "CRC-16 Modbus und CCITT, CRC-8, CRC-32 und 39 weitere Modelle berechnen, auch mit eigenem Polynom.", type: "website" },
+    images: ["/og/custom-crc-de.png"], siteName: "TestBench.tools", locale: "de_DE", title: TITLE, description: "CRC-16 Modbus und CCITT, CRC-8, CRC-32 und 47 weitere Modelle berechnen, auch mit eigenem Polynom.", type: "website" },
 };
 
 const FAQS: FaqItem[] = [
@@ -35,6 +35,10 @@ const FAQS: FaqItem[] = [
   {
     q: "Welche CRC-8 ist die richtige?",
     a: "SMBus verwendet das Polynom 0x07, 1-Wire-Sensoren wie der DS18B20 0x31 gespiegelt (CRC-8/MAXIM), Sensoren von Sensirion 0x31 mit Startwert 0xFF (CRC-8/NRSC-5). Im Auto sind SAE J1850 mit 0x1D und AUTOSAR mit 0x2F üblich.",
+  },
+  {
+    q: "Kann ich die CRC einer Datei berechnen?",
+    a: "Ja. Wählen Sie die Datei oder ziehen Sie sie auf den Rechner, jedes Modell der Liste ist möglich, nicht nur CRC-32. Firmware im HEX-Format wandeln Sie vorher in BIN um, sonst gilt die CRC dem Text der Records.",
   },
   {
     q: "Werden meine Daten übertragen?",
@@ -72,7 +76,7 @@ export default function Page() {
         <AnswerBox>
           Der Rechner bestimmt die CRC-Prüfsumme von HEX- oder ASCII-Daten sofort
           bei der Eingabe. Voreingestellt ist CRC-16 für Modbus RTU. In der Liste
-          stehen 43 Modelle, darunter CCITT, XMODEM, CRC-8 und CRC-32; Breite,
+          stehen 51 Modelle, darunter CCITT, XMODEM, CRC-8 und CRC-32; Breite,
           Polynom, Startwert, Spiegelung und End-XOR lassen sich auch frei
           einstellen.
         </AnswerBox>
@@ -104,7 +108,8 @@ export default function Page() {
             RefOut</strong> spiegeln die Bits jedes Eingabebytes und des Ergebnisses,{" "}
             <strong className="font-medium text-ink">XorOut</strong> wird am Ende
             verknüpft. Steht in einer Anleitung ein Polynom wie 0xA001, ist es schon
-            gespiegelt: Hier gehört dann 0x8005 hinein, mit RefIn und RefOut.
+            gespiegelt: Hier gehört dann 0x8005 hinein, mit RefIn und RefOut. Der
+            Rechner weist darauf hin, wenn Sie die gespiegelte Form eingeben.
           </p>
         </Section>
 
