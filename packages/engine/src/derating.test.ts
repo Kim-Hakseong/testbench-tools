@@ -373,3 +373,11 @@ describe("derating check", () => {
     expect(screenDerating("wire", { awg: "21", insulation: "200", i_applied: "1", temp: "25" }).status).toBe("invalid");
   });
 });
+
+describe("relay carry-only", () => {
+  it("never gives a limit above the contact rating", () => {
+    const r = screenDerating("relay", { i_rated: "2", i_applied: "2.1", temp: "25", cycle: "from1to10", relay_load: "carry" });
+    expect(r.checks[0]!.limit).toBe(2);
+    expect(r.checks[0]!.status).not.toBe("pass");
+  });
+});

@@ -98,7 +98,7 @@ export type DeratingCheckId = (typeof DERATING_CHECKS)[number];
 export const DERATING_NOTES = [
   "ceramic-low-voltage", "tantalum-esr", "tantalum-solid-step", "resistor-others", "resistor-pulse", "ntc-dissipation", "reference-current",
   "bidirectional-no-cap", "mosfet-radiation", "pem-power-cap", "pem-regulator", "ic-radiation", "low-voltage-part", "crystal-one", "magnetic-current",
-  "fuse-cartridge", "fuse-temperature", "fuse-small", "relay-coil", "switch-below-zero", "connector-voltage", "connector-current", "wire-vacuum",
+  "fuse-cartridge", "fuse-temperature", "fuse-small", "relay-coil", "relay-cap", "switch-below-zero", "connector-voltage", "connector-current", "wire-vacuum",
   "heater-recommended", "hybrid-electrical",
 ] as const;
 export type DeratingNote = (typeof DERATING_NOTES)[number];
@@ -431,8 +431,10 @@ const relay: Screen = (r, notes) => {
   const t = r.ambient;
   const temperature = t === null || Number.isNaN(t) ? null : relayTemperatureFactor(t);
   const outside = t !== null && !Number.isNaN(t) && temperature === null;
-  const factor = temperature === null ? (Number.isNaN(load * rate) ? NaN : null) : round(temperature * rate * load);
-  const top = Math.max(...RELAYS.temperature.map((x) => x.factor)) * rate * load;
+  let factor = temperature === null ? (Number.isNaN(load * rate) ? NaN : null) : round(temperature * rate * load);
+  // The carry-only factor can lift the product above 1: never let a screening limit pass the contact rating.
+  if (factor !== null && factor > 1) { factor = 1; notes.push("relay-cap"); }
+  const top = Math.min(1, Math.max(...RELAYS.temperature.map((x) => x.factor)) * rate * load);
   const checks = [judge({
     id: "current", source: "relay", unit: "A", applied: r.num("i_applied"), rated,
     limit: times(factor, rated), ceiling: times(top, rated), factor: Number.isNaN(factor) ? null : factor, none: outside,
