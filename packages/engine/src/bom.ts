@@ -55,7 +55,7 @@ function isKorean(bytes: Uint8Array): boolean {
   return true;
 }
 
-function split(text: string, delimiter: string): string[][] {
+export function splitDelimited(text: string, delimiter: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let cell = "";
@@ -136,7 +136,7 @@ export function parseBomText(text: string): string[][] {
   let chosen = ",";
   let best = -1;
   for (const d of ["\t", ",", ";", "|"]) {
-    const rows = split(top, d);
+    const rows = splitDelimited(top, d);
     const header = rows[findBomHeader(rows)] ?? [];
     const score = Object.keys(guessBomMapping(header)).length * 1000 + Math.min(header.length, 100);
     if (header.length > 1 && score > best) {
@@ -144,7 +144,7 @@ export function parseBomText(text: string): string[][] {
       best = score;
     }
   }
-  return split(text, chosen);
+  return splitDelimited(text, chosen);
 }
 
 /** Number of parts named by "R1, R2 R5-R8"; 0 when the cell is empty. */

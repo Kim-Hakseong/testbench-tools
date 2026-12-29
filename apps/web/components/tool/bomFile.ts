@@ -13,8 +13,8 @@ export type BomProblem = "tooLarge" | "oldExcel" | "unreadable" | "noLines";
 
 const FILE_LIMIT = 20 * 1024 * 1024;
 
-/** The sheets of a workbook as text. */
-function readWorkbook(file: File): Promise<XlsxAnswer> {
+/** The sheets of a workbook, read in a worker. */
+export function readWorkbook(file: File): Promise<XlsxAnswer> {
   return new Promise((resolve) => {
     const worker = new Worker(new URL("../../workers/xlsx.worker.ts", import.meta.url));
     const end = (answer: XlsxAnswer) => {
