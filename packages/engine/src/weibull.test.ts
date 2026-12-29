@@ -176,15 +176,18 @@ describe("values read from a fit", () => {
     near(meanLife(f), 100 + 1000 * Math.sqrt(Math.PI) / 2, 1e-10);
   });
 
-  it("reliability bounds hold the estimate and agree with the life bounds in order", () => {
+  it("reliability at a time and its bounds", () => {
     const rows = rowsOf(vectors.sets.nist.failures, vectors.sets.nist.suspensions);
     const m = fit(rows);
     const b = fisherBounds(rows, m, 0.9)!;
+    // reliability 0.9.0, bounds on reliability at t = 200.
+    near(reliabilityAt(m, 200), 0.8622479598446953, 1e-7);
     const [lo, hi] = reliabilityBounds(m, b, 200);
-    expect(lo).toBeLessThan(reliabilityAt(m, 200));
-    expect(hi).toBeGreaterThan(reliabilityAt(m, 200));
-    // reliability 0.9.0, CI_type="reliability", at t = 200, 90 %
-    near(-Math.log(reliabilityAt(m, 200)), (200 / m.eta) ** m.beta, 1e-12);
+    near(lo, 0.7106266090695812, 1e-6);
+    near(hi, 0.9377194967460913, 1e-6);
+    const [lo95, hi95] = reliabilityBounds(m, fisherBounds(rows, m, 0.95)!, 200);
+    near(lo95, 0.6697386115351006, 1e-6);
+    near(hi95, 0.9466759765986337, 1e-6);
   });
 
   it("special functions", () => {
