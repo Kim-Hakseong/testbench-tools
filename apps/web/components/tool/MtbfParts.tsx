@@ -1,12 +1,12 @@
 "use client";
 
-// One line of the MTBF parts list, and the import panel of a BOM file.
+// One line of the MTBF parts list.
 
-import { memo, useState } from "react";
+import { memo } from "react";
 import {
   MTBF217_COUNT_TYPES, MTBF217_FAMILIES, MTBF_METHODS, MTBF_WHY, QTY_ERROR,
-  asCount, asStress, bomLines, formatRate, guessBomMapping, mtbf217CountType, mtbf217Family, mtbfPartName, mtbfSource, BOM_FIELDS,
-  type BomMapping, type Mtbf217Factor, type MtbfLang, type MtbfLine, type MtbfLineResult, type MtbfMethod,
+  asCount, asStress, formatRate, mtbf217CountType, mtbf217Family, mtbfPartName, mtbfSource,
+  type Mtbf217Factor, type MtbfLang, type MtbfLine, type MtbfLineResult, type MtbfMethod,
 } from "@testbench/bench-core/src/mtbf217";
 import { MTBF_TEXT } from "./mtbfText";
 
@@ -244,86 +244,3 @@ export const MtbfLineCard = memo(function MtbfLineCard({ row, result, total, ope
     </li>
   );
 });
-
-export interface BomFile {
-  name: string;
-  sheets: { name: string; rows: string[][]; header: number }[];
-}
-
-/** Column mapping of a file that has been read, with a look at its first lines. */
-export function BomImport({ file, lang, onImport, onCancel }: {
-  file: BomFile;
-  lang: MtbfLang;
-  onImport: (rows: string[][], header: number, map: BomMapping) => void;
-  onCancel: () => void;
-}) {
-  const t = MTBF_TEXT[lang];
-  const start = Math.max(0, file.sheets.findIndex((s) => Object.keys(guessBomMapping(s.rows[s.header] ?? [])).length > 1));
-  const [sheet, setSheet] = useState(start);
-  const [header, setHeader] = useState(file.sheets[start]!.header);
-  const [map, setMap] = useState<BomMapping>(() => guessBomMapping(file.sheets[start]!.rows[file.sheets[start]!.header] ?? []));
-
-  const rows = file.sheets[sheet]!.rows;
-  const head = rows[header] ?? [];
-  const width = Math.max(head.length, ...rows.slice(header + 1, header + 6).map((r) => r.length), 0);
-  const { lines } = bomLines(rows, header, map);
-  const usable = map.ref !== undefined || map.value !== undefined || map.description !== undefined;
-  const columnName = (i: number) => (head[i]?.trim() ? head[i]!.trim() : `#${i + 1}`);
-
-  function pickHeader(s: number, h: number) {
-    setSheet(s);
-    setHeader(h);
-    setMap(guessBomMapping(file.sheets[s]!.rows[h] ?? []));
-  }
-
-  return (
-    <section className="rounded-btn border border-line-strong bg-elevated p-3" aria-label={t.importHead} data-bom-import>
-      <h3 className="break-words text-sm font-medium text-ink">{t.importHead}: {file.name}</h3>
-      <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {file.sheets.length > 1 && (
-          <label className="min-w-0 font-mono text-xs text-mute">{t.sheet}
-            <select value={sheet} className={`${fieldCls} border-line-strong`} onChange={(e) => pickHeader(Number(e.target.value), file.sheets[Number(e.target.value)]!.header)}>
-              {file.sheets.map((s, i) => <option key={i} value={i}>{s.name}</option>)}
-            </select>
-          </label>
-        )}
-        <label className="min-w-0 font-mono text-xs text-mute">{t.headerRow}
-          <input type="number" min={1} max={rows.length} value={header + 1} className={`${fieldCls} border-line-strong`}
-            onChange={(e) => pickHeader(sheet, Math.min(rows.length - 1, Math.max(0, (Number(e.target.value) || 1) - 1)))} />
-        </label>
-        {BOM_FIELDS.map((f) => (
-          <label key={f} className="min-w-0 font-mono text-xs text-mute">{t.columns[f]}
-            <select value={map[f] ?? -1} className={`${fieldCls} border-line-strong`}
-              onChange={(e) => setMap((m) => ({ ...m, [f]: Number(e.target.value) < 0 ? undefined : Number(e.target.value) }))}>
-              <option value={-1}>{t.none}</option>
-              {Array.from({ length: width }, (_, i) => <option key={i} value={i}>{columnName(i)}</option>)}
-            </select>
-          </label>
-        ))}
-      </div>
-      <p className="mt-3 font-mono text-xs text-mute">{t.preview}</p>
-      <div className="mt-1 overflow-x-auto">
-        <table className="w-full text-left font-mono text-xs">
-          <thead>
-            <tr className="border-b border-line-soft text-mute">
-              {(["ref", "qty", "value", "description", "mpn", "package"] as const).map((f) => <th key={f} className="py-1 pr-3 font-medium">{t.columns[f]}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {lines.slice(0, 5).map((l, i) => (
-              <tr key={i} className="border-b border-line-soft text-body">
-                {[l.ref, String(l.qty), l.value, l.description, l.mpn, l.package].map((c, j) => <td key={j} className="max-w-[14rem] truncate py-1 pr-3">{c}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {!usable && <p className="mt-2 text-sm text-err">{t.needColumn}</p>}
-      {usable && lines.length === 0 && <p className="mt-2 text-sm text-err">{t.noLines}</p>}
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className={buttonCls} disabled={!usable || lines.length === 0} onClick={() => onImport(rows, header, map)}>{t.replace(lines.length)}</button>
-        <button type="button" className={buttonCls} onClick={onCancel}>{t.cancel}</button>
-      </div>
-    </section>
-  );
-}

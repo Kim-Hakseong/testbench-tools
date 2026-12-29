@@ -1,18 +1,23 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 // Imported by path, not through the package index: the handbook data is large
 // and no other tool page should have to load it.
 import {
-  MTBF217_ENVIRONMENTS, asStress, bomLines, decodeBomText, emptyLine, findBomHeader, formatHours, formatRate,
-  linesFromBom, loadMtbfProject, mtbfCsv, mtbfReport, mtbfSummary, parseBomText, saveMtbfProject,
+  MTBF217_ENVIRONMENTS, asStress, bomLines, emptyLine, formatHours, formatRate,
+  linesFromBom, loadMtbfProject, mtbfCsv, mtbfReport, mtbfSummary, saveMtbfProject,
   type BomMapping, type MtbfLang, type MtbfLine,
 } from "@testbench/bench-core/src/mtbf217";
 import { ResultCard } from "@/components/tool/ResultCard";
 import { saveBlob } from "@/components/tool/filekit";
-import type { XlsxAnswer } from "@/workers/xlsx.worker";
-import { BomImport, MtbfLineCard, buttonCls, fieldCls, type BomFile, type Row } from "./MtbfParts";
+import { BomImport } from "./BomImport";
+import { readBomFile, type BomFile } from "./bomFile";
+import { MtbfLineCard, buttonCls, fieldCls, type Row } from "./MtbfParts";
 import { MTBF_TEXT } from "./mtbfText";
+
+// Loaded when its tab is opened.
+const DeratingOfList = dynamic(() => import("./DeratingOfList"), { ssr: false });
 
 const PAGE = 50;
 const FILE_LIMIT = 20 * 1024 * 1024;
@@ -28,22 +33,6 @@ const START: Row[] = [
 
 type Filter = "all" | "out" | "guessed" | "toFix";
 
-/** The sheets of a workbook as text, read in a worker so that a damaged file cannot stop the page. */
-function readWorkbook(file: File): Promise<XlsxAnswer> {
-  return new Promise((resolve) => {
-    const worker = new Worker(new URL("../../workers/xlsx.worker.ts", import.meta.url));
-    const end = (answer: XlsxAnswer) => {
-      clearTimeout(timer);
-      worker.terminate();
-      resolve(answer);
-    };
-    const timer = setTimeout(() => end({ problem: "damaged" }), 20_000);
-    worker.onmessage = (e: MessageEvent<XlsxAnswer>) => end(e.data);
-    worker.onerror = () => end({ problem: "damaged" });
-    worker.postMessage(file);
-  });
-}
-
 export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
   const t = MTBF_TEXT[locale];
   const [env, setEnv] = useState(MTBF217_ENVIRONMENTS[1]!);
@@ -56,6 +45,9 @@ export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
   const [notes, setNotes] = useState<string[]>([]);
   const [problem, setProblem] = useState("");
   const [report, setReport] = useState("");
+  const [view, setView] = useState<"rate" | "derating">("rate");
+  /** Once opened the derating view stays, so that what was typed there is kept. */
+  const [derating, setDerating] = useState(false);
   const nextKey = useRef(START.length + 1);
   const bomInput = useRef<HTMLInputElement>(null);
   const projectInput = useRef<HTMLInputElement>(null);
@@ -113,24 +105,9 @@ export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
     setProblem("");
     setNotes([]);
     setBom(null);
-    if (file.size > FILE_LIMIT) return setProblem(t.tooLarge);
-    const start = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-    if ((start[0] === 0x50 && start[1] === 0x4b) || (start[0] === 0xd0 && start[1] === 0xcf)) {
-      const answer = await readWorkbook(file);
-      if ("problem" in answer) return setProblem(answer.problem === "encrypted-or-xls" ? t.oldExcel : t.unreadable);
-      const sheets = answer.sheets.filter((s) => !s.hidden && s.rows.length).map((s) => {
-        const text = Array.from(s.rows, (r) => Array.from(r ?? [], (c) => (c === null || c === undefined ? "" : String(c))));
-        return { name: s.name, rows: text, header: findBomHeader(text) };
-      });
-      if (!sheets.length) return setProblem(t.noLines);
-      setBom({ name: file.name, sheets });
-    } else {
-      const text = decodeBomText(new Uint8Array(await file.arrayBuffer()));
-      if (text.includes("\u0000")) return setProblem(t.unreadable);
-      const table = parseBomText(text);
-      if (!table.length) return setProblem(t.noLines);
-      setBom({ name: file.name, sheets: [{ name: file.name, rows: table, header: findBomHeader(table) }] });
-    }
+    const read = await readBomFile(file);
+    if ("problem" in read) return setProblem(t[read.problem]);
+    setBom(read);
   }
 
   function importBom(table: string[][], header: number, map: BomMapping) {
@@ -184,9 +161,30 @@ export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
         const file = e.dataTransfer.files[0];
         if (!file) return;
         e.preventDefault();
+        setView("rate");
         openFile(file);
       }}
     >
+      <div role="group" aria-label={t.views} className="flex flex-wrap gap-2">
+        {(["rate", "derating"] as const).map((v) => (
+          <button key={v} type="button" data-view={v} aria-pressed={view === v} className={`${buttonCls} ${view === v ? "border-mute font-medium text-ink" : ""}`}
+            onClick={() => { setView(v); if (v === "derating") setDerating(true); }}>
+            {v === "rate" ? t.viewRate : t.viewDerating}
+          </button>
+        ))}
+      </div>
+
+      {derating && (
+        <div className="space-y-4" hidden={view !== "derating"}>
+          <p className="text-xs text-mute">
+            {t.deratingNote}{" "}
+            <a href={locale === "ko" ? "/ko/tools/derating-check/" : "/tools/derating-check/"} className="underline underline-offset-4">{t.deratingPage}</a>
+          </p>
+          <DeratingOfList locale={locale} parts={rows} />
+        </div>
+      )}
+
+      <div className="space-y-4" hidden={view !== "rate"}>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="min-w-0">
           <label htmlFor="mtbf-env" className="font-mono text-xs text-mute">{t.env}</label>
@@ -248,7 +246,7 @@ export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
         {notes.map((n) => <p key={n} className="mt-2 break-words text-sm text-body">{n}</p>)}
       </div>
 
-      {bom && <BomImport key={bom.name} file={bom} lang={locale} onImport={importBom} onCancel={() => setBom(null)} />}
+      {bom && <BomImport key={bom.name} file={bom} text={t} onImport={importBom} onCancel={() => setBom(null)} />}
 
       {report && (
         <section className="rounded-btn border border-line-strong bg-elevated p-3" aria-label={t.reportHead} data-report>
@@ -284,6 +282,7 @@ export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
           <button type="button" className={buttonCls} disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>{t.next}</button>
         </nav>
       )}
+      </div>
     </div>
   );
 }
