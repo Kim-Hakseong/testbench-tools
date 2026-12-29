@@ -131,6 +131,7 @@ export const TOOLS: ToolMeta[] = [
 
   // Reliability, availability and maintainability
   { slug: "mtbf-calculator", name: "MTBF Calculator", description: "Predict MTBF from your BOM or parts list with MIL-HDBK-217F Notice 2: parts count or part stress.", koName: "MTBF 계산기", koDescription: "BOM 이나 부품 목록으로 MIL-HDBK-217F Notice 2 MTBF 를 계산합니다. 부품 수 방식과 부품 응력법.", category: "reliability", p0: false, locale: "both", status: "live", tags: ["mtbf", "reliability", "failure rate", "mil-hdbk-217f", "fit", "fpmh", "bom", "parts count", "고장률", "신뢰도"] },
+  { slug: "weibull-analysis", name: "Weibull Analysis", description: "Fit your failure and suspension times: Weibull β and η, probability plot, B10 life and confidence bounds.", koName: "와이블 분석", koDescription: "고장·중단 시간으로 Weibull β·η 를 추정합니다. 확률지 그림, B10 수명, 신뢰 구간.", category: "reliability", p0: false, locale: "both", status: "live", tags: ["weibull", "reliability", "b10 life", "life data", "failure data", "probability plot", "censored", "mle", "와이블", "b10 수명"] },
 
   // 7) Avionics & Data Bus (MIL-STD-1553B — public standard)
   { slug: "mil-1553-command-word", name: "MIL-STD-1553B Command Word Decoder", description: "Decode and build 1553B command words: RT address, T/R, subaddress, word count, mode codes.", category: "avionics-databus", p0: false, locale: "en", status: "live", tags: ["1553", "milstd1553", "avionics", "command word", "military bus"] },
