@@ -47,3 +47,18 @@ input,select,button{font:inherit;color:inherit}input[type=radio]{accent-color:va
 .hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:700px){h1{font-size:2.05rem}
 #lines li{grid-template:"date kind amount rate del" "err err err err err"/140px minmax(0,1fr) 164px 44px 40px;row-gap:0}.err:not([hidden]){margin-top:8px}.rate small{display:none}}
+
+/* price tags */
+.tagform textarea,.tagform input[type=text],.tagform input[type=number],.tagform select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px}
+.tagform textarea{display:block;font:inherit;min-height:11.5em;line-height:1.7;resize:vertical}.tagform textarea[aria-invalid=true]{border-color:var(--bad)}
+.tagform input[type=text],.tagform input[type=number],.tagform select{height:44px;padding:0 10px}.tagform select{text-overflow:ellipsis}
+.tagform input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
+.tagform .field{margin:0 0 12px}.tagform .field>label{display:block;font-weight:700;font-size:.92rem}.tagform .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.tagform .three label{font-weight:400;font-size:.8rem;line-height:1.5}
+.errors{color:var(--bad);font-size:.9rem}
+.prices tbody th{border-bottom:0}.prices tbody td{border-bottom:0}.prices thead th+th{text-align:right}.prices .how td{border-top:0;border-bottom:1px solid var(--line);padding-top:0;color:var(--soft);font-size:.82rem}.prices .new{font-weight:700;background:var(--tint)}
+.sheet{max-width:420px;margin:12px 0;border:1px solid var(--line);background:#fff}.sheet svg{display:block;width:100%;height:auto}
+.quote{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:.8rem 0}
+[hidden]{display:none!important}
+#sheets{display:none}
+@media print{body.sheets{background:#fff}body.sheets main{display:none}body.sheets #sheets{display:block}
+#sheets div{width:210mm;height:296.8mm;overflow:hidden;break-after:page}#sheets div:last-child{break-after:auto}#sheets svg{display:block;width:210mm;height:297mm}}

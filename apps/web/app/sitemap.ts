@@ -72,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // ひかえ帳, a Japanese app: static pages in public/, Japanese only.
-  for (const [path, priority] of [["", 0.6], ["1percent/", 0.8], ["shohizei/", 0.8], ["privacy/", 0.2]] as const) {
+  for (const [path, priority] of [["", 0.6], ["1percent/", 0.8], ["shohizei/", 0.8], ["nefuda/", 0.8], ["privacy/", 0.2]] as const) {
     urls.push({ url: `${SITE}/apps/hikaecho/${path}`, priority, lastModified: when("__hikaecho") });
   }
 

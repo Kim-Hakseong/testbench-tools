@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食品の消費税1%の値札を作る｜8%からの価格計算・印刷・貼り紙（無料）</title>
+<meta name="description" content="2027年4月から食品の消費税は8%から1%になります。品名と価格を貼り付けると、1%の税込価格を計算し、値札・棚札・持ち帰りメニューをA4やラベル用紙に印刷できます。値札の貼り替えが間に合わないときの貼り紙と、5月31日までの期限も説明します。登録不要。">
+<link rel="canonical" href="https://testbench.tools/apps/hikaecho/nefuda/">
+<meta property="og:title" content="食品の消費税1%の値札を作る｜8%からの価格計算・印刷・貼り紙（無料）"><meta property="og:description" content="2027年4月から食品の消費税は8%から1%になります。品名と価格を貼り付けると、1%の税込価格を計算し、値札・棚札・持ち帰りメニューをA4やラベル用紙に印刷できます。値札の貼り替えが間に合わないときの貼り紙と、5月31日までの期限も説明します。登録不要。"><meta property="og:type" content="website"><meta property="og:url" content="https://testbench.tools/apps/hikaecho/nefuda/"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="ひかえ帳">
+<meta property="og:image" content="https://testbench.tools/apps/hikaecho/og-nefuda.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/apps/hikaecho/icon.png"><link rel="apple-touch-icon" href="/apps/hikaecho/icon.png"><link rel="stylesheet" href="/apps/hikaecho/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"食品の消費税1%の値札作成ツール","url":"https://testbench.tools/apps/hikaecho/nefuda/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"端数は、切り捨てでなければいけませんか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。切り捨て、切り上げ、四捨五入のどれを使うかは、お店の判断です。たとえば税抜98円の食品は、消費税が0.98円です。切り捨てなら98円、四捨五入と切り上げなら99円になります。"}},{"@type":"Question","name":"値札の合計と、レジの合計が1円違います","acceptedAnswer":{"@type":"Answer","text":"レジが税抜価格をもとに計算していると、起こることがあります。たとえば税抜157円の食品は、切り捨てで158円です。2個買うと、値札では316円ですが、税抜から計算すると317.14円で、切り捨てて317円になります。財務省は、税込価格をもとに計算するレジに変えることを挙げています。変えられないときは、レジで合計額が異なる場合があることを、お客さまに知らせるなどの対応が必要だとしています。"}},{"@type":"Question","name":"税抜価格だけの値札でもよいですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。特例の期間でも、税抜価格だけの表示や「＋税」だけの表示は認められません。税込価格がひと目でわかれば、税抜価格を一緒に書くことはできます。"}},{"@type":"Question","name":"商品の一つ一つに値札が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。棚札やPOPなどで税込価格がひと目でわかれば、商品ごとに付ける必要はありません。"}},{"@type":"Question","name":"消費税の免税事業者も、税込価格を書く義務がありますか？","acceptedAnswer":{"@type":"Answer","text":"この義務（総額表示義務）は、免税事業者にはありません。"}},{"@type":"Question","name":"お酒や雑貨の値札にも、5月31日までの特例がありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。特例は飲食料品だけです。お酒や雑貨は10%のままなので、値札を変える必要もありません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ひかえ帳","item":"https://testbench.tools/apps/hikaecho/"},{"@type":"ListItem","position":2,"name":"消費税1%の値札","item":"https://testbench.tools/apps/hikaecho/nefuda/"}]}</script>
+</head><body><main>
+<nav class="path" aria-label="現在の位置"><a href="/apps/hikaecho/">ひかえ帳</a> › 消費税1%の値札</nav>
+<h1>食品の消費税1%の<span class="keep">値札を作る</span></h1>
+<p class="lead">2027年4月1日から、食品の消費税は8%から1%になります。品名と価格を入れると、1%の税込価格を計算し、値札・棚札・持ち帰りメニューを印刷できます。店内の貼り紙も作れます。</p>
+<p class="small">無料、登録不要です。計算も印刷の準備も、ブラウザーの中だけで行います。入力した内容は送信も保存もしません。ページを閉じると消えます。</p>
+<div class="box"><p><strong>要点</strong></p><ul>
+<li>1%になるのは、<strong>飲食料品</strong>（持ち帰り・出前を含む）です。酒類と店内飲食は10%のままです。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=8">引下げQ&amp;A 問1-2</a>）</span></li>
+<li>お客さまに見せる価格は、<strong>税込</strong>で書きます。税抜だけ、「＋税」だけの値札は認められません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>）</span></li>
+<li>4月1日に貼り替えが間に合わない事情があるときは、<strong>貼り紙などをすることを条件に、5月31日まで</strong>8%の税込価格のままにできます。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>）</span></li></ul></div>
+<noscript><p class="box">このツールを使うには、JavaScriptを有効にしてください。</p></noscript>
+
+<form id="tags" class="tagform" autocomplete="off">
+<h2>1. 品名と今の価格を入れる</h2>
+<fieldset><legend>入力する価格</legend><div class="pick"><label><input type="radio" name="mode" value="in" checked>税込（今の値札の価格）</label><label><input type="radio" name="mode" value="ex">税抜（本体価格）</label></div></fieldset>
+<div class="field"><label for="list">品名と価格（1行に1品）</label>
+<textarea id="list" name="list" rows="7" spellcheck="false" aria-describedby="list-help errors" placeholder="おにぎり 108&#10;食パン 298&#10;缶ビール 231 10%"></textarea>
+<p class="small" id="list-help">品名と価格の間を空けて書きます。Excelの「品名」「価格」の列を、そのまま貼り付けることもできます。酒類など10%の品は、行の最後に「10%」と書いてください。書かない行は8%の食品として計算します。</p></div>
+<ul class="errors" id="errors" hidden></ul>
+<div class="buttons"><button type="button" id="sample">記入例を入れる</button><button type="button" id="clear">すべて消す</button></div>
+<fieldset><legend>1円未満の端数</legend><div class="pick"><label><input type="radio" name="round" value="down" checked>切り捨て</label><label><input type="radio" name="round" value="half">四捨五入</label><label><input type="radio" name="round" value="up">切り上げ</label></div></fieldset>
+<p class="small">どれを使うかは、お店が決められます。レジの設定と同じものを選んでください。<span class="src">（<a href="https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm">財務省 総額表示に関する主な質問 Q9</a>）</span></p>
+<div class="pick"><label><input type="checkbox" name="eatin">店内飲食（10%）の価格も出す</label></div>
+
+<h2 id="price-title">2. 1%の価格を確かめる</h2>
+<p id="empty">品名と価格を入れると、ここに新しい価格が出ます。</p>
+<div id="prices" hidden>
+<p class="small">価格はすべて税込です。</p>
+<p class="small" id="header" hidden>1行目は見出しとして飛ばしました。</p>
+<table class="prices" aria-labelledby="price-title"><thead><tr id="price-head"></tr></thead><tbody id="price-body"></tbody></table>
+<p class="small" id="differ" hidden>税込価格に101÷108を掛ける計算とは、<span id="differ-count"></span>で1円違います。このツールは、今の税込価格になる税抜価格（1円単位）を探し、そこから1%の価格を出すためです。税抜価格がわかる品は、税抜で入力するほうが確実です。</p>
+<div class="buttons"><button type="button" id="copy-table">表でコピー（Excelなど）</button></div>
+</div>
+
+<div id="make" hidden>
+<h2>3. 値札を印刷する</h2>
+<div class="field"><label for="layout">用紙と大きさ</label><select id="layout" name="layout"></select></div>
+<fieldset id="mark-field"><legend>1%の値札の目印</legend><div class="pick"><label><input type="radio" name="mark" value="text" checked>「（1%）」と書く</label><label><input type="radio" name="mark" value="red">赤い枠</label><label><input type="radio" name="mark" value="none">なし</label></div></fieldset>
+<div class="pick" id="net-field"><label><input type="checkbox" name="net" checked>税抜価格も小さく入れる（計算できる品だけ）</label></div>
+<div class="field" id="for-menu" hidden><label for="title">メニューの題名</label><input type="text" id="title" name="title" maxlength="40" placeholder="お持ち帰りメニュー"></div>
+<fieldset id="for-label" hidden><legend>ラベル用紙の位置</legend><div class="three">
+<div><label for="start">何番目の<span class="keep">ラベルから</span></label><input type="text" inputmode="numeric" id="start" name="start" value="1"></div>
+<div><label for="dx">右へずらす<span class="keep">（mm）</span></label><input type="number" id="dx" name="dx" value="0" min="-9" max="9" step="0.5"></div>
+<div><label for="dy">下へずらす<span class="keep">（mm）</span></label><input type="number" id="dy" name="dy" value="0" min="-9" max="9" step="0.5"></div></div>
+<p class="small">先に「枠だけ試し刷り」をふつうの紙に印刷し、ラベル用紙に重ねて、位置を確かめてください。ずれるときは、上の数字で直します。</p></fieldset>
+<p id="tag-count" class="small"></p>
+<div class="sheet" id="tag-view"></div>
+<div class="buttons"><button type="button" class="main" id="print-tags">印刷する</button><button type="button" id="save-tags">PDFを保存</button><button type="button" id="outline" hidden>枠だけ試し刷り</button></div>
+<p class="small">印刷の画面では、用紙を「A4」、倍率を「100%」（実際のサイズ）、余白を「なし」にしてください。大きさや位置が合わないときは、「PDFを保存」してから印刷してみてください。</p>
+</div>
+</form>
+<p class="errors" id="failed" hidden>PDFを作れませんでした。「印刷する」をお使いください。</p>
+
+<h2 id="harigami">4. 貼り紙を作る</h2>
+<p>貼り替えが間に合わないときに、店内に貼るお知らせです。お客さまが商品を選ぶときに、目につきやすい場所に貼ってください。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=40">引下げQ&amp;A 問3-11</a>）</span></p>
+<form id="notice" class="tagform" autocomplete="off">
+<fieldset><legend>貼る時期</legend><div class="pick"><label><input type="radio" name="from" value="april" checked>4月1日〜5月31日</label><label><input type="radio" name="from" value="march">2月1日〜3月31日</label></div></fieldset>
+<fieldset><legend>棚の様子</legend><div class="pick"><label><input type="radio" name="kind" value="shelf" checked><span id="all-same">棚の値札が全部8%</span></label><label><input type="radio" name="kind" value="mixed">8%と1%の値札が混ざっている</label></div></fieldset>
+<fieldset id="how-field" hidden><legend>1%の値札の見分け方</legend><div class="pick"><label><input type="radio" name="how" value="text" checked>「（1%）」と書いた</label><label><input type="radio" name="how" value="red">赤い枠</label><label><input type="radio" name="how" value="seal">シールを貼った</label></div></fieldset>
+<div class="pick"><label><input type="checkbox" name="noticeeatin">店内で飲食できる店</label></div>
+<div class="field"><label for="count">大きさ</label><select id="count" name="count"><option value="1">A4に1枚</option><option value="4">A4に4枚（切って棚ごとに貼る）</option></select></div>
+<div class="quote" id="words" aria-live="polite"></div>
+<p class="small">4月1日からの文は、国税庁のQ&amp;Aにある例のとおりです。混ざっているときの文は、〇〇〇〇のところに見分け方を入れています。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=40">引下げQ&amp;A 問3-11</a>）</span> 店内飲食の文は、消費者庁などの資料にある例です。<span class="src">（<a href="https://www.caa.go.jp/policies/policy/representation/consumption_tax/pdf/consumption_tax_180518_0002.pdf">軽減税率の価格表示について 4ページ</a>）</span></p>
+<p class="box" id="ours" hidden><strong>3月31日までの文は、国税庁の例ではありません。</strong>国税庁のQ&amp;Aには4月1日からの例しかないため、同じ文をもとに、このサイトが作りました。この時期に1%の値札を出すと、レジでは値札より高い8%で精算することになります。できるだけ、3月31日の閉店後にまとめて貼り替えてください。</p>
+<div class="sheet" id="notice-view"></div>
+<div class="buttons"><button type="button" class="main" id="print-notice">印刷する</button><button type="button" id="save-notice">PDFを保存</button></div>
+</form>
+<p class="hidden" role="status" id="status"></p>
+
+<h2>いつまでに、何をするか</h2>
+<h3>3月31日まで</h3>
+<ol>
+<li>商品を、8%の飲食料品と、10%のもの（酒類、店内飲食、雑貨など）に分けます。1%になる範囲は、今の8%の飲食料品と同じです。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=8">引下げQ&amp;A 問1-2</a>）</span></li>
+<li>レジで1%を使えるようにします。レジの端数処理（切り捨てなど）も確かめます。</li>
+<li>新しい価格を計算し、値札とメニューを印刷しておきます。</li>
+<li>3月31日の閉店後に全部を貼り替えられるか、考えます。むずかしいときは、貼り紙を用意します。</li></ol>
+<h3>4月1日</h3>
+<ul>
+<li>この日に渡す飲食料品から、1%です。注文や支払いが3月でも、渡すのが4月1日以後なら1%です。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=9">引下げQ&amp;A 問1-3</a>）</span> 一部の定期便や通信販売は、8%のままです。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=11">引下げQ&amp;A 問1-6</a>）</span></li>
+<li>午前0時をまたいで営業する店は、0時から閉店までの分をいつも前の日の売上に入れているなら、その分は8%のままで差し支えありません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=9">引下げQ&amp;A 問1-3</a>）</span></li></ul>
+<h3>5月31日まで</h3>
+<ul>
+<li>8%の税込価格の値札は、貼り紙などの「誤認防止措置」をしているときだけ残せます。すぐに対応できない事情があることも条件です。国税庁は、夜間の貼り替えができない、カタログや包装に価格が印刷されている、という例を挙げています。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>）</span></li>
+<li>4月1日以後に貼り替える値札は、1%にしてください。貼り替えができるのに8%の値札を新しく付けると、「困難な事情」があるとは考えられません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026011-135-01.pdf">国税庁の通達 10</a>）</span></li>
+<li>5月31日までに、残った8%の値札を全部1%に替えます。6月1日からは、8%の税込価格の値札は使えません。</li></ul>
+<p>1%は2029年3月31日までです。8%に戻るときも、2029年2月1日から5月31日まで、同じ特例があります。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>）</span></p>
+
+<h2>店内飲食と持ち帰りがある店</h2>
+<p>同じ品でも、持ち帰りは1%、店内飲食は10%です。4月からは、税込価格の差が今より大きくなります。税抜500円なら、持ち帰りは505円、店内飲食は550円です。</p>
+<p>両方の価格を書くことも、片方だけを書くこともできます。ただし、持ち帰りの価格だけを、持ち帰りだとわからないように書くと、店内飲食も同じ価格だと思わせるおそれがあります。これは景品表示法の問題になることがあります。<span class="src">（<a href="https://www.caa.go.jp/policies/policy/representation/consumption_tax/pdf/consumption_tax_180518_0002.pdf">軽減税率の価格表示について 3ページ</a>）</span> このツールで「店内飲食（10%）の価格も出す」を選ぶと、値札に「持ち帰り」の文字と、両方の価格が入ります。</p>
+<p>税込価格をいくらにするかは、お店が決めることです。持ち帰りと店内飲食を同じ税込価格にすることもできます。<span class="src">（<a href="https://www.caa.go.jp/policies/policy/representation/consumption_tax/pdf/consumption_tax_180518_0002.pdf">軽減税率の価格表示について 5ページ</a>）</span></p>
+
+<section class="faq"><h2>よくある質問</h2>
+<h3>端数は、切り捨てでなければいけませんか？</h3>
+<p>いいえ。切り捨て、切り上げ、四捨五入のどれを使うかは、お店の判断です。たとえば税抜98円の食品は、消費税が0.98円です。切り捨てなら98円、四捨五入と切り上げなら99円になります。<span class="src">（<a href="https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm">財務省 総額表示に関する主な質問 Q9</a>）</span></p>
+<h3>値札の合計と、レジの合計が1円違います</h3>
+<p>レジが税抜価格をもとに計算していると、起こることがあります。たとえば税抜157円の食品は、切り捨てで158円です。2個買うと、値札では316円ですが、税抜から計算すると317.14円で、切り捨てて317円になります。財務省は、税込価格をもとに計算するレジに変えることを挙げています。変えられないときは、レジで合計額が異なる場合があることを、お客さまに知らせるなどの対応が必要だとしています。<span class="src">（<a href="https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm">財務省 総額表示に関する主な質問 Q15</a>）</span></p>
+<h3>税抜価格だけの値札でもよいですか？</h3>
+<p>いいえ。特例の期間でも、税抜価格だけの表示や「＋税」だけの表示は認められません。税込価格がひと目でわかれば、税抜価格を一緒に書くことはできます。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>、<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6902.htm">タックスアンサー No.6902</a>）</span></p>
+<h3>商品の一つ一つに値札が必要ですか？</h3>
+<p>いいえ。棚札やPOPなどで税込価格がひと目でわかれば、商品ごとに付ける必要はありません。<span class="src">（<a href="https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm">財務省 総額表示に関する主な質問 Q10</a>）</span></p>
+<h3>消費税の免税事業者も、税込価格を書く義務がありますか？</h3>
+<p>この義務（総額表示義務）は、免税事業者にはありません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=38">引下げQ&amp;A 問3-11</a>）</span></p>
+<h3>お酒や雑貨の値札にも、5月31日までの特例がありますか？</h3>
+<p>いいえ。特例は飲食料品だけです。お酒や雑貨は10%のままなので、値札を変える必要もありません。<span class="src">（<a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf#page=39">引下げQ&amp;A 問3-11</a>）</span></p>
+</section>
+
+<h2>はっきりしていないこと</h2>
+<ul>
+<li>自分の店の事情が「困難な事情」にあたるかどうかは、このページでは判断できません。国税庁が示しているのは例だけです。迷うときは、下の電話か税務署で確かめてください。</li>
+<li>2月1日から3月31日までの貼り紙の文例は、国税庁の資料に見つかりませんでした。</li>
+<li>今回の引下げに合わせた価格の書き方について、消費者庁の新しい資料は見つかりませんでした。「値下げ」や、前の価格と並べる書き方は、このページでは扱いません。</li>
+<li>国税庁のQ&amp;Aは、これからも改訂される予定です。4月の前に、最新版を確かめてください。</li></ul>
+
+<h2>出典と問い合わせ先</h2>
+<ul>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm">国税庁 消費税率引下げ特設サイト</a>（根拠は令和8年法律第102号。値札の特例は第6条）</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_qa.pdf">飲食料品に係る2年間の消費税率引下げに関するQ&amp;A（令和8年12月改訂）</a>：本文では「引下げQ&amp;A」</li>
+<li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026011-135-01.pdf">国税庁の通達（令和8年12月18日）</a></li>
+<li><a href="https://www.mof.go.jp/tax_policy/summary/consumption/a_001.htm">財務省 総額表示に関する主な質問</a></li>
+<li><a href="https://www.caa.go.jp/policies/policy/representation/consumption_tax/pdf/consumption_tax_180518_0002.pdf">消費税の軽減税率制度の実施に伴う価格表示について（平成30年5月18日、消費者庁・財務省・経済産業省・中小企業庁）</a>：8%と10%のときの資料です。今回の引下げQ&amp;Aも、この資料を紹介する問を案内しています。</li></ul>
+<p>一般的な質問は、消費税軽減税率・インボイスコールセンター（0120-205-553、9:00〜17:00、土日祝を除く）で受け付けています。</p>
+<p class="small">最終確認日：2026年12月29日。このページは一般的な情報で、税務や法律の助言ではありません。印刷する前に、価格を1品ずつ確かめてください。「エーワン」は、ラベル用紙のメーカーの商品名です。このサイトは、メーカーとは関係がありません。</p>
+
+<h2>請求書と領収書も、1%に</h2>
+<p>食品を売ると、4月からは請求書と領収書にも1%の金額が入ります。<a href="/apps/hikaecho/1percent/">請求書の書き方</a>をまとめています。<!--STORE:hikaecho-->請求書や領収書をiPhoneやiPadで作るアプリ<a href="/apps/hikaecho/">「ひかえ帳」</a>も開発しています（値札は作れません）。App Storeでの公開は2027年2月1日の予定で、まだダウンロードできません。<!--LIVE 請求書や領収書は、iPhoneとiPadのアプリ<a href="/apps/hikaecho/">「ひかえ帳」</a>でも作れます（値札は作れません）。<a href="{url}">App Storeで見る</a>--><!--/STORE--></p>
+<footer><p><a href="/apps/hikaecho/">ひかえ帳（アプリの紹介・お問い合わせ）</a> ・ <a href="/apps/hikaecho/1percent/">消費税1%の請求書の書き方</a> ・ <a href="/apps/hikaecho/shohizei/">消費税の計算ツール</a> ・ <a href="/apps/hikaecho/privacy/">プライバシーポリシー</a></p><p>ひかえ帳は TECHSENSE が開発しています。iPhone、iPad は Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。iPhoneの商標は、アイホン株式会社のライセンスにもとづき使用されています。</p></footer>
+</main><div id="sheets"></div><script type="module" src="/apps/hikaecho/nefuda/page.js"></script></body></html>
