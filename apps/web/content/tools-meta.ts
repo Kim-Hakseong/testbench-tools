@@ -33,6 +33,7 @@ export type CategoryId =
   | "plc-industrial"
   | "sensor-signal"
   | "embedded-mcu"
+  | "reliability"
   | "avionics-databus"
   | "file-tools";
 
@@ -55,6 +56,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: "plc-industrial", name: "PLC & Industrial", koName: "PLC & 산업" },
   { id: "sensor-signal", name: "Sensor & Signal", koName: "센서 & 신호" },
   { id: "embedded-mcu", name: "Embedded & MCU", koName: "임베디드 & MCU" },
+  { id: "reliability", name: "Reliability (RAM)", koName: "신뢰성 (RAM)" },
   { id: "file-tools", name: "File Tools", koName: "파일 툴" },
 ];
 
@@ -122,11 +124,13 @@ export const TOOLS: ToolMeta[] = [
   // 6) Embedded & MCU
   { slug: "can-bit-timing", name: "CAN Bit Timing Calculator", description: "CAN and CAN FD bit timing for STM32, MCP2515, MCP2518FD and others: prescaler, segments, sample point, register values, HAL code.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["can", "can fd", "bit timing", "prescaler", "sample point", "stm32", "fdcan", "bxcan", "mcp2515", "btr"] },
   { slug: "i2c-pullup", name: "I2C Pull-up Calculator", description: "Pull-up resistor bounds from bus capacitance and speed mode.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["i2c", "pullup", "resistor", "bus"] },
-  { slug: "mtbf-calculator", name: "MTBF Calculator", description: "Predict MTBF from a parts list with the MIL-HDBK-217F Notice 2 part stress method.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["mtbf", "reliability", "failure rate", "mil-hdbk-217f", "fit", "fpmh"] },
   { slug: "stm32-timer", name: "STM32 Timer Calculator", description: "PSC/ARR pairs and the timer period for a target frequency, ranked by error.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["stm32", "timer", "prescaler", "pwm", "psc", "arr", "period"] },
   { slug: "uart-baud-error", name: "UART Baud Rate Error Calculator", description: "Actual baud and error % from clock and divider settings.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["uart", "baud", "error", "clock"] },
   { slug: "struct-padding", name: "Struct Padding Visualizer", description: "Visualize C struct member offsets, padding and total size.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["struct", "padding", "alignment", "c"] },
   { slug: "bit-field-extractor", name: "Bit Field Extractor", description: "Extract and label bit fields from register values.", category: "embedded-mcu", p0: false, locale: "en", status: "live", tags: ["bit field", "register", "mask", "shift"] },
+
+  // Reliability, availability and maintainability
+  { slug: "mtbf-calculator", name: "MTBF Calculator", description: "Predict MTBF from your BOM or parts list with MIL-HDBK-217F Notice 2: parts count or part stress.", koName: "MTBF 계산기", koDescription: "BOM 이나 부품 목록으로 MIL-HDBK-217F Notice 2 MTBF 를 계산합니다. 부품 수 방식과 부품 응력법.", category: "reliability", p0: false, locale: "both", status: "live", tags: ["mtbf", "reliability", "failure rate", "mil-hdbk-217f", "fit", "fpmh", "bom", "parts count", "고장률", "신뢰도"] },
 
   // 7) Avionics & Data Bus (MIL-STD-1553B — public standard)
   { slug: "mil-1553-command-word", name: "MIL-STD-1553B Command Word Decoder", description: "Decode and build 1553B command words: RT address, T/R, subaddress, word count, mode codes.", category: "avionics-databus", p0: false, locale: "en", status: "live", tags: ["1553", "milstd1553", "avionics", "command word", "military bus"] },

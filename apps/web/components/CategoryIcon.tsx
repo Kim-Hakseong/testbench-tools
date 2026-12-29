@@ -39,6 +39,13 @@ const PATHS: Record<CategoryId, React.ReactNode> = {
       <path d="M9 7V4m6 3V4M9 20v-3m6 3v-3M7 9H4m3 6H4m16-6h-3m3 6h-3" />
     </>
   ),
+  // bathtub curve
+  "reliability": (
+    <>
+      <path d="M3 4v16h18" />
+      <path d="M6 6c1 7 3 9 6 9h3c2 0 3-2 4-6" />
+    </>
+  ),
   // dual-redundant data bus with terminals
   "avionics-databus": (
     <>

@@ -129,6 +129,19 @@ Production is Cloudflare Pages:
 
 Every push to `main` deploys.
 
+Before pushing, run `node scripts/make-lastmod.mjs` after committing the changed
+pages, commit `apps/web/content/lastmod.json`, and check it with
+`node scripts/check-lastmod.mjs`.
+
+As the last step of every deploy, tell the search engines which pages changed:
+
+```sh
+node scripts/indexnow.mjs --since <deploy date, YYYY-MM-DD>
+```
+
+It waits until the new sitemap is live and prints the URLs it sent; HTTP 200 or
+202 means they were accepted.
+
 ## Ads
 
 Ads are off by default (`apps/web/content/ads.json` → `"provider": "none"`).

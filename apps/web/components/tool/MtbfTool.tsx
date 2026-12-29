@@ -1,277 +1,289 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 // Imported by path, not through the package index: the handbook data is large
 // and no other tool page should have to load it.
-import { MTBF217_FAMILIES, mtbf217Family, mtbf217Part, type Mtbf217Factor } from "@testbench/bench-core/src/mtbf217";
+import {
+  MTBF217_ENVIRONMENTS, asStress, bomLines, decodeBomText, emptyLine, findBomHeader, formatHours, formatRate,
+  linesFromBom, loadMtbfProject, mtbfCsv, mtbfReport, mtbfSummary, parseBomText, saveMtbfProject,
+  type BomMapping, type MtbfLang, type MtbfLine,
+} from "@testbench/bench-core/src/mtbf217";
 import { ResultCard } from "@/components/tool/ResultCard";
+import { saveBlob } from "@/components/tool/filekit";
+import type { XlsxAnswer } from "@/workers/xlsx.worker";
+import { BomImport, MtbfLineCard, buttonCls, fieldCls, type BomFile, type Row } from "./MtbfParts";
+import { MTBF_TEXT } from "./mtbfText";
 
-const fieldCls =
-  "mt-1 w-full min-w-0 rounded-btn border bg-well px-2.5 py-2 font-mono text-sm text-ink outline-none transition-colors focus:border-mute";
-const buttonCls =
-  "rounded-btn border border-line-strong px-3 py-2 text-sm text-body transition-colors hover:border-mute hover:text-ink";
+const PAGE = 50;
+const FILE_LIMIT = 20 * 1024 * 1024;
 
-const GROUPS: [string, string][] = [
-  ["resistor-", "Resistors"],
-  ["capacitor-", "Capacitors"],
-  ["diode-", "Diodes"],
-  ["transistor-", "Transistors"],
-  ["ic-", "Microcircuits"],
-  ["memory-", "Memories"],
-  ["coil-", "Coils"],
-  ["connector-", "Connectors"],
-  ["relay-", "Relays"],
-  ["switch-", "Switches and circuit breakers"],
-  ["transformer-", "Transformers"],
-  ["thyristor", "Thyristors"],
-  ["opto-", "Optoelectronics"],
-  ["socket-", "Sockets"],
-  ["board-", "Boards and their solder joints"],
-  ["joint-", "Other connections"],
-  ["misc-", "Crystals, filters, fuses, lamps"],
-];
+const sample = (ref: string, qty: string, family: string): MtbfLine => asStress(emptyLine({ ref, qty }), family);
+const START: Row[] = [
+  sample("U1", "1", "ic-mos-microprocessor"),
+  sample("C1-C20", "20", "capacitor-CDR"),
+  sample("R1-R30", "30", "resistor-RM"),
+  sample("J1", "1", "connector-rectangular"),
+  sample("PCB1", "1", "board-smt"),
+].map((line, i) => ({ key: i + 1, line }));
 
-const FACTOR_LABEL: Record<string, string> = {
-  piQ: "Quality", piC: "Contacts", piL: "Load type", piCYC: "Cycling class", piF: "Construction and use",
-  A1: "Programming cycles over life", piECC: "Error correction", piA: "Application", piK: "Mating cycles", piSR: "Series resistance",
-  C1: "Die complexity", C2: "Package", piS: "Stress", die: "Die type", piMFG: "Manufacturing process", piPT: "Package type",
-  LEOS: "ESD threshold", logic: "Logic chip", piU: "Use", piLC: "Lead type", alphaS: "Board material", alphaCC: "Package material",
-  CR: "Equipment type (temperature cycles)",
-};
+type Filter = "all" | "out" | "guessed" | "toFix";
 
-const ENVIRONMENTS = Object.keys(mtbf217Family("resistor-RL")!.factors.find((f) => f.name === "piE")!.levels!);
-
-interface Row {
-  key: number;
-  ref: string;
-  qty: string;
-  family: string;
-  levels: Record<string, string>;
-  values: Record<string, string>;
+/** The sheets of a workbook as text, read in a worker so that a damaged file cannot stop the page. */
+function readWorkbook(file: File): Promise<XlsxAnswer> {
+  return new Promise((resolve) => {
+    const worker = new Worker(new URL("../../workers/xlsx.worker.ts", import.meta.url));
+    const end = (answer: XlsxAnswer) => {
+      clearTimeout(timer);
+      worker.terminate();
+      resolve(answer);
+    };
+    const timer = setTimeout(() => end({ problem: "damaged" }), 20_000);
+    worker.onmessage = (e: MessageEvent<XlsxAnswer>) => end(e.data);
+    worker.onerror = () => end({ problem: "damaged" });
+    worker.postMessage(file);
+  });
 }
 
-const optionsOf = (f: Mtbf217Factor) => Object.keys(f.levels ?? f.equations ?? {});
+export function MtbfTool({ locale = "en" }: { locale?: MtbfLang }) {
+  const t = MTBF_TEXT[locale];
+  const [env, setEnv] = useState(MTBF217_ENVIRONMENTS[1]!);
+  const [title, setTitle] = useState("");
+  const [rows, setRows] = useState<Row[]>(START);
+  const [open, setOpen] = useState(() => new Set(START.map((r) => r.key)));
+  const [filter, setFilter] = useState<Filter>("all");
+  const [page, setPage] = useState(0);
+  const [bom, setBom] = useState<BomFile | null>(null);
+  const [notes, setNotes] = useState<string[]>([]);
+  const [problem, setProblem] = useState("");
+  const [report, setReport] = useState("");
+  const nextKey = useRef(START.length + 1);
+  const bomInput = useRef<HTMLInputElement>(null);
+  const projectInput = useRef<HTMLInputElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
 
-/** A plausible starting input, so that a new line shows a result instead of an error. */
-function startValue(f: Mtbf217Factor): string {
-  if (f.equation?.kind === "arrhenius") return "40";
-  if (f.equation?.max === 1) return "0.5";
-  if (f.equation?.kind === "exp-power") return "16";
-  const known: Record<string, string> = { C2: "16", piL: f.equations ? "0.5" : "2", piCYC: "1", life: "10000", B1size: "65536",
-    N1: "200", N2: "0", d: "200", h: "8", Trise: "10", years: "10", LBP: "100", freq: "10", volts: "12", area: "0.5", Xs: "1", chars: "4" };
-  if (known[f.name]) return known[f.name];
-  if (f.equation?.min) return String(f.equation.min);
-  return "0.1";
-}
+  const lines = useMemo(() => rows.map((r) => r.line), [rows]);
+  const summary = useMemo(() => mtbfSummary(lines, env), [lines, env]);
+  // A report shows the list as it was; a change makes it stale.
+  useEffect(() => setReport(""), [lines, env, title]);
 
-/** Unknown or commercial screening is the honest default; the handbook lists it last. */
-function startLevel(f: Mtbf217Factor): string {
-  const o = optionsOf(f);
-  const known: Record<string, string> = { piLC: "Gull wing", alphaS: "FR-4 multilayer board", CR: "Industrial", piMFG: "Non-QML or non-QPL" };
-  return known[f.name] ?? (f.name === "piQ" ? o[o.length - 1] : o[0]);
-}
-
-function newRow(key: number, family: string, ref: string, qty = "1"): Row {
-  const row: Row = { key, ref, qty, family, levels: {}, values: {} };
-  for (const f of mtbf217Family(family)!.factors) {
-    if (f.name === "piE") continue;
-    if (optionsOf(f).length) row.levels[f.name] = startLevel(f);
-    if (f.input) row.values[f.name] = startValue(f);
-  }
-  return row;
-}
-
-const START = [
-  newRow(1, "ic-mos-microprocessor", "U1"),
-  newRow(2, "capacitor-CDR", "C1-C20", "20"),
-  newRow(3, "resistor-RM", "R1-R30", "30"),
-  newRow(4, "connector-rectangular", "J1"),
-  newRow(5, "board-smt", "PCB1"),
-];
-
-const fmt = (v: number) => (v === 0 ? "0" : v >= 1e-3 && v < 1e7 ? String(Number(v.toPrecision(4))) : v.toExponential(3));
-const hours = (v: number) => Math.round(v).toLocaleString("en-US");
-const csvCell = (s: string) => {
-  // A leading = + - @ would run as a formula when the file is opened in a spreadsheet.
-  const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
-  return `"${safe.replaceAll('"', '""')}"`;
-};
-
-export function MtbfTool() {
-  const [env, setEnv] = useState(ENVIRONMENTS[1]);
-  const [rows, setRows] = useState(START);
-  const [nextKey, setNextKey] = useState(START.length + 1);
-
-  const results = useMemo(
+  const shown = useMemo(
     () =>
-      rows.map((r) => {
-        const values = Object.fromEntries(
-          Object.entries(r.values).map(([k, v]) => [k, v.trim() === "" ? NaN : Number(v)]),
-        );
-        const part = mtbf217Part({ family: r.family, levels: { ...r.levels, piE: env }, values });
-        const qty = /^\d+$/.test(r.qty.trim()) ? Number(r.qty) : 0;
-        if (part.ok && qty < 1) return { ok: false as const, error: "Quantity must be a whole number of at least 1" };
-        return part.ok ? { ...part, qty, total: part.fpmh * qty } : part;
-      }),
-    [rows, env],
+      rows.map((row, i) => ({ row, result: summary.results[i]! })).filter(({ row, result }) =>
+        filter === "all" ? true : filter === "out" ? row.line.method === "unclassified" : filter === "guessed" ? row.line.estimated : result.state === "error"),
+    [rows, summary, filter],
   );
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE));
+  const at = Math.min(page, pages - 1);
+  const total = summary.errors === 0 ? summary.fpmh : null;
 
-  const bad = results.filter((r) => !r.ok).length;
-  const total = results.reduce((s, r) => s + (r.ok ? r.total : 0), 0);
-  const mtbf = total > 0 ? 1e6 / total : null;
+  const change = useCallback((key: number, edit: (line: MtbfLine) => MtbfLine) => {
+    setRows((p) => p.map((r) => (r.key === key ? { key, line: edit(r.line) } : r)));
+    // A line that has just been given a method shows its inputs.
+    setOpen((o) => (o.has(key) ? o : new Set(o).add(key)));
+  }, []);
+  const remove = useCallback((key: number) => setRows((p) => p.filter((r) => r.key !== key)), []);
+  const toggle = useCallback((key: number) => setOpen((o) => {
+    const next = new Set(o);
+    if (!next.delete(key)) next.add(key);
+    return next;
+  }), []);
 
-  const edit = (key: number, change: (r: Row) => Row) => setRows((p) => p.map((r) => (r.key === key ? change(r) : r)));
+  function show(f: Filter) {
+    setFilter(f);
+    setPage(0);
+  }
 
   function add() {
-    setRows((p) => [...p, newRow(nextKey, "resistor-RM", `X${nextKey}`)]);
-    setNextKey((k) => k + 1);
+    const key = nextKey.current++;
+    const line = asStress(emptyLine({ ref: `X${key}` }), "resistor-RM");
+    setRows((p) => [...p, { key, line }]);
+    setOpen((o) => new Set(o).add(key));
+    setFilter("all");
+    setPage(Math.ceil((rows.length + 1) / PAGE) - 1);
   }
 
-  function downloadCsv() {
-    const lines = [["Reference", "Quantity", "Part family", "Source", "Inputs", "Factors", "Each (FPMH)", "Line (FPMH)"].map(csvCell).join(",")];
-    rows.forEach((r, i) => {
-      const res = results[i];
-      if (!res.ok) return;
-      const f = mtbf217Family(r.family)!;
-      const inputs = [...Object.entries(r.levels), ...Object.entries(r.values)].map(([k, v]) => `${k}: ${v}`).join("; ");
-      lines.push([
-        csvCell(r.ref), String(res.qty), csvCell(f.name), csvCell(f.source), csvCell(inputs),
-        csvCell(res.factors.map((x) => `${x.name}=${fmt(x.value)}`).join(" ")), String(res.fpmh), String(res.total),
-      ].join(","));
-    });
-    lines.push([csvCell("TOTAL"), "", csvCell(`Environment: ${env}`), csvCell(`MTBF ${mtbf ? hours(mtbf) : "-"} h`), "", "", "", String(total)].join(","));
-    const url = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "mtbf-prediction.csv";
-    a.click();
-    URL.revokeObjectURL(url);
+  function replaceList(next: MtbfLine[]) {
+    const list = next.map((line) => ({ key: nextKey.current++, line }));
+    setRows(list);
+    setOpen(new Set());
+    show("all");
   }
+
+  async function openBom(file: File) {
+    setProblem("");
+    setNotes([]);
+    setBom(null);
+    if (file.size > FILE_LIMIT) return setProblem(t.tooLarge);
+    const start = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    if ((start[0] === 0x50 && start[1] === 0x4b) || (start[0] === 0xd0 && start[1] === 0xcf)) {
+      const answer = await readWorkbook(file);
+      if ("problem" in answer) return setProblem(answer.problem === "encrypted-or-xls" ? t.oldExcel : t.unreadable);
+      const sheets = answer.sheets.filter((s) => !s.hidden && s.rows.length).map((s) => {
+        const text = Array.from(s.rows, (r) => Array.from(r ?? [], (c) => (c === null || c === undefined ? "" : String(c))));
+        return { name: s.name, rows: text, header: findBomHeader(text) };
+      });
+      if (!sheets.length) return setProblem(t.noLines);
+      setBom({ name: file.name, sheets });
+    } else {
+      const text = decodeBomText(new Uint8Array(await file.arrayBuffer()));
+      if (text.includes("\u0000")) return setProblem(t.unreadable);
+      const table = parseBomText(text);
+      if (!table.length) return setProblem(t.noLines);
+      setBom({ name: file.name, sheets: [{ name: file.name, rows: table, header: findBomHeader(table) }] });
+    }
+  }
+
+  function importBom(table: string[][], header: number, map: BomMapping) {
+    const read = bomLines(table, header, map);
+    replaceList(linesFromBom(read.lines));
+    const odd = read.lines.filter((l) => l.warnings.includes("qty-mismatch") || l.warnings.includes("qty-bad"));
+    setNotes([
+      t.imported(read.lines.length),
+      ...(odd.length ? [t.mismatch(odd.length, odd.slice(0, 5).map((l) => l.ref).join("; ") + (odd.length > 5 ? " …" : ""))] : []),
+      ...(read.cut ? [t.cut] : []),
+    ]);
+    setTitle((old) => old || bom!.name.replace(/\.[^.]+$/, ""));
+    setBom(null);
+  }
+
+  async function openProject(file: File) {
+    setProblem("");
+    setNotes([]);
+    setBom(null);
+    if (file.size > FILE_LIMIT) return setProblem(t.tooLarge);
+    try {
+      const p = loadMtbfProject(await file.text());
+      replaceList(p.lines);
+      setEnv(p.environment);
+      setTitle(p.title);
+    } catch (e) {
+      setProblem(`${t.projectError}: ${(e as Error).message}`);
+    }
+  }
+
+  const openFile = (file: File) => void (/\.json$/i.test(file.name) ? openProject(file) : openBom(file));
+
+  const picked = (open_: (f: File) => void) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (file) open_(file);
+  };
+
+  const today = () => new Date().toLocaleDateString("sv-SE");
+  const chip = (f: Filter, label: string, n: number) => (
+    <button type="button" aria-pressed={filter === f} className={`${buttonCls} ${filter === f ? "border-mute text-ink" : ""}`} onClick={() => show(f)}>
+      {label} ({n})
+    </button>
+  );
 
   return (
-    <div className="space-y-4 rounded-card border border-line-strong bg-surface p-4 sm:p-5">
+    <div
+      className="space-y-4 rounded-card border border-line-strong bg-surface p-4 sm:p-5"
+      onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); }}
+      onDrop={(e) => {
+        const file = e.dataTransfer.files[0];
+        if (!file) return;
+        e.preventDefault();
+        openFile(file);
+      }}
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <label htmlFor="mtbf-env" className="font-mono text-xs text-mute">Environment (applies to every part)</label>
+        <div className="min-w-0">
+          <label htmlFor="mtbf-env" className="font-mono text-xs text-mute">{t.env}</label>
           <select id="mtbf-env" value={env} onChange={(e) => setEnv(e.target.value)} className={`${fieldCls} border-line-strong`}>
-            {ENVIRONMENTS.map((e) => <option key={e}>{e}</option>)}
+            {MTBF217_ENVIRONMENTS.map((e) => <option key={e}>{e}</option>)}
           </select>
-          <p className="mt-3 text-xs text-mute">
-            MIL-HDBK-217F Notice 2 part stress method. A sample board is loaded; replace it with your own parts.
-          </p>
+          <label htmlFor="mtbf-title" className="mt-3 block font-mono text-xs text-mute">{t.title}</label>
+          <input id="mtbf-title" value={title} onChange={(e) => setTitle(e.target.value)} className={`${fieldCls} border-line-strong`} />
+          <p className="mt-3 text-xs text-mute">{t.intro}</p>
         </div>
-        <div className="space-y-2.5" aria-live="polite">
-          {bad > 0 ? (
+        <div className="min-w-0 space-y-2.5" aria-live="polite">
+          {summary.errors > 0 ? (
             <p className="rounded-btn border border-err/40 px-3 py-2 text-sm text-err">
-              {bad === 1 ? "1 line needs" : `${bad} lines need`} fixing before a total can be given.
+              {summary.errors === 1 ? t.oneError : t.errors(summary.errors)}
             </p>
-          ) : mtbf === null ? (
-            <p className="rounded-btn border border-line-strong px-3 py-2 text-sm text-mute">Add a part to get an MTBF.</p>
+          ) : summary.mtbf === null ? (
+            <p className="rounded-btn border border-line-strong px-3 py-2 text-sm text-mute">{t.empty}</p>
           ) : (
             <>
-              <ResultCard label="MTBF" value={`${hours(mtbf)} h`} size="lg" />
-              <ResultCard label="Failure rate" value={`${fmt(total)} FPMH = ${fmt(total * 1000)} FIT`} />
-              <ResultCard label="MTBF in years of continuous operation" value={fmt(mtbf / 8760)} />
+              <ResultCard label={t.mtbf} value={`${formatHours(summary.mtbf)} h`} size="lg" />
+              <ResultCard label={t.failureRate} value={`${formatRate(summary.fpmh)} FPMH = ${formatRate(summary.fpmh * 1000)} FIT`} />
+              <ResultCard label={t.years} value={formatRate(summary.mtbf / 8760)} />
             </>
           )}
+          {summary.unclassified.lines > 0 && (
+            <p className="rounded-btn border border-err/40 px-3 py-2 text-sm text-err" data-not-in-total>
+              {t.notIn(summary.unclassified.lines, summary.unclassified.parts)}{" "}
+              <button type="button" className="underline underline-offset-4" onClick={() => show("out")}>{t.show}</button>
+            </p>
+          )}
+          {summary.estimated > 0 && (
+            <p className="rounded-btn border border-line-strong px-3 py-2 text-sm text-body">
+              {t.estimatedNote(summary.estimated)}{" "}
+              <button type="button" className="underline underline-offset-4" onClick={() => show("guessed")}>{t.show}</button>
+            </p>
+          )}
+          {summary.excluded.lines > 0 && <p className="px-1 text-xs text-mute">{t.excludedNote(summary.excluded.lines)}</p>}
         </div>
       </div>
 
+      <div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={`${buttonCls} border-mute font-medium text-ink`} onClick={() => bomInput.current?.click()}>{t.importBom}</button>
+          <button type="button" className={buttonCls} onClick={add}>{t.addPart}</button>
+          <button type="button" className={buttonCls} onClick={() => projectInput.current?.click()}>{t.openProject}</button>
+          <button type="button" className={buttonCls} onClick={() => saveBlob(new Blob([saveMtbfProject({ title, environment: env, lines })], { type: "application/json" }), "mtbf-project.json")}>{t.saveProject}</button>
+          <button type="button" className={buttonCls} disabled={summary.mtbf === null} onClick={() => saveBlob(new Blob([mtbfCsv(lines, env)], { type: "text/csv;charset=utf-8" }), "mtbf-prediction.csv")}>{t.csv}</button>
+          <button type="button" className={buttonCls} disabled={summary.mtbf === null} onClick={() => setReport(mtbfReport({ title, environment: env, lines }, today(), locale))}>{t.report}</button>
+        </div>
+        <input ref={bomInput} type="file" accept=".csv,.tsv,.txt,.bom,.xlsx,.xlsm,.xls" className="hidden" aria-label={t.importBom} data-bom-file onChange={picked((f) => void openBom(f))} />
+        <input ref={projectInput} type="file" accept=".json,application/json" className="hidden" aria-label={t.openProject} data-project-file onChange={picked((f) => void openProject(f))} />
+        <p className="mt-2 text-xs text-mute">
+          {t.local}{" "}
+          <a href="/samples/mtbf-bom-example.csv" download className="underline underline-offset-4">{t.exampleBom}</a>
+          {" · "}
+          <a href="/samples/mtbf-sample-board.json" download className="underline underline-offset-4">{t.exampleProject}</a>
+        </p>
+        {problem && <p role="alert" className="mt-2 text-sm text-err">{problem}</p>}
+        {notes.map((n) => <p key={n} className="mt-2 break-words text-sm text-body">{n}</p>)}
+      </div>
+
+      {bom && <BomImport key={bom.name} file={bom} lang={locale} onImport={importBom} onCancel={() => setBom(null)} />}
+
+      {report && (
+        <section className="rounded-btn border border-line-strong bg-elevated p-3" aria-label={t.reportHead} data-report>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={buttonCls} onClick={() => frame.current?.contentWindow?.print()}>{t.print}</button>
+            <button type="button" className={buttonCls} onClick={() => saveBlob(new Blob([report], { type: "text/html;charset=utf-8" }), "mtbf-report.html")}>{t.downloadHtml}</button>
+            <button type="button" className={buttonCls} onClick={() => setReport("")}>{t.close}</button>
+          </div>
+          {/* No scripts in the report; the page may only print it. */}
+          <iframe ref={frame} title={t.reportHead} srcDoc={report} sandbox="allow-same-origin allow-modals" className="mt-3 h-[70vh] w-full rounded-btn border border-line-soft bg-white" />
+        </section>
+      )}
+
+      {(rows.length > 10 || filter !== "all") && (
+        <div className="flex flex-wrap gap-2">
+          {chip("all", t.all, rows.length)}
+          {chip("out", t.out, summary.unclassified.lines)}
+          {chip("guessed", t.guessed, lines.filter((l) => l.estimated).length)}
+          {chip("toFix", t.toFix, summary.errors)}
+        </div>
+      )}
+
       <ul className="space-y-3">
-        {rows.map((r, i) => {
-          const res = results[i];
-          const f = mtbf217Family(r.family)!;
-          const id = (s: string) => `mtbf-${r.key}-${s}`;
-          return (
-            <li key={r.key} className="rounded-btn border border-line-soft bg-elevated p-3">
-              <div className="grid grid-cols-[1fr_5rem] gap-3 sm:grid-cols-[8rem_5rem_1fr_auto]">
-                <div>
-                  <label htmlFor={id("ref")} className="font-mono text-xs text-mute">Reference</label>
-                  <input id={id("ref")} value={r.ref} spellCheck={false} className={`${fieldCls} border-line-strong`}
-                    onChange={(e) => edit(r.key, (p) => ({ ...p, ref: e.target.value }))} />
-                </div>
-                <div>
-                  <label htmlFor={id("qty")} className="font-mono text-xs text-mute">Quantity</label>
-                  <input id={id("qty")} value={r.qty} inputMode="numeric" className={`${fieldCls} border-line-strong`}
-                    onChange={(e) => edit(r.key, (p) => ({ ...p, qty: e.target.value }))} />
-                </div>
-                <div className="col-span-2 min-w-0 sm:col-span-1">
-                  <label htmlFor={id("fam")} className="font-mono text-xs text-mute">Part family</label>
-                  <select id={id("fam")} value={r.family} className={`${fieldCls} border-line-strong`}
-                    onChange={(e) => edit(r.key, (p) => newRow(p.key, e.target.value, p.ref, p.qty))}>
-                    {GROUPS.map(([prefix, label]) => (
-                      <optgroup key={prefix} label={label}>
-                        {MTBF217_FAMILIES.filter((x) => x.id.startsWith(prefix)).map((x) => (
-                          <option key={x.id} value={x.id}>{x.name}</option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </div>
-                <button type="button" aria-label={`Remove ${r.ref}`} className={`${buttonCls} col-span-2 self-end sm:col-span-1`}
-                  onClick={() => setRows((p) => p.filter((x) => x.key !== r.key))}>
-                  Remove
-                </button>
-              </div>
-
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-                {f.factors.filter((x) => x.name !== "piE").flatMap((x) => {
-                  const cells = [];
-                  const label = FACTOR_LABEL[x.name] ?? x.name;
-                  if (optionsOf(x).length > 1) {
-                    cells.push(
-                      <div key={`${x.name}-l`} className="min-w-0">
-                        <label htmlFor={id(`${x.name}-l`)} className="font-mono text-xs text-mute">{label} ({x.name})</label>
-                        <select id={id(`${x.name}-l`)} value={r.levels[x.name]} className={`${fieldCls} border-line-strong`}
-                          onChange={(e) => edit(r.key, (p) => ({ ...p, levels: { ...p.levels, [x.name]: e.target.value } }))}>
-                          {optionsOf(x).map((o) => <option key={o}>{o}</option>)}
-                        </select>
-                      </div>,
-                    );
-                  }
-                  if (x.input) {
-                    const invalid = !res.ok && res.error.startsWith(`${x.name} (`);
-                    cells.push(
-                      <div key={`${x.name}-v`} className="flex min-w-0 flex-col justify-end">
-                        <label htmlFor={id(`${x.name}-v`)} className="font-mono text-xs text-mute">
-                          {x.input[0].toUpperCase() + x.input.slice(1)} ({x.name})
-                        </label>
-                        <input id={id(`${x.name}-v`)} value={r.values[x.name]} inputMode="decimal" spellCheck={false} aria-invalid={invalid}
-                          className={`${fieldCls} ${invalid ? "border-err" : "border-line-strong"}`}
-                          onChange={(e) => edit(r.key, (p) => ({ ...p, values: { ...p.values, [x.name]: e.target.value } }))} />
-                      </div>,
-                    );
-                  }
-                  return cells;
-                })}
-              </div>
-
-              {res.ok ? (
-                <div className="mt-3 font-mono text-xs text-mute">
-                  <p>
-                    <span className="text-ink">{fmt(res.total)} FPMH</span>
-                    {bad === 0 && total > 0 && ` · ${((res.total / total) * 100).toFixed(1)}% of total`}
-                    {` · ${fmt(res.fpmh)} each`}
-                  </p>
-                  <p className="mt-1 break-words">
-                    base {f.base} · {res.factors.map((x) => `${x.name} ${fmt(x.value)}`).join(" · ")}
-                  </p>
-                  <p className="mt-1 break-words">{f.source}</p>
-                </div>
-              ) : (
-                <p className="mt-3 text-sm text-err">{res.error}</p>
-              )}
-            </li>
-          );
-        })}
+        {shown.slice(at * PAGE, (at + 1) * PAGE).map(({ row, result }) => (
+          <MtbfLineCard key={row.key} row={row} result={result} total={total} open={open.has(row.key)} lang={locale} onChange={change} onRemove={remove} onOpen={toggle} />
+        ))}
       </ul>
 
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className={buttonCls} onClick={add}>Add part</button>
-        <button type="button" className={`${buttonCls} disabled:opacity-40`} disabled={bad > 0 || mtbf === null} onClick={downloadCsv}>
-          Download CSV
-        </button>
-      </div>
+      {pages > 1 && (
+        <nav className="flex flex-wrap items-center gap-2 text-sm text-mute">
+          <button type="button" className={buttonCls} disabled={at === 0} onClick={() => setPage(at - 1)}>{t.previous}</button>
+          <span>{t.page(at * PAGE + 1, Math.min(shown.length, (at + 1) * PAGE), shown.length)}</span>
+          <button type="button" className={buttonCls} disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>{t.next}</button>
+        </nav>
+      )}
     </div>
   );
 }
