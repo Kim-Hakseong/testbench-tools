@@ -106,7 +106,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["mtbf-calculator", "reliability-block-diagram", "weibull-analysis"]} locale="ko" />
+        <RelatedTools slugs={["mtbf-calculator", "fmeca-worksheet", "reliability-block-diagram"]} locale="ko" />
       </ToolShell>
     </>
   );
