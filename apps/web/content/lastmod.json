@@ -57,6 +57,7 @@
   "bit-field-extractor": "2026-08-21",
   "mtbf-calculator": "2026-12-30",
   "weibull-analysis": "2026-12-30",
+  "reliability-block-diagram": "2026-12-30",
   "mil-1553-command-word": "2026-08-21",
   "mil-1553-status-word": "2026-08-21",
   "mil-1553-mode-codes": "2026-08-24",
