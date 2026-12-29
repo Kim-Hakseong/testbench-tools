@@ -107,7 +107,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["mtbf-calculator", "weibull-analysis", "measurement-accuracy"]} />
+        <RelatedTools slugs={["mtbf-calculator", "weibull-analysis", "derating-check"]} />
       </ToolShell>
     </>
   );

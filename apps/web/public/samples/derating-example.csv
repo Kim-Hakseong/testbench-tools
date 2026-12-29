@@ -1,0 +1,11 @@
+Reference,Qty,Value,Description,MPN,Package,Category,temp,v_rated,v_applied,i_rated,i_applied,p_rated,p_applied,resistance,tj_rated,tj_applied,temp_rated,vnom,t1,t3
+C1,1,100nF,ceramic X7R,,0603,cap-ceramic,,100,12,,,,,,,,,,,
+C2,1,47uF,tantalum,,7343,cap-tantalum-solid,,16,12,,,,,,,,,,,
+C3,1,470uF,aluminium electrolytic,,,aluminium,,25,12,,,,,,,,,,,
+R1,4,10k,chip resistor 1/10W,,0603,resistor,,75,3.3,,,0.1,,10000,,,,,70,155
+R2,1,68R,chip resistor 1/4W,,1206,resistor,,200,3.3,,,0.25,,68,,,,,70,155
+D1,1,1N4148W,switching diode,,SOD-123,diode,,100,12,0.15,0.05,,,,150,70,,,,
+Q1,1,2N7002,MOSFET,,SOT-23,transistor,,60,48,0.3,0.1,0.35,0.05,,150,80,,,,
+U1,1,STM32F103,MCU,,LQFP48,pem-digital,,4,3.3,,,,,,125,75,,3.3,,
+F1,1,2A,cartridge fuse,,,fuse,,125,24,2,1.2,,,,,,,,,
+TP1,2,,test point,,,,,,,,,,,,,,,,,

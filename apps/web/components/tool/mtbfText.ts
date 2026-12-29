@@ -54,6 +54,11 @@ const en = {
   projectError: "The project could not be opened",
   print: "Print or save as PDF", downloadHtml: "Download HTML", close: "Close",
   reportHead: "Report",
+  views: "What to work out from this list",
+  viewRate: "Failure rate and MTBF",
+  viewDerating: "Derating check",
+  deratingNote: "The same list, screened against the derating limits of NASA EEE-INST-002. Ratings and applied values typed here stay in this tab.",
+  deratingPage: "Derating check on its own page",
   labels: {} as Record<string, string>,
   groups: {
     "ic-": "Microcircuits", "mem-": "Memories", "diode-": "Diodes", transistor: "Transistors and thyristors", opto: "Optoelectronics",
@@ -117,6 +122,11 @@ const ko: typeof en = {
   projectError: "프로젝트를 열 수 없습니다",
   print: "인쇄 또는 PDF 저장", downloadHtml: "HTML 내려받기", close: "닫기",
   reportHead: "보고서",
+  views: "이 목록으로 계산할 것",
+  viewRate: "고장률과 MTBF",
+  viewDerating: "디레이팅 점검",
+  deratingNote: "같은 목록을 NASA EEE-INST-002 의 디레이팅 한계와 견줍니다. 여기에 적은 정격과 인가값은 이 탭에만 남습니다.",
+  deratingPage: "디레이팅 점검 전용 페이지",
   labels: {
     Quality: "품질", Contacts: "접점", "Load type": "부하 종류", "Cycling class": "동작 빈도 등급", "Construction and use": "구조와 용도",
     "Programming cycles over life": "수명 중 기록 횟수", "Error correction": "오류 정정", Application: "용도", "Mating cycles": "탈착 횟수",
