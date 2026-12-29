@@ -1,0 +1,607 @@
+{
+ "format": "testbench-mtbf-project",
+ "version": 1,
+ "title": "Sample board: 24 V isolated I/O controller",
+ "environment": "GF Ground Fixed",
+ "lines": [
+  {
+   "ref": "U1",
+   "qty": "1",
+   "mpn": "",
+   "description": "32-bit microcontroller, 64 pins",
+   "value": "",
+   "package": "",
+   "method": "given",
+   "type": "",
+   "quality": "",
+   "family": "",
+   "levels": {},
+   "values": {},
+   "fit": "20",
+   "source": "ASSUMED 20 FIT for this sample. A real report uses the manufacturer's published figure.",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U2",
+   "qty": "1",
+   "mpn": "",
+   "description": "Serial EEPROM, 64 Kbit",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "memory-eeprom",
+   "levels": {
+    "A1": "Up to 100 programming cycles",
+    "C1": "Above 16K to 64K bits",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piECC": "No on-chip ECC",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "B1size": "65536",
+    "B1temp": "55",
+    "C2": "8",
+    "life": "87600",
+    "piL": "2",
+    "piT": "55"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U3",
+   "qty": "1",
+   "mpn": "",
+   "description": "Buck converter controller",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "ic-linear",
+   "levels": {
+    "C1": "101 to 300 transistors",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "C2": "8",
+    "piL": "2",
+    "piT": "80"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U4",
+   "qty": "1",
+   "mpn": "",
+   "description": "3.3 V linear regulator",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "ic-linear",
+   "levels": {
+    "C1": "1 to 100 transistors",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "C2": "5",
+    "piL": "2",
+    "piT": "75"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U5",
+   "qty": "1",
+   "mpn": "",
+   "description": "RS-485 transceiver",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "ic-linear",
+   "levels": {
+    "C1": "101 to 300 transistors",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "C2": "8",
+    "piL": "2",
+    "piT": "60"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U6-U7",
+   "qty": "2",
+   "mpn": "",
+   "description": "Dual operational amplifier",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "ic-linear",
+   "levels": {
+    "C1": "1 to 100 transistors",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "C2": "8",
+    "piL": "2",
+    "piT": "55"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "U8",
+   "qty": "1",
+   "mpn": "",
+   "description": "Octal bus buffer, CMOS",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "ic-mos-digital",
+   "levels": {
+    "C1": "1 to 100 gates",
+    "C2": "Nonhermetic DIP PGA SMT",
+    "piQ": "Other commercial or unknown"
+   },
+   "values": {
+    "C2": "20",
+    "piL": "2",
+    "piT": "50"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "OC1-OC8",
+   "qty": "8",
+   "mpn": "",
+   "description": "Input opto-isolator",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "opto-isolator-phototransistor",
+   "levels": {
+    "piQ": "Plastic"
+   },
+   "values": {
+    "piT": "50"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "Q1-Q8",
+   "qty": "8",
+   "mpn": "",
+   "description": "24 V 0.5 A output MOSFET, 2.5 W",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "transistor-mosfet",
+   "levels": {
+    "piA": "Power FET 2 to 5 W",
+    "piQ": "Plastic"
+   },
+   "values": {
+    "piT": "65"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "D1",
+   "qty": "1",
+   "mpn": "",
+   "description": "Input surge suppressor",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "diode-tvs-varistor",
+   "levels": {
+    "piC": "Metallurgically bonded",
+    "piQ": "Plastic",
+    "piS": "Not applicable to this type"
+   },
+   "values": {
+    "piT": "45"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "D2",
+   "qty": "1",
+   "mpn": "",
+   "description": "Buck converter Schottky diode",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "diode-power-schottky",
+   "levels": {
+    "piC": "Metallurgically bonded",
+    "piQ": "Plastic"
+   },
+   "values": {
+    "piS": "0.6",
+    "piT": "75"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "D3-D10",
+   "qty": "8",
+   "mpn": "",
+   "description": "Output clamp diode",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "diode-switching",
+   "levels": {
+    "piC": "Metallurgically bonded",
+    "piQ": "Plastic"
+   },
+   "values": {
+    "piS": "0.4",
+    "piT": "50"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "LD1-LD18",
+   "qty": "18",
+   "mpn": "",
+   "description": "Status LED",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "opto-led",
+   "levels": {
+    "piQ": "Plastic"
+   },
+   "values": {
+    "piT": "50"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "L1",
+   "qty": "1",
+   "mpn": "",
+   "description": "Buck converter inductor",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "coil-fixed",
+   "levels": {
+    "piQ": "Lower"
+   },
+   "values": {
+    "piT": "70"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "C1-C2",
+   "qty": "2",
+   "mpn": "",
+   "description": "Aluminum electrolytic, 220 uF 50 V",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "capacitor-CE",
+   "levels": {
+    "piQ": "Commercial or unknown"
+   },
+   "values": {
+    "piC": "220",
+    "piT": "45",
+    "piV": "0.5"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "C3-C10",
+   "qty": "8",
+   "mpn": "",
+   "description": "Ceramic chip, 10 uF 25 V",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "capacitor-CDR",
+   "levels": {
+    "piQ": "Commercial or unknown"
+   },
+   "values": {
+    "piC": "10",
+    "piT": "45",
+    "piV": "0.3"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "C11-C50",
+   "qty": "40",
+   "mpn": "",
+   "description": "Ceramic chip, 0.1 uF 50 V",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "capacitor-CDR",
+   "levels": {
+    "piQ": "Commercial or unknown"
+   },
+   "values": {
+    "piC": "0.1",
+    "piT": "45",
+    "piV": "0.1"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "R1-R70",
+   "qty": "70",
+   "mpn": "",
+   "description": "Thick film chip, 0.1 W",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "resistor-RM",
+   "levels": {
+    "piQ": "Commercial or unknown"
+   },
+   "values": {
+    "piP": "0.01",
+    "piS": "0.1",
+    "piT": "48"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "R71",
+   "qty": "1",
+   "mpn": "",
+   "description": "Current sense chip, 0.5 W",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "resistor-RM",
+   "levels": {
+    "piQ": "Commercial or unknown"
+   },
+   "values": {
+    "piP": "0.25",
+    "piS": "0.5",
+    "piT": "65"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "Y1",
+   "qty": "1",
+   "mpn": "",
+   "description": "Crystal, 8 MHz",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "misc-crystal",
+   "levels": {
+    "piQ": "Lower"
+   },
+   "values": {
+    "freq": "8"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "F1",
+   "qty": "1",
+   "mpn": "",
+   "description": "Supply fuse",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "misc-fuse",
+   "levels": {},
+   "values": {},
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "SW1",
+   "qty": "1",
+   "mpn": "",
+   "description": "Address DIP switch",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "switch-dip",
+   "levels": {
+    "piL": "Resistive load",
+    "piQ": "Lower"
+   },
+   "values": {
+    "piL": "0.1"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "J1-J3",
+   "qty": "3",
+   "mpn": "",
+   "description": "Terminal and signal connectors",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "connector-rectangular",
+   "levels": {
+    "piK": "0 to 0.05 matings per 1000 h",
+    "piQ": "Lower"
+   },
+   "values": {
+    "piT": "45"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "PCB (SMT)",
+   "qty": "1",
+   "mpn": "",
+   "description": "Surface mount joints, worst case U1",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "board-smt",
+   "levels": {
+    "CR": "Industrial",
+    "alphaCC": "Plastic",
+    "alphaS": "FR-4 multilayer board",
+    "piLC": "Gull wing"
+   },
+   "values": {
+    "Trise": "5",
+    "d": "300",
+    "h": "8",
+    "years": "10"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  },
+  {
+   "ref": "PCB (PTH)",
+   "qty": "1",
+   "mpn": "",
+   "description": "Four-layer board, connector and capacitor holes",
+   "value": "",
+   "package": "",
+   "method": "stress",
+   "type": "",
+   "quality": "",
+   "family": "board-pth",
+   "levels": {
+    "hand": "Added for each hand soldered hole",
+    "piQ": "Lower"
+   },
+   "values": {
+    "N1": "60",
+    "N2": "4",
+    "piC": "4"
+   },
+   "fit": "",
+   "source": "",
+   "estimated": false,
+   "why": ""
+  }
+ ]
+}

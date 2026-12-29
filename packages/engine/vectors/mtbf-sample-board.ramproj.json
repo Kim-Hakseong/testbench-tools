@@ -1,0 +1,436 @@
+{
+  "format": "ram-project",
+  "version": 1,
+  "title": "Sample board: 24 V isolated I/O controller",
+  "analyst": "TECHSENSE (sample)",
+  "notes": "This board is fictional. It exists only to show what a prediction report contains. Conditions: ground fixed, continuous operation, 40 \u00B0C inside the enclosure, commercial quality parts.",
+  "missionTimeHours": 8760,
+  "rbd": null,
+  "parts": [
+    {
+      "reference": "U1",
+      "description": "32-bit microcontroller, 64 pins",
+      "quantity": 1,
+      "familyId": null,
+      "directFailureRatePerHour": 2E-08,
+      "dataSource": "ASSUMED 20 FIT for this sample. A real report uses the manufacturer\u0027s published figure.",
+      "factorLevels": {},
+      "factorValues": {}
+    },
+    {
+      "reference": "U2",
+      "description": "Serial EEPROM, 64 Kbit",
+      "quantity": 1,
+      "familyId": "memory-eeprom",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "A1": "Up to 100 programming cycles",
+        "C1": "Above 16K to 64K bits",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piECC": "No on-chip ECC",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "B1size": 65536,
+        "B1temp": 55,
+        "C2": 8,
+        "life": 87600,
+        "piL": 2,
+        "piT": 55
+      }
+    },
+    {
+      "reference": "U3",
+      "description": "Buck converter controller",
+      "quantity": 1,
+      "familyId": "ic-linear",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "C1": "101 to 300 transistors",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "C2": 8,
+        "piL": 2,
+        "piT": 80
+      }
+    },
+    {
+      "reference": "U4",
+      "description": "3.3 V linear regulator",
+      "quantity": 1,
+      "familyId": "ic-linear",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "C1": "1 to 100 transistors",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "C2": 5,
+        "piL": 2,
+        "piT": 75
+      }
+    },
+    {
+      "reference": "U5",
+      "description": "RS-485 transceiver",
+      "quantity": 1,
+      "familyId": "ic-linear",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "C1": "101 to 300 transistors",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "C2": 8,
+        "piL": 2,
+        "piT": 60
+      }
+    },
+    {
+      "reference": "U6-U7",
+      "description": "Dual operational amplifier",
+      "quantity": 2,
+      "familyId": "ic-linear",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "C1": "1 to 100 transistors",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "C2": 8,
+        "piL": 2,
+        "piT": 55
+      }
+    },
+    {
+      "reference": "U8",
+      "description": "Octal bus buffer, CMOS",
+      "quantity": 1,
+      "familyId": "ic-mos-digital",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "C1": "1 to 100 gates",
+        "C2": "Nonhermetic DIP PGA SMT",
+        "piE": "GF Ground Fixed",
+        "piQ": "Other commercial or unknown"
+      },
+      "factorValues": {
+        "C2": 20,
+        "piL": 2,
+        "piT": 50
+      }
+    },
+    {
+      "reference": "OC1-OC8",
+      "description": "Input opto-isolator",
+      "quantity": 8,
+      "familyId": "opto-isolator-phototransistor",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic"
+      },
+      "factorValues": {
+        "piT": 50
+      }
+    },
+    {
+      "reference": "Q1-Q8",
+      "description": "24 V 0.5 A output MOSFET, 2.5 W",
+      "quantity": 8,
+      "familyId": "transistor-mosfet",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piA": "Power FET 2 to 5 W",
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic"
+      },
+      "factorValues": {
+        "piT": 65
+      }
+    },
+    {
+      "reference": "D1",
+      "description": "Input surge suppressor",
+      "quantity": 1,
+      "familyId": "diode-tvs-varistor",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piC": "Metallurgically bonded",
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic",
+        "piS": "Not applicable to this type"
+      },
+      "factorValues": {
+        "piT": 45
+      }
+    },
+    {
+      "reference": "D2",
+      "description": "Buck converter Schottky diode",
+      "quantity": 1,
+      "familyId": "diode-power-schottky",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piC": "Metallurgically bonded",
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic"
+      },
+      "factorValues": {
+        "piS": 0.6,
+        "piT": 75
+      }
+    },
+    {
+      "reference": "D3-D10",
+      "description": "Output clamp diode",
+      "quantity": 8,
+      "familyId": "diode-switching",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piC": "Metallurgically bonded",
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic"
+      },
+      "factorValues": {
+        "piS": 0.4,
+        "piT": 50
+      }
+    },
+    {
+      "reference": "LD1-LD18",
+      "description": "Status LED",
+      "quantity": 18,
+      "familyId": "opto-led",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Plastic"
+      },
+      "factorValues": {
+        "piT": 50
+      }
+    },
+    {
+      "reference": "L1",
+      "description": "Buck converter inductor",
+      "quantity": 1,
+      "familyId": "coil-fixed",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Lower"
+      },
+      "factorValues": {
+        "piT": 70
+      }
+    },
+    {
+      "reference": "C1-C2",
+      "description": "Aluminum electrolytic, 220 uF 50 V",
+      "quantity": 2,
+      "familyId": "capacitor-CE",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Commercial or unknown"
+      },
+      "factorValues": {
+        "piC": 220,
+        "piT": 45,
+        "piV": 0.5
+      }
+    },
+    {
+      "reference": "C3-C10",
+      "description": "Ceramic chip, 10 uF 25 V",
+      "quantity": 8,
+      "familyId": "capacitor-CDR",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Commercial or unknown"
+      },
+      "factorValues": {
+        "piC": 10,
+        "piT": 45,
+        "piV": 0.3
+      }
+    },
+    {
+      "reference": "C11-C50",
+      "description": "Ceramic chip, 0.1 uF 50 V",
+      "quantity": 40,
+      "familyId": "capacitor-CDR",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Commercial or unknown"
+      },
+      "factorValues": {
+        "piC": 0.1,
+        "piT": 45,
+        "piV": 0.1
+      }
+    },
+    {
+      "reference": "R1-R70",
+      "description": "Thick film chip, 0.1 W",
+      "quantity": 70,
+      "familyId": "resistor-RM",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Commercial or unknown"
+      },
+      "factorValues": {
+        "piP": 0.01,
+        "piS": 0.1,
+        "piT": 48
+      }
+    },
+    {
+      "reference": "R71",
+      "description": "Current sense chip, 0.5 W",
+      "quantity": 1,
+      "familyId": "resistor-RM",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Commercial or unknown"
+      },
+      "factorValues": {
+        "piP": 0.25,
+        "piS": 0.5,
+        "piT": 65
+      }
+    },
+    {
+      "reference": "Y1",
+      "description": "Crystal, 8 MHz",
+      "quantity": 1,
+      "familyId": "misc-crystal",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piQ": "Lower"
+      },
+      "factorValues": {
+        "freq": 8
+      }
+    },
+    {
+      "reference": "F1",
+      "description": "Supply fuse",
+      "quantity": 1,
+      "familyId": "misc-fuse",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed"
+      },
+      "factorValues": {}
+    },
+    {
+      "reference": "SW1",
+      "description": "Address DIP switch",
+      "quantity": 1,
+      "familyId": "switch-dip",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piL": "Resistive load",
+        "piQ": "Lower"
+      },
+      "factorValues": {
+        "piL": 0.1
+      }
+    },
+    {
+      "reference": "J1-J3",
+      "description": "Terminal and signal connectors",
+      "quantity": 3,
+      "familyId": "connector-rectangular",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "piE": "GF Ground Fixed",
+        "piK": "0 to 0.05 matings per 1000 h",
+        "piQ": "Lower"
+      },
+      "factorValues": {
+        "piT": 45
+      }
+    },
+    {
+      "reference": "PCB (SMT)",
+      "description": "Surface mount joints, worst case U1",
+      "quantity": 1,
+      "familyId": "board-smt",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "CR": "Industrial",
+        "alphaCC": "Plastic",
+        "alphaS": "FR-4 multilayer board",
+        "piE": "GF Ground Fixed",
+        "piLC": "Gull wing"
+      },
+      "factorValues": {
+        "Trise": 5,
+        "d": 300,
+        "h": 8,
+        "years": 10
+      }
+    },
+    {
+      "reference": "PCB (PTH)",
+      "description": "Four-layer board, connector and capacitor holes",
+      "quantity": 1,
+      "familyId": "board-pth",
+      "directFailureRatePerHour": 0,
+      "dataSource": "",
+      "factorLevels": {
+        "hand": "Added for each hand soldered hole",
+        "piE": "GF Ground Fixed",
+        "piQ": "Lower"
+      },
+      "factorValues": {
+        "N1": 60,
+        "N2": 4,
+        "piC": 4
+      }
+    }
+  ],
+  "fmeca": []
+}

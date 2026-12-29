@@ -143,3 +143,6 @@ export function mtbf217Part(part: Mtbf217Part): Mtbf217Result {
   for (const factor of f.factors) if (!summed.has(factor.name)) fpmh *= of(factor.name);
   return { ok: true, fpmh, factors: f.factors.map(({ name }) => ({ name, value: of(name) })) };
 }
+
+/** The 14 environments of the handbook, in the order of its tables. */
+export const MTBF217_ENVIRONMENTS = Object.keys(BY_ID.get("resistor-RL")!.factors.find((f) => f.name === "piE")!.levels!);
