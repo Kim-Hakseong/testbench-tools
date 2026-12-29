@@ -3,14 +3,15 @@ import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
 import { MtbfTool } from "@/components/tool/MtbfTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
+import { toolAlternates } from "@/lib/i18n";
 import { JsonLd, toolJsonLd } from "@/lib/jsonld";
 
-const TITLE = "MTBF Calculator — MIL-HDBK-217F Notice 2 part stress";
+const TITLE = "MTBF Calculator — BOM import, MIL-HDBK-217F Notice 2";
 const DESCRIPTION =
-  "Free online MTBF calculator using the MIL-HDBK-217F Notice 2 part stress method. Build a parts list, see every pi factor and its handbook page, export CSV. Runs in your browser.";
+  "Free MTBF calculator for a whole BOM: import CSV or XLSX, MIL-HDBK-217F Notice 2 parts count and part stress, every factor and page, printable report. Files stay in your browser.";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/tools/mtbf-calculator/" },
+  alternates: toolAlternates("mtbf-calculator", "en"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: { url: "/tools/mtbf-calculator/",
@@ -18,6 +19,22 @@ export const metadata: Metadata = {
 };
 
 const FAQS: FaqItem[] = [
+  {
+    q: "Is my BOM uploaded?",
+    a: "No. The file is read, calculated and turned into a report by your own browser. Nothing from it is sent or stored; the only thing this site counts is that the tool was used.",
+  },
+  {
+    q: "Which BOM files can I import?",
+    a: "CSV, TSV and XLSX, including the usual exports of KiCad, Altium and OrCAD. You check which column holds the reference, quantity, manufacturer part number, description, value and package before the lines are taken. There is no limit on the number of parts below 20,000 lines.",
+  },
+  {
+    q: "How are part types chosen from a BOM?",
+    a: "From the reference designator and the words of the line. The result is marked as estimated until you confirm it. A line whose type cannot be told stays unclassified: it is listed, counted in a warning and left out of the total, never dropped. Memories above 1M bits and FPGAs have no handbook figure and stay unclassified.",
+  },
+  {
+    q: "Parts count or part stress?",
+    a: "Parts count (Appendix A) needs only the part type, quality level and environment; the handbook assumes the temperature and stress. Part stress takes your temperatures and stress ratios and is the better figure when you have them. Each line can be moved from one to the other.",
+  },
   {
     q: "Which revision of the handbook does this use?",
     a: "MIL-HDBK-217F of 2 December 1991 with Notice 1 (10 July 1992) and Notice 2 (28 February 1995). Notice 2 replaced the resistor, capacitor and connector sections, so results differ from tools that stop at revision F.",
@@ -28,7 +45,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "What is not included?",
-    a: "Memories above 1M bits, CMOS above 60,000 gates with features below 0.8 µm (the handbook has no data for newer processes), hybrids, RF and GaAs semiconductors, tubes, motors and panel meters. The total covers only the parts you list, so treat it as a lower bound if something is missing.",
+    a: "Memories above 1M bits, CMOS above 60,000 gates with features below 0.8 µm in the parts count tables, hybrids and tubes. The surface mount board row of Appendix A is left out because its printed values contradict section 16.2; add the board as a part stress line. The total covers only the parts counted, so treat it as a lower bound if something is missing.",
   },
   {
     q: "How do I include the board and its solder joints?",
@@ -37,10 +54,6 @@ const FAQS: FaqItem[] = [
   {
     q: "Is an MTBF of 100,000 hours a promise that a unit lasts 11 years?",
     a: "No. MTBF is the reciprocal of a constant failure rate. With an MTBF of 100,000 hours, about 63% of units would have failed by 100,000 hours of operation. It says nothing about wear-out.",
-  },
-  {
-    q: "Is my parts list uploaded?",
-    a: "No. The calculation and the CSV export both run in your browser, and nothing you type is sent or stored.",
   },
 ];
 
@@ -53,14 +66,31 @@ export default function Page() {
         <AdSlot id="mtbf-calculator-results" />
 
         <AnswerBox>
-          This tool predicts the MTBF of an electronic assembly from its parts
-          list with the MIL-HDBK-217F Notice 2 part stress method. Each part gets
-          a base failure rate multiplied by factors for temperature, stress,
-          quality and environment. The rates are added, and MTBF is one million
-          divided by the total in failures per million hours (FPMH).
+          This tool predicts the MTBF of an electronic assembly from its BOM or
+          parts list with MIL-HDBK-217F Notice 2. Imported lines start with the
+          parts count method, and any line can be worked by part stress. The
+          failure rates are added, and MTBF is one million divided by the total
+          in failures per million hours (FPMH).
         </AnswerBox>
 
-        <Section title="How it works">
+        <Section title="From a BOM to a report">
+          <p>
+            Import the CSV or XLSX your CAD program writes, check the columns,
+            then look through the estimated and unclassified lines. “Make report”
+            gives a printable page with the assumptions, every line with its
+            factors and handbook page, the ten largest contributors and what was
+            left out; your browser’s print dialog saves it as PDF. “Save project”
+            writes one JSON file to your disk that opens here again.
+          </p>
+          <p>
+            Parts count is <code>λ = Σ N · λg · πQ</code>: a generic rate per part
+            type and environment from Appendix A, times a quality factor. A film
+            chip resistor in ground fixed has λg .016 (page A-7); of commercial
+            quality (πQ 10) that is 0.16 FPMH.
+          </p>
+        </Section>
+
+        <Section title="Part stress">
           <p>
             A resistor, for example, uses{" "}
             <code>λp = λb · πT · πP · πS · πQ · πE</code>. Microcircuits add die

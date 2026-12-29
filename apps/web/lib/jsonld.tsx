@@ -1,6 +1,7 @@
 import type { FaqItem } from "@/components/tool/AeoBlocks";
 import { LOCALE_PREFIX, type SiteLocale } from "@/content/i18n";
 import type { NoteMeta } from "@/content/notes";
+import { TOOLS } from "@/content/tools-meta";
 
 const SITE = "https://testbench.tools";
 
@@ -30,7 +31,7 @@ export function siteJsonLd(): object[] {
   ];
 }
 
-/** SoftwareApplication + FAQPage JSON-LD for a tool page (PRD §4). */
+/** SoftwareApplication + FAQPage + BreadcrumbList JSON-LD for a tool page (PRD §4). */
 export function toolJsonLd(opts: {
   name: string;
   description: string;
@@ -45,7 +46,18 @@ export function toolJsonLd(opts: {
   // a scraper's domain as their Google-selected canonical, so every self-reference
   // the page can carry is worth carrying — the <link rel="canonical"> alone was
   // not enough to keep the original attributed to us.
+  const tool = TOOLS.find((t) => t.slug === opts.slug);
+  const crumb = (opts.locale === "ko" ? tool?.koName : opts.locale === "de" ? tool?.deName : opts.locale === "ja" ? tool?.jaName : undefined) ?? opts.name;
   return [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: { en: "Tools", ko: "툴", de: "Tools", ja: "ツール" }[opts.locale ?? "en"], item: `${SITE}${LOCALE_PREFIX[opts.locale ?? "en"]}` },
+        { "@type": "ListItem", position: 2, name: crumb, item: url },
+      ],
+    },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
