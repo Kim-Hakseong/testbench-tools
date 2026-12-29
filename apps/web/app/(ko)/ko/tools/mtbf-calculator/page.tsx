@@ -121,7 +121,7 @@ export default function Page() {
         </Section>
 
         <Faq items={FAQS} />
-        <RelatedTools slugs={["measurement-accuracy", "ntc-thermistor-calculator", "voltage-divider"]} locale="ko" />
+        <RelatedTools slugs={["weibull-analysis", "measurement-accuracy", "voltage-divider"]} locale="ko" />
       </ToolShell>
     </>
   );

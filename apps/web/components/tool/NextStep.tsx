@@ -48,7 +48,7 @@ export function stepHref(id: StepId, locale: Locale): string {
 
 export function NextStep({ slug, locale = "en" }: { slug: string; locale?: Locale }) {
   const tool = TOOLS.find((t) => t.slug === slug);
-  if (!tool || slug === "mtbf-calculator" || slug === "gs1-barcode-decoder" || slug === "winmail-dat-opener" || slug === "odt-ods-viewer" || slug === "pub-viewer" || slug === "gage-rr-calculator" || slug === "hex-file-compare") return null; // Nothing larger of ours reads barcodes, mail, documents, publications or firmware, judges a measurement or predicts MTBF.
+  if (!tool || slug === "mtbf-calculator" || slug === "weibull-analysis" || slug === "gs1-barcode-decoder" || slug === "winmail-dat-opener" || slug === "odt-ods-viewer" || slug === "pub-viewer" || slug === "gage-rr-calculator" || slug === "hex-file-compare") return null; // Nothing larger of ours reads barcodes, mail, documents, publications or firmware, judges a measurement, predicts MTBF or fits life data.
   const id = nextStepFor(slug, tool.category);
   const step: Step = STEPS[id];
   return (
