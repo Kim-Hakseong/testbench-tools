@@ -2,6 +2,7 @@
 // Worker that only adds one to a daily counter and redirects to the Contact form.
 // Operator: TECHSENSE. Shown on selected tool pages only.
 import { CB } from "@/content/custom-build";
+import { MtbfOffers } from "./MtbfOffers";
 
 const SLUGS = {
   en: new Set([
@@ -25,35 +26,28 @@ const SLUGS = {
     "bcd-converter",
     "mtbf-calculator",
   ]),
-  ko: new Set(["adc-calculator", "pt100-calculator"]),
+  ko: new Set(["adc-calculator", "pt100-calculator", "mtbf-calculator"]),
 };
 
 export function CustomBuildCta({ slug, locale }: { slug: string; locale: "en" | "ko" }) {
   if (!SLUGS[locale].has(slug)) return null;
+  // The MTBF calculator lists two priced jobs instead of the general notice.
+  if (slug === "mtbf-calculator") return <MtbfOffers locale={locale} />;
   const t = CB[locale];
-  // The MTBF calculator offers a written report instead of a custom tool (English page only).
-  const report = slug === "mtbf-calculator" ? CB.en.report : null;
   return (
     <aside className="mt-4 rounded-card border border-line-soft bg-surface p-4" data-custom-build-cta={slug}>
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">{report?.heading ?? t.heading}</div>
-      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-body">{report?.core ?? t.core}</p>
+      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">{t.heading}</div>
+      <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-body">{t.core}</p>
       <p className="mt-2 max-w-2xl text-[13px] leading-snug text-mute">
-        {report?.note ?? `${t.notOffered} ${t.delivery}`} {t.operator}
+        {t.notOffered} {t.delivery} {t.operator}
       </p>
-      {report && (
-        <p className="mt-2 text-[14px]">
-          <a href={report.sampleHref} className="text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
-            {report.sample}
-          </a>
-        </p>
-      )}
       <p className="mt-2 text-[14px]">
         <a
           href={`/hire/go?src=${slug}&lang=${locale}`}
           rel="nofollow noopener"
           className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
         >
-          {report?.link ?? t.toolLink}
+          {t.toolLink}
         </a>
       </p>
     </aside>

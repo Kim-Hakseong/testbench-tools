@@ -55,6 +55,10 @@ const FAQS: FaqItem[] = [
     q: "Is an MTBF of 100,000 hours a promise that a unit lasts 11 years?",
     a: "No. MTBF is the reciprocal of a constant failure rate. With an MTBF of 100,000 hours, about 63% of units would have failed by 100,000 hours of operation. It says nothing about wear-out.",
   },
+  {
+    q: "Can you prepare the report for me?",
+    a: "Yes, as a paid job from US$149: a MIL-HDBK-217F Notice 2 prediction from your parts list, delivered as PDF with the project file. It is an engineering estimate, not a certification. The calculator itself stays free.",
+  },
 ];
 
 export default function Page() {
