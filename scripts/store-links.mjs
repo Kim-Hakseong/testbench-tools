@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // store-links.mjs: puts the App Store links of content/store-links.json into the static app pages
-// (public/apps/rowhatch, barhatch, hikaecho). Runs after `next build`, on the export in out/, so the
+// (public/apps/rowhatch, barhatch, hikaecho, dokhae). Runs after `next build`, on the export in out/, so the
 // link of an app has one place in the whole site.
 //
 // In a page:  <!--STORE:rowhatch-->text before the launch<!--LIVE text with <a href="{url}"> --><!--/STORE-->

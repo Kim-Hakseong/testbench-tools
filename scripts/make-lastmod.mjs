@@ -73,6 +73,7 @@ const extras = {
   "__msg-eml": "apps/web/content/msg-eml-page.ts",
   "__rowhatch": "apps/web/public/apps/rowhatch",
   "__barhatch": "apps/web/public/apps/barhatch",
+  "__dokhae": "apps/web/public/apps/dokhae",
 };
 for (const [key, path] of Object.entries(extras)) {
   if (!existsSync(path)) continue;

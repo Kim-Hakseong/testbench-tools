@@ -82,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // The Mac apps' own pages, from the day the apps are on sale.
-  for (const app of ["rowhatch", "barhatch"] as const) {
+  for (const app of ["rowhatch", "barhatch", "dokhae"] as const) {
     if (store[app]) urls.push({ url: `${SITE}/apps/${app}/`, priority: 0.6, lastModified: when(`__${app}`) });
   }
 
