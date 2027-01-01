@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, DataWell, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { BatchInterest } from "@/components/tool/BatchInterest";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { TdmsToCsvTool } from "@/components/tool/TdmsToCsvTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -66,6 +67,7 @@ export default function Page() {
       />
       <ToolShell slug="tdms-to-csv">
         <TdmsToCsvTool />
+        <BatchInterest slug="tdms-to-csv" />
         <AdSlot id="tdms-to-csv-results" />
 
         <AnswerBox>
