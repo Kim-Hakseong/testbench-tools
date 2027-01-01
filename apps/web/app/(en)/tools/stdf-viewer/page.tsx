@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { AnswerBox, ExampleShot, Faq, ParamsTable, Section, type FaqItem } from "@/components/tool/AeoBlocks";
+import { BatchInterest } from "@/components/tool/BatchInterest";
 import { CodeSnippet } from "@/components/tool/CodeSnippet";
 import { StdfViewerTool } from "@/components/tool/StdfViewerTool";
 import { RelatedTools, ToolShell } from "@/components/tool/ToolShell";
@@ -56,6 +57,7 @@ export default function Page() {
       <JsonLd data={toolJsonLd({ name: "STDF Viewer & CSV Converter", description: metadata.description!, slug: "stdf-viewer", faqs: FAQS })} />
       <ToolShell slug="stdf-viewer">
         <StdfViewerTool />
+        <BatchInterest slug="stdf-viewer" />
         <AdSlot id="stdf-viewer-results" />
 
         <AnswerBox>
