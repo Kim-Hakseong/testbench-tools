@@ -1,0 +1,454 @@
+{
+  "format": 1,
+  "id": "p010-hearing",
+  "passage": {
+    "id": "p010-hearing",
+    "title": "소리가 들리기까지",
+    "meta": {
+      "grade": "중1",
+      "curriculum": "2022",
+      "domain": "과학",
+      "structure_type": "chain",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-02"
+      ],
+      "facts": [
+        {
+          "claim": "소리는 귓바퀴 등 바깥귀를 거쳐 귓구멍을 지나 고막에 닿는다",
+          "source_url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "고막이 떨리면 가운데귀의 작은 뼈 세 개(망치뼈·모루뼈·등자뼈)가 떨림을 키워 달팽이관으로 보낸다",
+          "source_url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "달팽이관은 액체가 찬 달팽이 모양 기관이며 떨림이 액체에 물결을 일으킨다",
+          "source_url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "털세포가 물결에 움직여 전기 신호를 만들고 청각 신경이 뇌로 보낸다",
+          "source_url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "달팽이관의 위치에 따라 털세포가 잘 느끼는 소리의 높낮이가 다르다",
+          "source_url": "https://www.nidcd.nih.gov/health/how-do-we-hear",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "큰 소음으로 다친 털세포는 사람에게서는 다시 자라지 않는다",
+          "source_url": "https://www.nidcd.nih.gov/health/noise-induced-hearing-loss",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "친구가 부르는 소리를 듣는 일은 아주 쉬워 보인다. 그러나 귀 안에서는 여러 단계가 차례로 일어난다. 공기의 떨림인 소리가 전기 신호로 바뀌어 뇌에 전해져야 비로소 우리는 그 소리를 알아듣는다.",
+        "cloze": [
+          "소리는 {{전기 신호}}로 바뀌어 {{뇌}}에 전해져야 알아들을 수 있다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "전기 신호",
+              "전기신호"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "뇌"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "소리"
+            ]
+          },
+          {
+            "any": [
+              "단계",
+              "차례",
+              "바뀌"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "먼저, 귓바퀴가 모은 소리는 귓구멍을 지나 고막에 닿는다. 고막은 귓구멍 끝에 있는 얇은 막이다. 소리가 닿으면 고막은 마치 북의 가죽처럼 떨린다.",
+        "cloze": [
+          "귓바퀴가 모은 소리가 귓구멍을 지나 {{고막}}에 닿으면 얇은 막이 {{떨린다}}."
+        ],
+        "keys": [
+          {
+            "any": [
+              "고막"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "떨"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "귓바퀴"
+            ]
+          },
+          {
+            "any": [
+              "귓구멍"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "다음으로, 고막의 떨림은 가운데귀의 작은 뼈 세 개로 전해진다. 망치뼈, 모루뼈, 등자뼈라고 불리는 이 뼈들은 떨림을 더 크게 만들어 속귀로 보낸다. 아주 작은 뼈들이 확성기 같은 일을 하는 셈이다.",
+        "cloze": [
+          "가운데귀의 세 {{뼈}}가 떨림을 {{크게}} 만들어 속귀로 보낸다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "뼈"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "크게",
+              "키우",
+              "키워",
+              "커"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "떨림"
+            ]
+          },
+          {
+            "any": [
+              "속귀"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "그다음, 떨림은 달팽이처럼 말린 달팽이관에 이른다. 달팽이관 안에는 액체가 차 있어서 떨림이 물결처럼 퍼진다. 이 물결을 따라 털세포가 움직이면 전기 신호가 만들어진다. 털세포는 자리에 따라 잘 느끼는 소리의 높낮이가 다르다.",
+        "cloze": [
+          "{{달팽이관}}의 액체가 출렁이면 {{털세포}}가 움직여 전기 신호를 만든다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "달팽이관"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "털세포"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "전기"
+            ]
+          },
+          {
+            "any": [
+              "액체",
+              "물결",
+              "출렁"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "마지막으로, 청각 신경이 이 신호를 뇌로 나른다. 뇌가 신호를 풀이해야 누구의 목소리인지, 무슨 뜻인지 알 수 있다. 큰 소리에 시달려 다친 털세포는 다시 자라지 않으므로 귀를 아껴야 한다.",
+        "cloze": [
+          "{{청각 신경}}이 신호를 뇌로 나르고, 뇌가 그 뜻을 {{풀이}}한다.",
+          "다친 털세포는 다시 자라지 않으므로 귀를 {{아껴야}} 한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "청각 신경",
+              "청각신경",
+              "신경"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "뇌"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "풀이",
+              "해석",
+              "알"
+            ]
+          },
+          {
+            "any": [
+              "털세포"
+            ]
+          },
+          {
+            "any": [
+              "귀",
+              "아껴"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "그러나",
+        "type": "turn"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "전기 신호",
+        "type": "concept"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "귀 안에서는 여러 단계가 차례로 일어난다",
+        "type": "key",
+        "note": "중심 생각"
+      },
+      {
+        "id": "m04",
+        "p": "p2",
+        "anchor": "먼저",
+        "type": "enum"
+      },
+      {
+        "id": "m05",
+        "p": "p2",
+        "anchor": "고막",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "귓구멍 끝에 있는 얇은 막",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m07",
+        "p": "p3",
+        "anchor": "다음으로",
+        "type": "enum"
+      },
+      {
+        "id": "m08",
+        "p": "p3",
+        "anchor": "작은 뼈 세 개",
+        "type": "concept"
+      },
+      {
+        "id": "m09",
+        "p": "p3",
+        "anchor": "떨림을 더 크게 만들어 속귀로 보낸다",
+        "type": "key"
+      },
+      {
+        "id": "m10",
+        "p": "p4",
+        "anchor": "그다음",
+        "type": "enum"
+      },
+      {
+        "id": "m11",
+        "p": "p4",
+        "anchor": "달팽이관",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m12",
+        "p": "p4",
+        "anchor": "있어서",
+        "type": "cause"
+      },
+      {
+        "id": "m13",
+        "p": "p4",
+        "anchor": "털세포가 움직이면 전기 신호가 만들어진다",
+        "type": "key"
+      },
+      {
+        "id": "m14",
+        "p": "p5",
+        "anchor": "마지막으로",
+        "type": "enum"
+      },
+      {
+        "id": "m15",
+        "p": "p5",
+        "anchor": "청각 신경이 이 신호를 뇌로 나른다",
+        "type": "key"
+      },
+      {
+        "id": "m16",
+        "p": "p5",
+        "anchor": "않으므로",
+        "type": "cause"
+      }
+    ],
+    "structure": {
+      "type": "chain",
+      "title": "소리가 뇌에 이르는 길",
+      "steps": [
+        {
+          "cell": {
+            "text": "귓바퀴가 모은 소리가 고막에 닿음",
+            "evidence": {
+              "p": "p2",
+              "anchor": "고막에 닿는다"
+            }
+          },
+          "link": "그러면"
+        },
+        {
+          "cell": {
+            "text": "고막이 떨림",
+            "blank": true,
+            "evidence": {
+              "p": "p2",
+              "anchor": "고막은 마치 북의 가죽처럼 떨린다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "고막"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "떨",
+                  "진동"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "다음"
+        },
+        {
+          "cell": {
+            "text": "세 개의 작은 뼈가 떨림을 키움",
+            "blank": true,
+            "evidence": {
+              "p": "p3",
+              "anchor": "떨림을 더 크게 만들어"
+            },
+            "keys": [
+              {
+                "any": [
+                  "뼈"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "키",
+                  "크게",
+                  "커",
+                  "증폭"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "그다음"
+        },
+        {
+          "cell": {
+            "text": "달팽이관의 액체에 물결이 일어남",
+            "evidence": {
+              "p": "p4",
+              "anchor": "떨림이 물결처럼 퍼진다"
+            }
+          },
+          "link": "그러면"
+        },
+        {
+          "cell": {
+            "text": "털세포가 전기 신호를 만듦",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "전기 신호가 만들어진다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "털세포"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "전기",
+                  "신호"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "마지막"
+        },
+        {
+          "cell": {
+            "text": "청각 신경이 신호를 뇌로 나름",
+            "evidence": {
+              "p": "p5",
+              "anchor": "청각 신경이 이 신호를 뇌로 나른다"
+            }
+          }
+        }
+      ],
+      "conclusion": {
+        "text": "귀와 뇌가 함께해야 알아듣는다",
+        "evidence": {
+          "p": "p5",
+          "anchor": "뇌가 신호를 풀이해야"
+        }
+      }
+    }
+  }
+}

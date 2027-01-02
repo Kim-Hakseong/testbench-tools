@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>feed.testbench.tools — passage feed</title><meta name="description" content="Public static JSON feed of reading passages for the 구조화 독해 app."><meta name="robots" content="noindex"><link rel="icon" href="https://testbench.tools/apps/dokhae/icon.png"><style>body{font:16px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;color:#1c2426;background:#fbfcfc}main{max-width:720px;margin:0 auto;padding:40px 20px 72px}h1{font-size:1.6rem;line-height:1.25;margin:18px 0 8px}h2{font-size:1.1rem;margin:2rem 0 .5rem}a{color:#146b7a}code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}pre{background:#f1f5f5;padding:12px 14px;overflow:auto;border-radius:8px}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #d5dee0;color:#5b6a6d;font-size:.9rem}@media(prefers-color-scheme:dark){body{color:#e6eced;background:#12191b}a{color:#6cc4d3}pre{background:#1b2426}footer{color:#a3b3b6;border-color:#2c393c}}</style></head><body><main>
+<h1>Passage feed</h1>
+<p>Public static JSON for the reading app <b>구조화 독해</b> (<code>com.techsense.dokhae</code>). There is nothing interactive here.</p>
+<h2>The two documents</h2>
+<pre>GET /dokhae/v1/index.json
+GET /dokhae/v1/passages/&lt;id&gt;-&lt;first 12 of hash&gt;.json</pre>
+<p><a href="/dokhae/v1/index.json">index.json</a> lists a format version and, for every passage, its <code>id</code>, <code>title</code>, the SHA-256 <code>hash</code> of the passage file, its size in <code>bytes</code>, and the <code>file</code> to fetch. A passage file is named after its own hash, so its contents never change under the same URL.</p>
+<h2>How the app uses it</h2>
+<p>The app ships every passage in its bundle and works with no network. At most once a day it fetches <code>index.json</code> over plain HTTPS, then fetches only the passages whose hash it does not already have. Each downloaded file is checked against its hash and against the app's passage schema before anything is shown; anything that fails is discarded and the app keeps what it already had.</p>
+<h2>What this server knows</h2>
+<p>Nothing that identifies a reader. The requests carry no cookies, no query parameters and no identifiers, and this Worker has no analytics, no logging and no storage bindings at all. Nothing a learner writes in the app is ever sent anywhere.</p>
+<footer>© TECHSENSE · <a href="https://testbench.tools/apps/dokhae/">구조화 독해</a> · <a href="https://testbench.tools/apps/dokhae/privacy/">privacy</a></footer>
+</main></body></html>

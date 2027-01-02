@@ -1,0 +1,596 @@
+{
+  "format": 1,
+  "id": "p011-democracy",
+  "passage": {
+    "id": "p011-democracy",
+    "title": "직접 정하기, 대표 뽑기",
+    "meta": {
+      "grade": "중2",
+      "curriculum": "2022",
+      "domain": "사회",
+      "structure_type": "compare",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-02"
+      ],
+      "facts": [
+        {
+          "claim": "직접 민주 정치는 시민이 대표 없이 정책을 직접 결정하고, 대의(간접) 민주 정치는 뽑힌 대표가 결정한다",
+          "source_url": "https://openstax.org/books/american-government-3e/pages/1-1-what-is-government",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "고대 아테네의 민회는 전쟁 결정과 법 제정 같은 일을 했다",
+          "source_url": "https://openstax.org/books/world-history-volume-1/pages/6-2-ancient-greece",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "아테네에서 정치 참여는 자유인 성인 남성 시민에게만 열려 있었고 여성·노예·거류 외국인은 빠졌다",
+          "source_url": "https://openstax.org/books/world-history-volume-1/pages/6-2-ancient-greece",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "시민이 직접 모여 결정하는 방식은 좁은 지역을 넘기 어렵다(『연방주의자 논집』 14호의 논지)",
+          "source_url": "https://avalon.law.yale.edu/18th_century/fed14.asp",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "오늘날 가장 흔한 민주 정치의 형태는 대의 민주 정치이다",
+          "source_url": "https://web-archive-2017.ait.org.tw/zhtw/DOCS/whatsdem/whatdm2.htm",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "뽑힌 대표는 선거 전 약속을 지킬 의무가 없고 자기 이익을 앞세울 수 있다는 한계가 지적된다",
+          "source_url": "https://www.europarl.europa.eu/RegData/etudes/STUD/2026/789520/IUST_STU(2026)789520_EN.pdf",
+          "source_url2": "https://avalon.law.yale.edu/18th_century/fed10.asp",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "스위스는 대의 정치에 국민 투표·국민 발안 같은 직접 민주 제도를 강하게 결합한 나라이다",
+          "source_url": "https://www.aboutswitzerland.eda.admin.ch/dam/en/sd-web/aSoNQ2PuBm0P/Moderne_Direkte_Democratie_EN.pdf",
+          "source_url2": "https://www.aboutswitzerland.eda.admin.ch/en/direct-democracy",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "학급에서 체험 학습 갈 곳을 고를 때, 모두가 손을 들어 정할 수도 있고 대표 몇 명에게 맡길 수도 있다. 나라의 일을 정하는 방식에도 이와 비슷한 두 갈래가 있다. 시민이 정책을 스스로 결정하는 직접 민주 정치와, 시민이 뽑은 대표가 대신 결정하는 간접 민주 정치이다.",
+        "cloze": [
+          "{{직접 민주 정치}}는 시민이 스스로, {{간접 민주 정치}}는 대표가 결정한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "직접"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "간접",
+              "대표"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "결정"
+            ]
+          },
+          {
+            "any": [
+              "시민"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "직접 민주",
+              "직접 방식"
+            ],
+            "is": [
+              "스스로"
+            ]
+          },
+          {
+            "of": [
+              "간접 민주",
+              "간접 방식"
+            ],
+            "is": [
+              "대표",
+              "대신"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "직접 민주 정치의 대표적인 모습은 고대 아테네에서 찾을 수 있다. 시민들은 민회에 모여 전쟁이나 법 같은 중요한 문제를 토론하고 표결하였다. 다만 정치에 참여할 수 있는 사람은 성인 남자 시민뿐이어서 여성, 노예, 외국인은 빠져 있었다.",
+        "cloze": [
+          "아테네에서는 시민이 {{민회}}에 모여 결정했지만, 참여는 {{성인 남자}} 시민만 할 수 있었다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "민회"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "성인 남자",
+              "남자",
+              "남성"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "아테네"
+            ]
+          },
+          {
+            "any": [
+              "빠",
+              "제한",
+              "만"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "이 방식은 시민의 뜻이 결정에 곧바로 담긴다는 점이 좋다. 하지만 인구가 수천만 명에 이르는 나라에서는 모두가 한자리에 모여 모든 일을 토론하기가 사실상 불가능하다.",
+        "cloze": [
+          "직접 방식은 시민의 {{뜻}}이 곧바로 담기지만, 큰 나라에서는 모두 모이기 {{불가능}}하다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "뜻",
+              "의견"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "불가능",
+              "어렵",
+              "힘들"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "모이",
+              "모여"
+            ]
+          },
+          {
+            "any": [
+              "한자리",
+              "모두"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "직접 민주",
+              "직접 방식"
+            ],
+            "is": [
+              "곧바로",
+              "불가능",
+              "모이"
+            ]
+          },
+          {
+            "of": [
+              "간접 민주",
+              "간접 방식"
+            ],
+            "is": [
+              "대표",
+              "선거",
+              "뽑"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "그래서 오늘날 대부분의 민주 국가는 간접 민주 정치를 바탕으로 한다. 국민이 선거로 대표를 뽑으면, 대표는 정해진 임기 동안 법을 만들고 나라 살림을 살핀다. 바쁜 국민을 대신해 문제를 깊이 살필 수 있다는 것이 장점이다. 그러나 대표가 국민의 뜻과 다르게 결정할 수도 있다는 한계가 있다.",
+        "cloze": [
+          "간접 방식은 {{선거}}로 뽑은 대표가 결정한다.",
+          "대표가 국민의 뜻과 {{다르게}} 결정할 수 있다는 한계가 있다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "대표"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "선거",
+              "뽑"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "다르게",
+              "어긋",
+              "한계"
+            ]
+          },
+          {
+            "any": [
+              "뜻"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "간접 민주",
+              "간접 방식"
+            ],
+            "is": [
+              "대표",
+              "선거",
+              "뽑"
+            ]
+          },
+          {
+            "of": [
+              "직접 민주",
+              "직접 방식"
+            ],
+            "is": [
+              "곧바로",
+              "모두 모"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "따라서 두 방식은 서로의 약점을 채우도록 함께 쓰이기도 한다. 예를 들어 스위스에서는 대표들이 의회에서 법을 만들면서도, 헌법을 고치는 일이나 일정한 수의 시민이 요청한 법률 등은 국민 투표로 시민이 직접 결정한다.",
+        "cloze": [
+          "두 방식은 함께 쓰이기도 하며, 스위스는 {{국민 투표}}를 활용한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "함께",
+              "같이",
+              "섞",
+              "결합"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "국민 투표",
+              "국민투표"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "스위스"
+            ]
+          },
+          {
+            "any": [
+              "두 방식",
+              "직접",
+              "간접"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "학급에서 체험 학습 갈 곳을 고를 때",
+        "type": "example"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "직접 민주 정치",
+        "type": "pairA"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "간접 민주 정치",
+        "type": "pairB"
+      },
+      {
+        "id": "m04",
+        "p": "p1",
+        "anchor": "시민이 정책을 스스로 결정하는",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m05",
+        "p": "p1",
+        "anchor": "시민이 뽑은 대표가 대신 결정하는",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "민회",
+        "type": "concept"
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "전쟁이나 법 같은",
+        "type": "example"
+      },
+      {
+        "id": "m08",
+        "p": "p2",
+        "anchor": "다만",
+        "type": "turn"
+      },
+      {
+        "id": "m09",
+        "p": "p2",
+        "anchor": "성인 남자 시민뿐이어서",
+        "type": "key"
+      },
+      {
+        "id": "m10",
+        "p": "p2",
+        "anchor": "이어서",
+        "type": "cause"
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "하지만",
+        "type": "turn"
+      },
+      {
+        "id": "m12",
+        "p": "p3",
+        "anchor": "시민의 뜻이 결정에 곧바로 담긴다",
+        "type": "key",
+        "note": "장점"
+      },
+      {
+        "id": "m13",
+        "p": "p3",
+        "anchor": "모든 일을 토론하기가 사실상 불가능하다",
+        "type": "key",
+        "note": "한계"
+      },
+      {
+        "id": "m14",
+        "p": "p4",
+        "anchor": "그래서",
+        "type": "cause"
+      },
+      {
+        "id": "m15",
+        "p": "p4",
+        "anchor": "간접 민주 정치",
+        "type": "pairB"
+      },
+      {
+        "id": "m16",
+        "p": "p4",
+        "anchor": "선거",
+        "type": "concept"
+      },
+      {
+        "id": "m17",
+        "p": "p4",
+        "anchor": "그러나",
+        "type": "turn"
+      },
+      {
+        "id": "m18",
+        "p": "p4",
+        "anchor": "국민의 뜻과 다르게 결정할 수도 있다",
+        "type": "key",
+        "note": "한계"
+      },
+      {
+        "id": "m19",
+        "p": "p5",
+        "anchor": "따라서",
+        "type": "cause"
+      },
+      {
+        "id": "m20",
+        "p": "p5",
+        "anchor": "서로의 약점을 채우도록 함께 쓰이기도 한다",
+        "type": "key"
+      },
+      {
+        "id": "m21",
+        "p": "p5",
+        "anchor": "예를 들어 스위스에서는",
+        "type": "example"
+      }
+    ],
+    "structure": {
+      "type": "compare",
+      "title": "두 가지 민주 정치",
+      "columns": {
+        "a": "직접 민주 정치",
+        "b": "간접 민주 정치"
+      },
+      "rows": [
+        {
+          "label": "결정하는 이",
+          "a": {
+            "text": "시민이 스스로",
+            "evidence": {
+              "p": "p1",
+              "anchor": "시민이 정책을 스스로 결정하는"
+            }
+          },
+          "b": {
+            "text": "시민이 뽑은 대표",
+            "blank": true,
+            "evidence": {
+              "p": "p1",
+              "anchor": "시민이 뽑은 대표"
+            },
+            "keys": [
+              {
+                "any": [
+                  "대표"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "뽑",
+                  "선거",
+                  "시민"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "모습",
+          "a": {
+            "text": "민회에 모여 토론하고 표결함",
+            "blank": true,
+            "evidence": {
+              "p": "p2",
+              "anchor": "민회에 모여"
+            },
+            "keys": [
+              {
+                "any": [
+                  "민회",
+                  "한자리",
+                  "모여"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "토론",
+                  "표결",
+                  "투표"
+                ]
+              }
+            ]
+          },
+          "b": {
+            "text": "대표가 임기 동안 법을 만듦",
+            "evidence": {
+              "p": "p4",
+              "anchor": "법을 만들고"
+            }
+          }
+        },
+        {
+          "label": "장점",
+          "a": {
+            "text": "시민의 뜻이 곧바로 담김",
+            "blank": true,
+            "evidence": {
+              "p": "p3",
+              "anchor": "곧바로 담긴다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "뜻",
+                  "의견"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "곧바로",
+                  "바로",
+                  "직접",
+                  "그대로"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "b": {
+            "text": "국민 대신 문제를 깊이 살핌",
+            "evidence": {
+              "p": "p4",
+              "anchor": "문제를 깊이 살필 수"
+            }
+          }
+        },
+        {
+          "label": "한계",
+          "a": {
+            "text": "큰 나라는 모두 모이기 어려움",
+            "evidence": {
+              "p": "p3",
+              "anchor": "사실상 불가능하다"
+            }
+          },
+          "b": {
+            "text": "대표가 국민 뜻과 다를 수 있음",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "국민의 뜻과 다르게"
+            },
+            "keys": [
+              {
+                "any": [
+                  "뜻",
+                  "의견"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "다를",
+                  "다르",
+                  "어긋",
+                  "어길"
+                ],
+                "must": true
+              }
+            ]
+          }
+        }
+      ],
+      "conclusion": {
+        "text": "서로의 약점을 채워 함께 쓰기도 함",
+        "evidence": {
+          "p": "p5",
+          "anchor": "함께 쓰이기도 한다"
+        }
+      }
+    }
+  }
+}

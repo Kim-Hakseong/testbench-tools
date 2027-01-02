@@ -1,0 +1,540 @@
+{
+  "format": 1,
+  "id": "p014-tactile-paving",
+  "passage": {
+    "id": "p014-tactile-paving",
+    "title": "점자블록은 비워 두어야 한다",
+    "meta": {
+      "grade": "중3",
+      "curriculum": "2022",
+      "domain": "사회",
+      "structure_type": "argue",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-03"
+      ],
+      "facts": [
+        {
+          "claim": "점자블록은 1965년 일본에서 미야케 세이이치가 처음 개발했다",
+          "source_url": "https://www.city.okayama.jp/shisei/cmsfiles/contents/0000069/69664/20250311_tenjinohi.pdf",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "점자블록에는 둥근 점이 있는 경고용(점형)과 긴 막대 모양의 방향 안내용(선형)이 있다",
+          "source_url": "https://accessible.canada.ca/standards-and-technical-guides/standards-and-technical-guides-database/can-asc-24-wayfinding-and-signage/9-definitions-symbols-and-abbreviations",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "점자블록은 흰지팡이나 발바닥으로 느껴 위험과 방향을 알아차리게 한다",
+          "source_url": "https://accessible.canada.ca/standards-and-technical-guides/standards-and-technical-guides-database/can-asc-24-wayfinding-and-signage/9-definitions-symbols-and-abbreviations",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "시각 장애인은 흰지팡이로 주변의 장애물과 길잡이를 살핀다",
+          "source_url": "https://www.tsbvi.edu/tx-senseabilities/issues/tx-senseabilities-fall-2023-issue/white-cane",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "교통약자는 모든 교통수단, 여객 시설, 도로를 차별 없이 안전하고 편리하게 이용하여 이동할 권리를 가진다(교통약자의 이동편의 증진법 제3조)",
+          "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2860/1-1-1-2/parsed/content.view.html",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "길을 걷다 보면 노란 점자블록 위에 자전거나 광고판이 놓인 모습을 볼 수 있다. 잠깐이니 괜찮다고 여기기 쉽다. 그러나 점자블록 위에는 잠깐이라도 물건을 두어서는 안 된다. 이 블록은 시각 장애인에게 길을 알려 주는 길잡이이기 때문이다.",
+        "cloze": [
+          "점자블록 위에는 {{잠깐}}이라도 물건을 두어서는 안 된다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "점자블록"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "물건",
+              "자전거"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "두어서는 안",
+              "두면 안",
+              "놓으면 안",
+              "놓아서는 안",
+              "금지"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "잠깐"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "점자블록은 1965년 일본에서 처음 개발되었다. 모양은 크게 두 가지이다. 긴 막대 모양이 도드라진 선형 블록은 나아갈 방향을 알려 주고, 둥근 점이 도드라진 점형 블록은 조심하라고 경고한다. 시각 장애인은 흰지팡이나 발바닥의 감촉으로 이 모양을 읽는다.",
+        "cloze": [
+          "선형 블록은 {{방향}}을 알려 주고, 점형 블록은 {{경고}}한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "선형",
+              "막대"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "점형",
+              "둥근 점",
+              "점 모양"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "방향"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "경고",
+              "조심"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "지팡이",
+              "발바닥"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "선형",
+              "막대"
+            ],
+            "is": [
+              "방향",
+              "나아갈"
+            ]
+          },
+          {
+            "of": [
+              "점형",
+              "둥근 점",
+              "점 모양"
+            ],
+            "is": [
+              "경고",
+              "조심",
+              "주의"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "점자블록을 비워 두어야 하는 첫째 까닭은, 블록이 막히면 길 안내가 끊긴다는 것이다. 선을 따라 걷던 사람은 갑자기 나타난 자전거에 부딪히거나 갈 방향을 잃을 수 있다. 둘째 까닭은 누구에게나 안전하게 이동할 권리가 있다는 것이다. 우리나라 법도 교통약자가 차별 없이 안전하고 편리하게 이동할 권리를 분명히 밝히고 있다.",
+        "cloze": [
+          "근거 1: 블록이 막히면 {{길 안내}}가 끊긴다.",
+          "근거 2: 누구에게나 {{안전}}하게 {{이동할 권리}}가 있다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "안내",
+              "길"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "권리"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "끊",
+              "부딪",
+              "잃"
+            ]
+          },
+          {
+            "any": [
+              "안전"
+            ]
+          },
+          {
+            "any": [
+              "이동"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "물론 “몇 분만 세워 두는데 무슨 문제냐”고 말할 수 있다. 그러나 그 몇 분 사이에 시각 장애인이 그 앞을 지나갈지는 아무도 모른다. 세워 둔 사람에게는 짧은 시간이어도, 지나는 사람에게는 피하기 어려운 장애물이 된다.",
+        "cloze": [
+          "반론: 몇 분만 두면 괜찮다. 재반론: 지나는 사람에게는 피하기 어려운 {{장애물}}이 된다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "지나는",
+              "지나갈"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "장애물",
+              "걸림돌"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "몇 분",
+              "잠깐",
+              "짧"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "“주변 사람이 도와주면 되지 않느냐”는 말도 있다. 도움은 고마운 일이다. 하지만 늘 곁에 누군가 있는 것은 아니며, 남의 도움 없이 혼자 다닐 수 있어야 진정으로 자유롭게 이동한다고 할 수 있다. 따라서 점자블록은 장식이 아니라 누군가의 길이다. 그 길을 비워 두는 작은 습관이 모두가 걷기 좋은 거리를 만든다.",
+        "cloze": [
+          "도움을 받으면 된다는 반론이 있지만, 남의 도움 없이 {{혼자}} 다닐 수 있어야 한다.",
+          "점자블록은 {{누군가의 길}}이다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "혼자",
+              "스스로"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "길"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "도움",
+              "도와"
+            ]
+          },
+          {
+            "any": [
+              "자유"
+            ]
+          },
+          {
+            "any": [
+              "비워"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "자전거나 광고판이 놓인 모습",
+        "type": "example"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "그러나",
+        "type": "turn"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "점자블록",
+        "type": "concept",
+        "nth": 2
+      },
+      {
+        "id": "m04",
+        "p": "p1",
+        "anchor": "잠깐이라도 물건을 두어서는 안 된다",
+        "type": "key",
+        "note": "주장"
+      },
+      {
+        "id": "m05",
+        "p": "p1",
+        "anchor": "때문이다",
+        "type": "cause"
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "선형 블록",
+        "type": "pairA"
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "점형 블록",
+        "type": "pairB"
+      },
+      {
+        "id": "m08",
+        "p": "p2",
+        "anchor": "나아갈 방향을 알려 주고",
+        "type": "key"
+      },
+      {
+        "id": "m09",
+        "p": "p2",
+        "anchor": "조심하라고 경고한다",
+        "type": "key"
+      },
+      {
+        "id": "m10",
+        "p": "p3",
+        "anchor": "첫째",
+        "type": "enum"
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "블록이 막히면 길 안내가 끊긴다는 것이다",
+        "type": "key",
+        "note": "근거 1"
+      },
+      {
+        "id": "m12",
+        "p": "p3",
+        "anchor": "둘째",
+        "type": "enum"
+      },
+      {
+        "id": "m13",
+        "p": "p3",
+        "anchor": "안전하게 이동할 권리가 있다",
+        "type": "key",
+        "note": "근거 2"
+      },
+      {
+        "id": "m14",
+        "p": "p4",
+        "anchor": "그러나",
+        "type": "turn"
+      },
+      {
+        "id": "m15",
+        "p": "p4",
+        "anchor": "그 앞을 지나갈지는 아무도 모른다",
+        "type": "key",
+        "note": "재반론"
+      },
+      {
+        "id": "m16",
+        "p": "p4",
+        "anchor": "장애물",
+        "type": "concept"
+      },
+      {
+        "id": "m17",
+        "p": "p5",
+        "anchor": "하지만",
+        "type": "turn"
+      },
+      {
+        "id": "m18",
+        "p": "p5",
+        "anchor": "남의 도움 없이 혼자 다닐 수 있어야",
+        "type": "key",
+        "note": "재반론"
+      },
+      {
+        "id": "m19",
+        "p": "p5",
+        "anchor": "따라서",
+        "type": "cause"
+      },
+      {
+        "id": "m20",
+        "p": "p5",
+        "anchor": "장식이 아니라 누군가의 길이다",
+        "type": "key"
+      }
+    ],
+    "structure": {
+      "type": "argue",
+      "title": "점자블록, 왜 비워 두어야 하나",
+      "claim": {
+        "text": "블록 위에 잠깐도 물건을 두지 말자",
+        "blank": true,
+        "evidence": {
+          "p": "p1",
+          "anchor": "잠깐이라도 물건을 두어서는 안 된다"
+        },
+        "keys": [
+          {
+            "any": [
+              "물건",
+              "블록"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "두지",
+              "두면 안",
+              "두어서는 안",
+              "놓지",
+              "놓으면 안",
+              "놓아서는 안",
+              "안 돼",
+              "비워"
+            ],
+            "must": true
+          }
+        ]
+      },
+      "grounds": [
+        {
+          "text": "막히면 길 안내가 끊긴다",
+          "blank": true,
+          "evidence": {
+            "p": "p3",
+            "anchor": "길 안내가 끊긴다는 것이다"
+          },
+          "keys": [
+            {
+              "any": [
+                "길",
+                "안내"
+              ],
+              "must": true
+            },
+            {
+              "any": [
+                "끊",
+                "잃",
+                "막"
+              ],
+              "must": true
+            }
+          ]
+        },
+        {
+          "text": "누구나 안전하게 이동할 권리가 있다",
+          "blank": true,
+          "evidence": {
+            "p": "p3",
+            "anchor": "안전하게 이동할 권리"
+          },
+          "keys": [
+            {
+              "any": [
+                "권리"
+              ],
+              "must": true
+            },
+            {
+              "any": [
+                "이동"
+              ],
+              "must": true
+            },
+            {
+              "any": [
+                "안전"
+              ]
+            }
+          ]
+        }
+      ],
+      "turns": [
+        {
+          "objection": {
+            "text": "몇 분만 두면 문제없다",
+            "evidence": {
+              "p": "p4",
+              "anchor": "몇 분만 세워 두는데"
+            }
+          },
+          "reply": {
+            "text": "그사이에 누가 지나갈지 모른다",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "그 앞을 지나갈지는 아무도 모른다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "지나",
+                  "올지"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "모른",
+                  "모름",
+                  "모르",
+                  "알 수 없"
+                ],
+                "must": true
+              }
+            ]
+          }
+        },
+        {
+          "objection": {
+            "text": "주변 사람이 도와주면 된다",
+            "evidence": {
+              "p": "p5",
+              "anchor": "주변 사람이 도와주면"
+            }
+          },
+          "reply": {
+            "text": "혼자 다닐 수 있어야 자유롭다",
+            "evidence": {
+              "p": "p5",
+              "anchor": "남의 도움 없이 혼자 다닐 수 있어야"
+            }
+          }
+        }
+      ],
+      "conclusion": {
+        "text": "누군가의 길을 비워 두는 습관",
+        "evidence": {
+          "p": "p5",
+          "anchor": "그 길을 비워 두는 작은 습관"
+        }
+      }
+    }
+  }
+}
