@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>구조화 독해 개인정보 처리방침</title><meta name="description" content="구조화 독해 앱은 개인정보를 모으지 않습니다."><link rel="canonical" href="https://testbench.tools/apps/dokhae/privacy/"><meta property="og:title" content="구조화 독해 개인정보 처리방침"><meta property="og:description" content="구조화 독해 앱은 개인정보를 모으지 않습니다."><meta property="og:type" content="website"><meta property="og:url" content="https://testbench.tools/apps/dokhae/privacy/"><meta property="og:image" content="https://testbench.tools/og/default.png"><link rel="icon" href="/apps/dokhae/icon.png"><style>body{font:16px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;color:#1c2426;background:#fbfcfc}main{max-width:720px;margin:0 auto;padding:40px 20px 72px}h1{font-size:2rem;line-height:1.2;margin:18px 0 8px}h2{font-size:1.2rem;margin:2.2rem 0 .5rem}a{color:#146b7a}img.shot{width:100%;height:auto;border-radius:10px;border:1px solid #d5dee0}.lead{font-size:1.1rem;color:#48575a}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #d5dee0;color:#5b6a6d;font-size:.9rem}@media(prefers-color-scheme:dark){body{color:#e6eced;background:#12191b}a{color:#6cc4d3}.lead,footer{color:#a3b3b6}img.shot,footer{border-color:#2c393c}}body{word-break:keep-all}</style></head><body><main>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>구조화 독해 개인정보 처리방침</title><meta name="description" content="구조화 독해 앱은 개인정보를 모으지 않습니다."><link rel="canonical" href="https://testbench.tools/apps/dokhae/privacy/"><meta property="og:title" content="구조화 독해 개인정보 처리방침"><meta property="og:description" content="구조화 독해 앱은 개인정보를 모으지 않습니다."><meta property="og:type" content="website"><meta property="og:url" content="https://testbench.tools/apps/dokhae/privacy/"><meta property="og:image" content="https://testbench.tools/og/default.png"><link rel="icon" href="/apps/dokhae/icon.png"><style>body{font:16px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;margin:0;color:#1c2426;background:#fbfcfc}main{max-width:720px;margin:0 auto;padding:40px 20px 72px}h1{font-size:2rem;line-height:1.2;margin:18px 0 8px}h2{font-size:1.2rem;margin:2.2rem 0 .5rem}a{color:#146b7a}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}img.shot{width:100%;height:auto;border-radius:10px;border:1px solid #d5dee0}.lead{font-size:1.1rem;color:#48575a}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #d5dee0;color:#5b6a6d;font-size:.9rem}@media(prefers-color-scheme:dark){body{color:#e6eced;background:#12191b}a{color:#6cc4d3}.lead,footer{color:#a3b3b6}img.shot,footer{border-color:#2c393c}}body{word-break:keep-all}</style></head><body><main>
 <h1>구조화 독해 개인정보 처리방침</h1>
-<p>시행일: 2026년 12월 31일 · TechSense</p>
+<p>시행일: 2027년 1월 2일 · TechSense</p>
 <h2>모으는 정보</h2>
 <p>이 앱은 개인정보를 모으지 않습니다. 회원가입이 없고, 광고와 분석 도구가 없으며, 개발자의 서버로 보내는 정보가 없습니다.</p>
 <h2>기기에만 저장하는 것</h2>
@@ -11,6 +11,15 @@
 <li>아이패드에서 펜슬로 쓴 손글씨와 그 작은 그림</li>
 </ul>
 <p>위의 것은 이 기기 안에만 저장합니다. 손글씨를 글자로 바꾸는 일도 기기 안에서 합니다. 앱을 지우면 함께 지워집니다. 기기의 백업 기능(iCloud 백업 등)을 켜 두었다면 Apple 의 백업에 포함될 수 있습니다.</p>
+<h2>새 지문 받아 오기</h2>
+<p>앱에는 지문이 모두 담겨 있어 인터넷 없이도 읽을 수 있습니다. 새로 쓴 지문을 앱 업데이트 없이 받기 위해, 앱은 하루에 한 번까지 <code>feed.testbench.tools</code> 에서 지문 목록과 새 지문 파일을 내려받습니다.</p>
+<ul>
+<li>받아 오기만 합니다. 보내는 것은 없습니다. 학생이 그은 표시, 적은 정리, 진행 상태, 손글씨는 기기 밖으로 나가지 않습니다.</li>
+<li>요청에 회원 정보, 기기 식별자, 광고 식별자, 쿠키, 질의 문자열을 붙이지 않습니다. 누가 무엇을 읽었는지 알 수 있는 정보가 없습니다.</li>
+<li>받는 파일은 누구나 같은 주소에서 볼 수 있는 <a href="https://feed.testbench.tools/dokhae/v1/index.json">공개 파일</a>입니다. 내려받은 파일은 기기에서 검사한 뒤에만 쓰고, 어긋나면 버리고 담겨 있던 지문을 그대로 씁니다.</li>
+<li>이 주소를 맡은 서버(Cloudflare)는 인터넷 연결에 필요한 통신 기록(IP 주소 등)을 잠깐 다룰 수 있습니다. 개발자는 그 기록을 따로 모으거나 저장하지 않고, 분석 도구를 붙이지 않았습니다.</li>
+<li>인터넷에 연결되어 있지 않아도 앱은 그대로 동작합니다.</li>
+</ul>
 <h2>구매</h2>
 <p>결제는 Apple 의 App Store 가 처리합니다. 개발자는 이름, 결제 수단, Apple 계정 정보를 받지 않습니다. 앱은 구매했는지 여부를 기기의 App Store 기능으로 확인합니다. Apple 의 처리에는 Apple 의 개인정보 처리방침이 적용됩니다.</p>
 <h2>자판의 받아쓰기</h2>

@@ -1,0 +1,452 @@
+{
+  "format": 1,
+  "id": "p012-vaccine",
+  "passage": {
+    "id": "p012-vaccine",
+    "title": "백신은 몸에게 무엇을 가르칠까",
+    "meta": {
+      "grade": "중2",
+      "curriculum": "2022",
+      "domain": "과학",
+      "structure_type": "chain",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-02"
+      ],
+      "facts": [
+        {
+          "claim": "백신은 감염을 흉내 내어 몸의 방어 체계를 움직이며, 병을 다 앓는 위험 없이 방어법을 익히게 한다",
+          "source_url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "백신의 성분인 항원은 약하게 하거나 죽인 세균·바이러스, 그 표면의 일부나 유전 물질, 또는 독성을 없앤 독소이다",
+          "source_url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "백신 뒤에는 하루 이틀 피로감이나 불편함이 생길 수 있다",
+          "source_url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "항체는 백혈구가 만드는 단백질로 외부 물질을 알아보고 힘을 못 쓰게 한다",
+          "source_url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "기억 세포는 같은 병원체가 다시 들어오면 더 빠르게 항체를 만들게 한다",
+          "source_url": "https://openstax.org/books/biology-2e/pages/42-2-adaptive-immune-response",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "백신을 맞은 뒤 면역이 생기기까지 몇 주가 걸릴 수 있고, 백신을 맞아도 감염될 수 있으며 일부는 효과가 시간이 지나며 약해져 추가 접종이 필요하다",
+          "source_url": "https://www.cdc.gov/vaccines/basics/explaining-how-vaccines-work.html",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "예방 주사를 맞으면 팔이 뻐근하고 때로는 열이 난다. 병을 막으려고 맞았는데 왜 몸이 불편할까? 이런 불편함은 대개 몸의 방어 체계인 면역이 일을 시작했다는 신호이다. 백신은 병을 실제로 앓지 않고도 몸이 병과 싸우는 법을 익히게 해 준다.",
+        "cloze": [
+          "백신은 병을 앓지 않고도 몸이 병과 {{싸우는 법}}을 익히게 해 준다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "백신"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "싸우",
+              "방어",
+              "면역"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "앓"
+            ]
+          },
+          {
+            "any": [
+              "익히",
+              "배우"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "백신에는 약하게 만들거나 죽인 세균·바이러스, 그 표면의 일부나 유전 물질, 독성을 없앤 독소 따위가 들어 있다. 이처럼 면역 반응을 일으키는 물질을 항원이라고 한다. 백신 속 항원은 대개 병을 일으킬 만한 힘이 없지만, 몸은 이것을 침입자로 알아본다.",
+        "cloze": [
+          "면역 반응을 일으키는 물질을 {{항원}}이라 하며, 몸은 이를 {{침입자}}로 알아본다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "항원"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "침입자",
+              "적"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "면역"
+            ]
+          },
+          {
+            "any": [
+              "세균",
+              "바이러스"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "백신을 맞으면 몸속에서는 다음과 같은 일이 차례로 일어난다. 먼저, 면역 세포가 들어온 항원을 알아차린다. 다음으로, 그에 맞는 항체를 만들어 낸다. 항체는 백혈구가 만드는 단백질로, 침입자를 찾아내 힘을 못 쓰게 한다. 마지막으로, 싸움이 끝난 뒤에도 그 항원을 기억하는 세포가 남는다.",
+        "cloze": [
+          "면역 세포가 항원을 알아차리면 {{항체}}를 만들고, 싸움 뒤에는 {{기억하는 세포}}가 남는다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "항체"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "기억"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "면역 세포",
+              "백혈구"
+            ]
+          },
+          {
+            "any": [
+              "항원"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "그래서 나중에 진짜 병원체, 곧 병을 일으키는 세균이나 바이러스가 들어오면 몸은 처음보다 훨씬 빠르게 항체를 만들 수 있다. 한 번 풀어 본 문제를 다시 만난 것과 같다. 덕분에 병에 걸려도 가볍게 지나가거나 아예 앓지 않을 가능성이 커진다.",
+        "cloze": [
+          "진짜 병원체가 들어오면 몸은 항체를 {{빠르게}} 만들 수 있다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "빠르",
+              "빨리",
+              "빠른"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "항체"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "병원체"
+            ]
+          },
+          {
+            "any": [
+              "가볍",
+              "앓지"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "하지만 백신이 완벽한 방패는 아니어서, 맞고도 병에 걸릴 수 있다. 면역이 생기기까지 몇 주가 걸릴 수 있고, 시간이 지나면서 효과가 약해지는 백신도 있다. 그러므로 정해진 때에 필요한 횟수만큼 맞는 것이 중요하다.",
+        "cloze": [
+          "면역이 생기는 데 {{몇 주}}가 걸리고 효과가 {{약해지는}} 백신도 있으므로 {{정해진 때}}에 맞아야 한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "정해진",
+              "횟수",
+              "때"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "몇 주",
+              "시간이 걸"
+            ]
+          },
+          {
+            "any": [
+              "약해"
+            ]
+          },
+          {
+            "any": [
+              "완벽",
+              "걸릴 수"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "면역",
+        "type": "concept"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "백신",
+        "type": "concept"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "병을 실제로 앓지 않고도 몸이 병과 싸우는 법을 익히게 해 준다",
+        "type": "key",
+        "note": "중심 생각"
+      },
+      {
+        "id": "m04",
+        "p": "p2",
+        "anchor": "약하게 만들거나 죽인 세균·바이러스",
+        "type": "key"
+      },
+      {
+        "id": "m05",
+        "p": "p2",
+        "anchor": "항원",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "면역 반응을 일으키는 물질",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "없지만",
+        "type": "turn"
+      },
+      {
+        "id": "m08",
+        "p": "p3",
+        "anchor": "먼저",
+        "type": "enum"
+      },
+      {
+        "id": "m09",
+        "p": "p3",
+        "anchor": "다음으로",
+        "type": "enum"
+      },
+      {
+        "id": "m10",
+        "p": "p3",
+        "anchor": "항체",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "백혈구가 만드는 단백질",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m12",
+        "p": "p3",
+        "anchor": "마지막으로",
+        "type": "enum"
+      },
+      {
+        "id": "m13",
+        "p": "p3",
+        "anchor": "그 항원을 기억하는 세포가 남는다",
+        "type": "key"
+      },
+      {
+        "id": "m14",
+        "p": "p4",
+        "anchor": "그래서",
+        "type": "cause"
+      },
+      {
+        "id": "m15",
+        "p": "p4",
+        "anchor": "처음보다 훨씬 빠르게 항체를 만들 수 있다",
+        "type": "key"
+      },
+      {
+        "id": "m16",
+        "p": "p5",
+        "anchor": "하지만",
+        "type": "turn"
+      },
+      {
+        "id": "m17",
+        "p": "p5",
+        "anchor": "그러므로",
+        "type": "cause"
+      },
+      {
+        "id": "m18",
+        "p": "p5",
+        "anchor": "정해진 때에 필요한 횟수만큼 맞는 것이 중요하다",
+        "type": "key"
+      }
+    ],
+    "structure": {
+      "type": "chain",
+      "title": "백신이 몸을 준비시키는 과정",
+      "steps": [
+        {
+          "cell": {
+            "text": "백신 속 항원이 몸에 들어옴",
+            "evidence": {
+              "p": "p3",
+              "anchor": "들어온 항원"
+            }
+          },
+          "link": "그러면"
+        },
+        {
+          "cell": {
+            "text": "면역 세포가 항원을 알아차림",
+            "evidence": {
+              "p": "p3",
+              "anchor": "면역 세포가 들어온 항원을 알아차린다"
+            }
+          },
+          "link": "다음"
+        },
+        {
+          "cell": {
+            "text": "항체를 만들어 냄",
+            "blank": true,
+            "evidence": {
+              "p": "p3",
+              "anchor": "항체를 만들어 낸다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "항체"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "끝난 뒤"
+        },
+        {
+          "cell": {
+            "text": "항원을 기억하는 세포가 남음",
+            "blank": true,
+            "evidence": {
+              "p": "p3",
+              "anchor": "그 항원을 기억하는 세포가 남는다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "기억"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "세포"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "다음에"
+        },
+        {
+          "cell": {
+            "text": "다시 침입하면 훨씬 빨리 대응함",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "훨씬 빠르게 항체를 만들 수 있다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "빠르",
+                  "빨리",
+                  "빠른"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "대응",
+                  "항체"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "link": "그 결과"
+        },
+        {
+          "cell": {
+            "text": "병을 가볍게 앓거나 앓지 않음",
+            "evidence": {
+              "p": "p4",
+              "anchor": "가볍게 지나가거나"
+            }
+          }
+        }
+      ],
+      "conclusion": {
+        "text": "완벽하지 않으니 때맞춰 접종함",
+        "evidence": {
+          "p": "p5",
+          "anchor": "정해진 때에"
+        }
+      }
+    }
+  }
+}

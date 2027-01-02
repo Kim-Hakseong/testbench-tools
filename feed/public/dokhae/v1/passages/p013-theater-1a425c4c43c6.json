@@ -1,0 +1,529 @@
+{
+  "format": 1,
+  "id": "p013-theater",
+  "passage": {
+    "id": "p013-theater",
+    "title": "무대에서 완성되는 예술, 연극",
+    "meta": {
+      "grade": "중3",
+      "curriculum": "2022",
+      "domain": "예술",
+      "structure_type": "tree",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-02"
+      ],
+      "facts": [
+        {
+          "claim": "연극은 배우가 무대에서 극본에 따라 사건이나 인물을 몸짓·동작·말로 관객에게 보여 주는 예술이다",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0036702",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "연극의 기본 요소는 배우·무대·관객이며 여기에 극본(희곡)을 더한다",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0036702",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "연극은 문학·미술·음악·무용 등과 관련되어 종합 예술이라 불린다",
+          "source_url": "https://encykorea.aks.ac.kr/Article/E0036702",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "연극은 살아 있는 연기자가 특정한 장소에서 눈앞의 관객에게 보이는 공연 예술이다",
+          "source_url": "https://human.libretexts.org/Courses/Harrisburg_Area_Community_College/Introduction_to_Theatre_Textbook/01%3A_Chapter_One_-_Theatre_Defined",
+          "source_url2": "https://human.libretexts.org/Courses/Northern_Illinois_University/Theatrical_Roles%3A_An_Introduction_to_Theatre/01%3A_Introduction-_What_is_Theatre",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "무대 조명은 시간과 장소를 알리며, 푸른 빛은 밤을 떠올리게 한다",
+          "source_url": "https://pressbooks.cuny.edu/craftingtheatricalmagic/chapter/chapter-8-light-the-way/",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "희곡은 대사를 중심으로 인물의 동작과 무대 효과를 알리는 지시문을 더한 글이다",
+          "source_url": "https://human.libretexts.org/Bookshelves/Theater_Film_and_Storytelling/Theatre_Appreciation_(Pipino)/01%3A_Theatre_-_The_Basics/1.04%3A_How_to_Read_a_Play_and_Watch_a_Production",
+          "source_url2": "https://opendict.korean.go.kr/search/searchResult?query=%EC%A7%80%EB%AC%B8",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "영화와 연극은 둘 다 배우의 연기로 이야기를 보여 준다. 그러나 연극은 배우와 관객이 같은 시간, 같은 공간에 있다는 점에서 다르다. 막이 오른 그날의 공연은 똑같이 되풀이하기 어렵다. 연극을 이루는 기본 요소로는 흔히 배우, 무대, 관객, 그리고 희곡을 든다.",
+        "cloze": [
+          "연극은 영화와 달리 배우와 관객이 같은 시간, 같은 {{공간}}에 있다.",
+          "연극의 기본 요소로는 흔히 배우, 무대, 관객, 그리고 {{희곡}}을 든다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "배우"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "관객"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "무대"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "희곡"
+            ]
+          },
+          {
+            "any": [
+              "요소"
+            ]
+          },
+          {
+            "any": [
+              "공간",
+              "같은 시간"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "배우는 몸짓과 말로 인물을 살아 있게 만든다. 글로만 적혀 있던 인물은 배우의 목소리와 표정을 만나 비로소 숨을 쉰다. 그래서 같은 역을 맡아도 배우에 따라 전혀 다른 인물이 태어나기도 한다.",
+        "cloze": [
+          "배우는 몸짓과 말로 글 속의 {{인물}}을 그려 낸다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "배우"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "몸짓",
+              "표정",
+              "동작"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "말",
+              "목소리"
+            ]
+          },
+          {
+            "any": [
+              "인물"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "무대는 배우가 움직이는 곳이자 이야기 속의 세계이다. 무대 장치와 조명은 시간과 장소를 알려 준다. 예를 들어 조명이 푸르게 바뀌면 관객은 밤이 되었다고 받아들인다. 실제와 똑같지 않아도 약속만 통하면 낡은 의자 하나가 임금의 자리가 되기도 한다. 모자라는 부분은 관객의 상상력이 채우는 셈이다.",
+        "cloze": [
+          "무대 장치와 {{조명}}은 시간과 {{장소}}를 알려 준다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "조명",
+              "장치"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "시간"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "장소"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "무대"
+            ]
+          },
+          {
+            "any": [
+              "약속"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "관객은 구경만 하는 사람이 아니다. 객석의 웃음과 침묵, 박수는 곧바로 배우에게 전해져 공연의 분위기를 바꾼다. 배우도 객석의 반응을 살피며 말의 빠르기나 쉬는 틈을 조금씩 바꾸곤 한다. 따라서 같은 작품이라도 공연마다 느낌이 조금씩 다르다.",
+        "cloze": [
+          "관객의 {{웃음}}과 침묵, 박수는 배우에게 전해져 공연의 {{분위기}}를 바꾼다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "관객"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "분위기",
+              "느낌"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "웃음",
+              "박수",
+              "반응"
+            ]
+          },
+          {
+            "any": [
+              "배우"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "희곡은 대개 무대에 올리려고 쓴 글이다. 대사를 중심으로 하되, 인물의 움직임이나 무대 효과를 알려 주는 지시문을 덧붙인다. 그러므로 희곡은 읽는 문학이면서 공연을 기다리는 설계도이기도 하다. 이처럼 연극은 여러 요소가 한자리에서 만나 완성되며, 문학, 미술, 음악 등과도 맞닿아 있어 종합 예술이라고 불린다.",
+        "cloze": [
+          "희곡은 {{대사}}를 중심으로 하고 {{지시문}}을 덧붙인 글이다.",
+          "연극은 여러 예술과 맞닿아 있어 {{종합 예술}}이라 불린다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "희곡"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "대사"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "지시문"
+            ]
+          },
+          {
+            "any": [
+              "종합"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "설계도",
+              "무대"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "영화",
+        "type": "pairA"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "연극",
+        "type": "pairB",
+        "nth": 1
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "그러나",
+        "type": "turn"
+      },
+      {
+        "id": "m04",
+        "p": "p1",
+        "anchor": "배우와 관객이 같은 시간, 같은 공간에 있다",
+        "type": "key",
+        "note": "연극의 특징"
+      },
+      {
+        "id": "m05",
+        "p": "p1",
+        "anchor": "배우, 무대, 관객, 그리고 희곡",
+        "type": "enum"
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "배우",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "몸짓과 말로 인물을 살아 있게 만든다",
+        "type": "key"
+      },
+      {
+        "id": "m08",
+        "p": "p2",
+        "anchor": "그래서",
+        "type": "cause"
+      },
+      {
+        "id": "m09",
+        "p": "p3",
+        "anchor": "무대",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m10",
+        "p": "p3",
+        "anchor": "시간과 장소를 알려 준다",
+        "type": "key"
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "예를 들어 조명이 푸르게 바뀌면",
+        "type": "example"
+      },
+      {
+        "id": "m12",
+        "p": "p4",
+        "anchor": "관객",
+        "type": "concept"
+      },
+      {
+        "id": "m13",
+        "p": "p4",
+        "anchor": "곧바로 배우에게 전해져 공연의 분위기를 바꾼다",
+        "type": "key"
+      },
+      {
+        "id": "m14",
+        "p": "p4",
+        "anchor": "따라서",
+        "type": "cause"
+      },
+      {
+        "id": "m15",
+        "p": "p5",
+        "anchor": "희곡",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m16",
+        "p": "p5",
+        "anchor": "무대에 올리려고 쓴 글",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m17",
+        "p": "p5",
+        "anchor": "그러므로",
+        "type": "cause"
+      },
+      {
+        "id": "m18",
+        "p": "p5",
+        "anchor": "여러 요소가 한자리에서 만나 완성되며",
+        "type": "key",
+        "note": "중심 생각"
+      },
+      {
+        "id": "m19",
+        "p": "p5",
+        "anchor": "종합 예술",
+        "type": "concept"
+      }
+    ],
+    "structure": {
+      "type": "tree",
+      "title": "연극을 이루는 요소",
+      "root": {
+        "text": "연극: 같은 자리에서 보여 주는 예술",
+        "evidence": {
+          "p": "p1",
+          "anchor": "같은 시간, 같은 공간"
+        }
+      },
+      "branches": [
+        {
+          "cell": {
+            "text": "배우",
+            "evidence": {
+              "p": "p2",
+              "anchor": "배우는"
+            }
+          },
+          "leaves": [
+            {
+              "text": "몸짓과 말로 인물을 살려 냄",
+              "blank": true,
+              "evidence": {
+                "p": "p2",
+                "anchor": "몸짓과 말로 인물을 살아 있게"
+              },
+              "keys": [
+                {
+                  "any": [
+                    "몸짓",
+                    "동작",
+                    "표정"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "말",
+                    "목소리"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "인물"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "무대",
+            "evidence": {
+              "p": "p3",
+              "anchor": "무대는"
+            }
+          },
+          "leaves": [
+            {
+              "text": "장치와 조명으로 때와 곳을 알림",
+              "blank": true,
+              "evidence": {
+                "p": "p3",
+                "anchor": "시간과 장소를 알려 준다"
+              },
+              "keys": [
+                {
+                  "any": [
+                    "조명",
+                    "장치"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "때",
+                    "시간"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "곳",
+                    "장소"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "관객",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "관객은"
+            },
+            "keys": [
+              {
+                "any": [
+                  "관객"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "leaves": [
+            {
+              "text": "반응으로 분위기를 바꿈",
+              "evidence": {
+                "p": "p4",
+                "anchor": "분위기를 바꾼다"
+              }
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "희곡",
+            "blank": true,
+            "evidence": {
+              "p": "p5",
+              "anchor": "희곡은",
+              "nth": 1
+            },
+            "keys": [
+              {
+                "any": [
+                  "희곡",
+                  "극본",
+                  "대본"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "leaves": [
+            {
+              "text": "대사와 지시문으로 된 설계도",
+              "evidence": {
+                "p": "p5",
+                "anchor": "지시문을 덧붙인다"
+              }
+            }
+          ]
+        }
+      ],
+      "conclusion": {
+        "text": "여러 요소가 만나는 종합 예술",
+        "evidence": {
+          "p": "p5",
+          "anchor": "종합 예술"
+        }
+      }
+    }
+  }
+}

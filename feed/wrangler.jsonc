@@ -1,0 +1,24 @@
+// Cloudflare Workers config for the reading app's passage feed — a separate
+// Worker from the site (worker/index.js) and from the MCP server, so the tools
+// site is untouched by anything that happens here.
+//
+// `wrangler deploy --config feed/wrangler.jsonc` publishes public/ as static
+// assets on https://feed.testbench.tools/. GET/HEAD requests are answered by
+// the assets and stay free and unmetered — on the paid plan as well, asset
+// requests are not billed as Worker requests — so the script below only ever
+// sees what has no asset. There are no bindings on purpose: no analytics, no
+// KV, no logging — the feed cannot record who asked for what, not even by us.
+// Costs and why nothing here needs Cron, D1 or Queues: feed/README.md.
+{
+  "name": "dokhae-feed",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.js",
+  "workers_dev": false,
+  "assets": {
+    "directory": "public",
+    // Every path is either a published file or nothing; no SPA fallback.
+    "not_found_handling": "none"
+  },
+  "routes": [{ "pattern": "feed.testbench.tools", "custom_domain": true }],
+  "observability": { "enabled": false }
+}

@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "app": "com.techsense.dokhae",
+  "generated": "2027-01-02T08:10:58Z",
+  "count": 24,
+  "passages": [
+    {
+      "id": "p001-map-scale",
+      "title": "축척이 다르면 지도가 달라진다",
+      "hash": "1cd4b67d29e97ed1d0214736f39efe0c321b5fe1f4ca80defd86f441d60f51b9",
+      "bytes": 26455,
+      "file": "passages/p001-map-scale-1cd4b67d29e9.json"
+    },
+    {
+      "id": "p002-pressure-cooker",
+      "title": "압력솥은 왜 음식을 빨리 익힐까",
+      "hash": "f97766ee2235228a5a565bd3cca40a022982af11f8427e87a54d501d1ab0ab8b",
+      "bytes": 23608,
+      "file": "passages/p002-pressure-cooker-f97766ee2235.json"
+    },
+    {
+      "id": "p003-printmaking",
+      "title": "찍어서 만드는 그림, 판화",
+      "hash": "9be603eae9d40eaeea8030fcd3bc9e3c2ac89349ebcfabec9da17b00c6934555",
+      "bytes": 17295,
+      "file": "passages/p003-printmaking-9be603eae9d4.json"
+    },
+    {
+      "id": "p004-speech-writing",
+      "title": "말과 글은 어떻게 다를까",
+      "hash": "6f092a35c03cdcda4f4fcec26f2626137b539bf4d6f882254bbc1a699a858b45",
+      "bytes": 14067,
+      "file": "passages/p004-speech-writing-6f092a35c03c.json"
+    },
+    {
+      "id": "p005-refrigerator",
+      "title": "냉장고는 어떻게 안을 차갑게 할까",
+      "hash": "283e7eef607b00b5e70eec68a90ce5ae46ffac26d807a0d6b12d703615619b64",
+      "bytes": 20428,
+      "file": "passages/p005-refrigerator-283e7eef607b.json"
+    },
+    {
+      "id": "p006-heat-island",
+      "title": "도시는 왜 더 더울까",
+      "hash": "c60319030a24c3bd30ae8e83a25305d35332735fd06198469466b556ec79256c",
+      "bytes": 21062,
+      "file": "passages/p006-heat-island-c60319030a24.json"
+    },
+    {
+      "id": "p007-use-by-date",
+      "title": "유통기한 대신 소비기한",
+      "hash": "9e7d2a68adefe8e3e7b935f1fb4e5afd3ed2955f8bc837708973f8de55493ac8",
+      "bytes": 17477,
+      "file": "passages/p007-use-by-date-9e7d2a68adef.json"
+    },
+    {
+      "id": "p008-hangul",
+      "title": "소리를 본뜬 글자, 한글",
+      "hash": "b3f054a2b1cc1eb897a91e5da6cbbba90f8178098131694910835d76c0c43c0a",
+      "bytes": 12505,
+      "file": "passages/p008-hangul-b3f054a2b1cc.json"
+    },
+    {
+      "id": "p009-market-price",
+      "title": "배춧값은 왜 오르내릴까",
+      "hash": "0370bdf5a5763f15f3cbe64b5de7d46b9ebbbe848db5b8467eeed51056c567de",
+      "bytes": 14545,
+      "file": "passages/p009-market-price-0370bdf5a576.json"
+    },
+    {
+      "id": "p010-hearing",
+      "title": "소리가 들리기까지",
+      "hash": "c361ad14c0bc16a39f35c9c82c03610e52919a6dc8b83cf360583137185154a8",
+      "bytes": 11966,
+      "file": "passages/p010-hearing-c361ad14c0bc.json"
+    },
+    {
+      "id": "p011-democracy",
+      "title": "직접 정하기, 대표 뽑기",
+      "hash": "71f988064025b21eeabad4cb52713acd5b8e58d080ac51794d8038b7935366b6",
+      "bytes": 16074,
+      "file": "passages/p011-democracy-71f988064025.json"
+    },
+    {
+      "id": "p012-vaccine",
+      "title": "백신은 몸에게 무엇을 가르칠까",
+      "hash": "e2384bce217aefccfb331f617bd9faf44f11e8a3a6d37b7e427c150ed17599f3",
+      "bytes": 12695,
+      "file": "passages/p012-vaccine-e2384bce217a.json"
+    },
+    {
+      "id": "p013-theater",
+      "title": "무대에서 완성되는 예술, 연극",
+      "hash": "1a425c4c43c681d4b571c3966a281af14bfca800ae5cbab61d74b30e957e7b8c",
+      "bytes": 14591,
+      "file": "passages/p013-theater-1a425c4c43c6.json"
+    },
+    {
+      "id": "p014-tactile-paving",
+      "title": "점자블록은 비워 두어야 한다",
+      "hash": "89c0fdb2a303c45f6b2f84aa00c01422e534f0c580bd4709cbd933dc4343fd75",
+      "bytes": 14743,
+      "file": "passages/p014-tactile-paving-89c0fdb2a303.json"
+    },
+    {
+      "id": "p015-tax-rates",
+      "title": "같은 비율일까, 다른 비율일까",
+      "hash": "1b53727e456a813db37b7609601dea1a370a8fe6d0e893e22a938ab9cafdefcc",
+      "bytes": 17822,
+      "file": "passages/p015-tax-rates-1b53727e456a.json"
+    },
+    {
+      "id": "p016-three-arguments",
+      "title": "결론을 믿는 세 가지 길",
+      "hash": "b5a214a048df4808a1ab7ff99ad48bcc622be65cea3bf52f12fd4c0a9396b433",
+      "bytes": 17017,
+      "file": "passages/p016-three-arguments-b5a214a048df.json"
+    },
+    {
+      "id": "p017-blood-sugar",
+      "title": "혈당을 붙드는 두 손",
+      "hash": "e1e29c96a4ffeccbcbd8d0f2b70dd60e5ebbf1149bd2350fe8ace19121012bcf",
+      "bytes": 20751,
+      "file": "passages/p017-blood-sugar-e1e29c96a4ff.json"
+    },
+    {
+      "id": "p018-compression",
+      "title": "버릴까, 그대로 둘까",
+      "hash": "9e231c33437c7ad10ceb997aae0fe36b1810bc382ed3ba145bcea4cb595fee36",
+      "bytes": 19647,
+      "file": "passages/p018-compression-9e231c33437c.json"
+    },
+    {
+      "id": "p019-restoration",
+      "title": "복원, 새것처럼이 아니라",
+      "hash": "06c014fc554cf5033adc40526c4cfc773a6d29ae7eed02d85c7dc16b8ac092b4",
+      "bytes": 16952,
+      "file": "passages/p019-restoration-06c014fc554c.json"
+    },
+    {
+      "id": "p020-public-goods",
+      "title": "누가 값을 치를 것인가",
+      "hash": "5f4fcebb568443310739cfe8f5787c35ea6e2b1848e79570ce31b133d021fa6f",
+      "bytes": 19495,
+      "file": "passages/p020-public-goods-5f4fcebb5684.json"
+    },
+    {
+      "id": "p021-two-ethics",
+      "title": "결과를 볼까, 의무를 볼까",
+      "hash": "a3015a7141555813429813c30bf15b15550179700cb45e87c9aa1d1e614f9f3a",
+      "bytes": 19716,
+      "file": "passages/p021-two-ethics-a3015a714155.json"
+    },
+    {
+      "id": "p022-falsifiability",
+      "title": "틀릴 수 있어야 과학이다",
+      "hash": "40df530b514f87abd28d8079592d3d2a176e6fd8a95f171f40a8000cf13e94d6",
+      "bytes": 17888,
+      "file": "passages/p022-falsifiability-40df530b514f.json"
+    },
+    {
+      "id": "p023-policy-rate",
+      "title": "금리 한 번이 물가에 닿기까지",
+      "hash": "22a2b6cbb8b52075d07cb03faf5feb1aca4243c9d41a1a2f98ec33ee409e27b0",
+      "bytes": 19624,
+      "file": "passages/p023-policy-rate-22a2b6cbb8b5.json"
+    },
+    {
+      "id": "p024-public-key",
+      "title": "열린 자물쇠, 감춘 열쇠",
+      "hash": "3a808ba3f0a44899caa36f4bb8f1653b24b6aa547d3acdfdb9f3db8c49c94796",
+      "bytes": 21876,
+      "file": "passages/p024-public-key-3a808ba3f0a4.json"
+    }
+  ]
+}

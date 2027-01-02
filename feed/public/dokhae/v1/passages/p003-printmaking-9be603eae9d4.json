@@ -1,0 +1,671 @@
+{
+  "format": 1,
+  "id": "p003-printmaking",
+  "passage": {
+    "id": "p003-printmaking",
+    "title": "찍어서 만드는 그림, 판화",
+    "meta": {
+      "grade": "중2",
+      "curriculum": "2022",
+      "domain": "예술",
+      "structure_type": "tree",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "9국02-02"
+      ],
+      "facts": [
+        {
+          "claim": "판화는 판에 잉크를 묻혀 종이에 찍어 만들며, 판 하나로 여러 장을 찍을 수 있다",
+          "source_url": "https://www.tate.org.uk/art/art-terms/e/edition",
+          "source_url2": "https://www.tate.org.uk/art/art-terms/w/woodcut",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "한정판 판화에는 작품 번호와 전체 장수를 3/20처럼 적으며, 번호가 찍은 순서를 뜻하지는 않을 수 있다",
+          "source_url": "https://www.getty.edu/publications/categories-description-works-art/categories/object-architecture-group/10/",
+          "source_url2": "https://www.tate.org.uk/art/art-terms/e/edition",
+          "checked_by": "ai",
+          "calc": "3/20 = 번호를 매긴 20장 가운데 3번"
+        },
+        {
+          "claim": "판에 그린 그림은 찍으면 좌우가 뒤바뀌므로 거꾸로 새긴다",
+          "source_url": "https://printedpicture.artgallery.yale.edu/the-book/intaglio-and-planographic-printing",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "목판화는 나무판을 깎아 찍는 볼록판화이다",
+          "source_url": "https://www.tate.org.uk/art/art-terms/w/woodcut",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "드라이포인트 같은 동판화 기법은 금속판을 뾰족한 바늘로 긁어 새기고, 에칭은 산으로 부식시켜 새긴다",
+          "source_url": "https://www.tate.org.uk/art/art-terms/d/drypoint",
+          "source_url2": "https://www.tate.org.uk/art/art-terms/e/etching",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "그림은 대개 종이나 천에 붓으로 직접 그린다. 하지만 판화는 그리는 방법이 다르다. 판화란 판에 그림을 만든 뒤 잉크를 써서 종이 등에 찍어 낸 그림을 말한다. 여기서는 나무나 금속, 고무 같은 판에 새겨 찍는 판화를 중심으로 살펴보자. 판을 거쳐 만들어지기 때문에 이런 판화에는 눈여겨볼 특징이 세 가지 있다.",
+        "cloze": [
+          "{{판화}}는 판에 만든 그림을 잉크를 써서 {{찍어 낸}} 그림이다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "판화"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "새기",
+              "새겨",
+              "새긴"
+            ]
+          },
+          {
+            "any": [
+              "잉크",
+              "물감"
+            ]
+          },
+          {
+            "any": [
+              "찍어",
+              "찍는",
+              "찍은",
+              "찍"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "첫째, 판화는 같은 그림을 여러 장 만들 수 있다. 판 하나를 완성하면 잉크를 다시 묻혀 여러 번 찍을 수 있기 때문이다. 그래서 작가는 수량을 정해 찍은 판화에 작품 번호와 전체 장수를 적어 두기도 한다. 이를테면 ‘3/20’은 번호를 매긴 스무 장 가운데 3번 작품이라는 뜻이다.",
+        "cloze": [
+          "특징 1: 같은 그림을 {{여러 장}} 만들 수 있다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "여러 장",
+              "여러장",
+              "여러 번",
+              "몇 번",
+              "많이 만들",
+              "많이 찍"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "같은 그림",
+              "똑같은"
+            ]
+          },
+          {
+            "any": [
+              "번호",
+              "장수",
+              "3/20"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "둘째, 새겨서 찍는 판화는 판의 그림과 찍힌 그림의 좌우가 서로 반대이다. 판과 종이를 마주 대고 찍으므로 도장을 찍을 때처럼 왼쪽과 오른쪽이 뒤바뀌는 것이다. 따라서 글자를 넣으려면 판에는 뒤집힌 모양으로 새겨야 한다. 새기기 전에 좌우가 바뀌어 찍힌다는 점을 미리 헤아려야 하는 것이다.",
+        "cloze": [
+          "특징 2: 판에 새긴 그림과 찍힌 그림의 {{좌우}}가 반대이다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "좌우",
+              "왼쪽과 오른쪽",
+              "왼쪽 오른쪽",
+              "양옆"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "반대",
+              "뒤바뀌",
+              "바뀌",
+              "뒤집"
+            ]
+          },
+          {
+            "any": [
+              "마주",
+              "도장"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "셋째, 판화에는 판의 재료와 새긴 자국에서 생기는 독특한 느낌이 있다. 나무판에 칼로 새긴 목판화는 흔히 선이 굵고 힘차게 표현되고, 금속판에 가는 선을 새기거나 부식시켜 만든 동판화는 섬세하게 표현된다. 이처럼 판화는 직접 그린 그림과는 다른 과정을 거쳐 색다른 멋을 지니게 된 그림이다.",
+        "cloze": [
+          "특징 3: 판의 {{재료}}와 새긴 자국에 따라 느낌이 다르다.",
+          "목판화는 흔히 선이 {{굵고}} 힘차며, 동판화는 {{섬세하게}} 표현된다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "재료"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "자국",
+              "새긴"
+            ]
+          },
+          {
+            "any": [
+              "느낌",
+              "멋"
+            ]
+          },
+          {
+            "any": [
+              "목판",
+              "나무"
+            ]
+          },
+          {
+            "any": [
+              "동판",
+              "금속"
+            ]
+          },
+          {
+            "any": [
+              "굵"
+            ]
+          },
+          {
+            "any": [
+              "섬세"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "하지만",
+        "type": "turn"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "판화",
+        "nth": 2,
+        "type": "concept"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "판에 그림을 만든 뒤 잉크를 써서 종이 등에 찍어 낸 그림",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m04",
+        "p": "p1",
+        "anchor": "때문에",
+        "type": "cause"
+      },
+      {
+        "id": "m05",
+        "p": "p1",
+        "anchor": "특징이 세 가지",
+        "type": "key",
+        "note": "가짓수 확인"
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "첫째",
+        "type": "enum"
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "같은 그림을 여러 장 만들 수 있다",
+        "type": "key",
+        "note": "특징 1"
+      },
+      {
+        "id": "m08",
+        "p": "p2",
+        "anchor": "때문이다",
+        "type": "cause"
+      },
+      {
+        "id": "m09",
+        "p": "p2",
+        "anchor": "이를테면 ‘3/20’은 번호를 매긴 스무 장 가운데 3번 작품이라는 뜻이다",
+        "type": "example"
+      },
+      {
+        "id": "m10",
+        "p": "p3",
+        "anchor": "둘째",
+        "type": "enum"
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "판의 그림과 찍힌 그림의 좌우가 서로 반대이다",
+        "type": "key",
+        "note": "특징 2"
+      },
+      {
+        "id": "m13",
+        "p": "p3",
+        "anchor": "따라서",
+        "type": "cause"
+      },
+      {
+        "id": "m14",
+        "p": "p4",
+        "anchor": "셋째",
+        "type": "enum"
+      },
+      {
+        "id": "m15",
+        "p": "p4",
+        "anchor": "판의 재료와 새긴 자국에서 생기는 독특한 느낌",
+        "type": "key",
+        "note": "특징 3"
+      },
+      {
+        "id": "m16",
+        "p": "p4",
+        "anchor": "목판화",
+        "type": "pairA"
+      },
+      {
+        "id": "m17",
+        "p": "p4",
+        "anchor": "동판화",
+        "type": "pairB"
+      }
+    ],
+    "structure": {
+      "type": "tree",
+      "title": "판화의 세 가지 특징",
+      "root": {
+        "text": "판화: 판을 거쳐 찍어 낸 그림",
+        "evidence": {
+          "p": "p1",
+          "anchor": "판에 그림을 만든 뒤 잉크를 써서 종이 등에 찍어 낸 그림"
+        }
+      },
+      "branches": [
+        {
+          "cell": {
+            "text": "같은 그림을 여러 장 만든다",
+            "blank": true,
+            "keys": [
+              {
+                "any": [
+                  "여러 장",
+                  "여러 번",
+                  "몇 번",
+                  "많이 찍",
+                  "많이 만들"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "만들",
+                  "찍"
+                ],
+                "must": true
+              }
+            ],
+            "evidence": {
+              "p": "p2",
+              "anchor": "같은 그림을 여러 장 만들 수 있다"
+            }
+          },
+          "leaves": [
+            {
+              "text": "작품 번호와 전체 장수를 적는다",
+              "evidence": {
+                "p": "p2",
+                "anchor": "작품 번호와 전체 장수를 적어 두기도 한다"
+              }
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "좌우가 반대로 찍힌다",
+            "blank": true,
+            "keys": [
+              {
+                "any": [
+                  "좌우",
+                  "왼쪽"
+                ],
+                "must": true
+              },
+              {
+                "any": [
+                  "반대",
+                  "뒤바",
+                  "뒤집",
+                  "바뀌"
+                ],
+                "must": true
+              }
+            ],
+            "evidence": {
+              "p": "p3",
+              "anchor": "좌우가 서로 반대이다"
+            }
+          },
+          "leaves": [
+            {
+              "text": "글자는 뒤집힌 모양으로 새긴다",
+              "evidence": {
+                "p": "p3",
+                "anchor": "뒤집힌 모양으로 새겨야 한다"
+              }
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "재료와 자국에 따라 느낌이 다르다",
+            "evidence": {
+              "p": "p4",
+              "anchor": "판의 재료와 새긴 자국에서 생기는 독특한 느낌"
+            }
+          },
+          "leaves": [
+            {
+              "text": "목판화: 선이 굵고 힘차다",
+              "blank": true,
+              "keys": [
+                {
+                  "any": [
+                    "굵"
+                  ],
+                  "must": true
+                }
+              ],
+              "evidence": {
+                "p": "p4",
+                "anchor": "선이 굵고 힘차게"
+              }
+            },
+            {
+              "text": "동판화: 표현이 섬세하다",
+              "evidence": {
+                "p": "p4",
+                "anchor": "섬세하게 표현된다"
+              }
+            }
+          ]
+        }
+      ],
+      "conclusion": {
+        "text": "판을 거쳐 만들기 때문에 생긴 특징이다",
+        "evidence": {
+          "p": "p1",
+          "anchor": "판을 거쳐 만들어지기 때문에"
+        }
+      }
+    }
+  },
+  "figures": [
+    {
+      "id": "f1",
+      "passage": "p003-printmaking",
+      "after": "p3",
+      "no": 1,
+      "title": "판에 뒤집어 새기면 바르게 찍힌다",
+      "alt": "첫째 칸은 나무판에 좌우가 뒤집힌 글자 '가'를 새긴 모습, 둘째 칸은 롤러로 판에 잉크를 묻히는 모습, 셋째 칸은 종이를 대고 찍어 바른 '가'가 나온 모습이다.",
+      "caption": "판과 종이를 마주 대고 찍으므로 도장처럼 좌우가 바뀐다. 그래서 글자는 판에 뒤집어 새긴다. (3문단)",
+      "w": 340,
+      "h": 232,
+      "items": [
+        {
+          "k": "text",
+          "x": 56,
+          "y": 20,
+          "t": "① 판에 새긴다",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "k": "rect",
+          "x": 14,
+          "y": 40,
+          "rw": 84,
+          "rh": 84,
+          "line": "ink",
+          "fill": "wood",
+          "hatch": 0,
+          "w": 1.5
+        },
+        {
+          "k": "text",
+          "x": 56,
+          "y": 98,
+          "t": "가",
+          "tone": "ink",
+          "size": 44,
+          "bold": true,
+          "flip": true
+        },
+        {
+          "k": "poly",
+          "pts": [
+            [
+              84,
+              132
+            ],
+            [
+              98,
+              120
+            ]
+          ],
+          "line": "metal",
+          "w": 2.2
+        },
+        {
+          "k": "text",
+          "x": 56,
+          "y": 158,
+          "t": "뒤집힌 '가'",
+          "tone": "heat",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "k": "arrow",
+          "pts": [
+            [
+              104,
+              82
+            ],
+            [
+              122,
+              82
+            ]
+          ],
+          "line": "soft",
+          "w": 1.4
+        },
+        {
+          "k": "text",
+          "x": 172,
+          "y": 20,
+          "t": "② 잉크를 묻힌다",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "k": "rect",
+          "x": 130,
+          "y": 40,
+          "rw": 84,
+          "rh": 84,
+          "line": "ink",
+          "fill": "ink",
+          "hatch": 45,
+          "w": 1.5
+        },
+        {
+          "k": "text",
+          "x": 172,
+          "y": 98,
+          "t": "가",
+          "tone": "soft",
+          "size": 44,
+          "bold": true,
+          "flip": true
+        },
+        {
+          "k": "ellipse",
+          "cx": 172,
+          "cy": 140,
+          "rx": 30,
+          "ry": 7,
+          "line": "ink",
+          "fill": "ink",
+          "hatch": 90,
+          "w": 1.3
+        },
+        {
+          "k": "poly",
+          "pts": [
+            [
+              202,
+              140
+            ],
+            [
+              214,
+              156
+            ],
+            [
+              226,
+              156
+            ]
+          ],
+          "line": "ink",
+          "w": 1.6
+        },
+        {
+          "k": "text",
+          "x": 172,
+          "y": 176,
+          "t": "롤러로 고르게",
+          "tone": "soft",
+          "size": 13.5
+        },
+        {
+          "k": "arrow",
+          "pts": [
+            [
+              220,
+              82
+            ],
+            [
+              238,
+              82
+            ]
+          ],
+          "line": "soft",
+          "w": 1.4
+        },
+        {
+          "k": "text",
+          "x": 288,
+          "y": 20,
+          "t": "③ 찍는다",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "k": "rect",
+          "x": 246,
+          "y": 40,
+          "rw": 84,
+          "rh": 84,
+          "line": "soft",
+          "w": 1.2
+        },
+        {
+          "k": "text",
+          "x": 288,
+          "y": 98,
+          "t": "가",
+          "tone": "ink",
+          "size": 44,
+          "bold": true
+        },
+        {
+          "k": "text",
+          "x": 288,
+          "y": 158,
+          "t": "바른 '가'",
+          "tone": "water",
+          "size": 14,
+          "bold": true
+        },
+        {
+          "k": "dash",
+          "pts": [
+            [
+              56,
+              192
+            ],
+            [
+              56,
+              202
+            ],
+            [
+              288,
+              202
+            ],
+            [
+              288,
+              192
+            ]
+          ],
+          "line": "heat",
+          "w": 1.2
+        },
+        {
+          "k": "text",
+          "x": 172,
+          "y": 224,
+          "t": "좌우가 서로 반대",
+          "tone": "heat",
+          "size": 15,
+          "bold": true
+        }
+      ]
+    }
+  ]
+}

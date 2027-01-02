@@ -1,0 +1,675 @@
+{
+  "format": 1,
+  "id": "p020-public-goods",
+  "passage": {
+    "id": "p020-public-goods",
+    "title": "누가 값을 치를 것인가",
+    "meta": {
+      "grade": "고2",
+      "curriculum": "2022",
+      "domain": "사회",
+      "structure_type": "tree",
+      "origin": "self-written",
+      "draft_by": "ai",
+      "human_revised": false,
+      "reviewed_by": null,
+      "license": "© 2026 TechSense",
+      "standards": [
+        "12독작01-08"
+      ],
+      "facts": [
+        {
+          "claim": "공공재는 값을 치르지 않은 사람을 막기 어렵고(비배제성) 한 사람이 써도 다른 사람의 몫이 줄지 않는(비경합성) 재화이며, 무임승차 문제가 따른다",
+          "source_url": "https://openstax.org/books/principles-economics-3e/pages/13-3-public-goods",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "등대의 불빛은 배를 골라 막기 어려워 공공재의 예로 자주 든다",
+          "source_url": "https://fraser.stlouisfed.org/files/docs/publications/frbrichreview/rev_frbrich200203.pdf",
+          "source_url2": "https://socialsci.libretexts.org/Bookshelves/Economics/Principles_of_Political_Economy_-_A_Pluralistic_Approach_to_Economic_Theory_(Saros)/01:_An_Introduction_to_Economic_Theory/03:_The_Neoclassical_Theory_of_Supply_and_Demand",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "공유 자원은 막기 어렵지만 한 사람이 쓰면 몫이 줄어, 이용 제한이 없으면 남용·고갈되기 쉽다",
+          "source_url": "https://openstax.org/books/principles-economics-3e/pages/13-3-public-goods",
+          "source_url2": "https://www.nobelprize.org/uploads/2018/06/ostrom_lecture.pdf",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "클럽재는 막을 수 있지만 붐비기 전까지는 경합하지 않는 재화이며, 막히지 않는 유료 도로나 유료 방송이 그 예이다",
+          "source_url": "https://books.core-econ.org/the-economy/microeconomics/10-market-successes-failures-07-open-access-shared-resources.html",
+          "source_url2": "https://socialsci.libretexts.org/Bookshelves/Economics/Introductory_Comprehensive_Economics/Economics_(Boundless)/08:_Market_Failure-_Public_Goods_and_Common_Resources/8.01:_Public_Goods",
+          "checked_by": "ai"
+        },
+        {
+          "claim": "코스는 1974년 논문에서 영국의 역사적 경험을 들어 등대를 민간이 짓고 운영할 수 없다는 통념에 이의를 제기했다",
+          "source_url": "https://chicagounbound.uchicago.edu/jle/vol17/iss2/6/",
+          "source_url2": "https://gwern.net/doc/economics/mechanism-design/1974-coase-2.pdf",
+          "checked_by": "ai"
+        }
+      ]
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "text": "불꽃놀이가 열리는 밤에는 입장권을 사지 않은 사람도 동네 옥상에서 불꽃을 즐길 수 있다. 누가 더 본다고 해서 다른 사람이 볼 불꽃이 줄어드는 것도 아니다. 돈을 낸 사람만 가질 수 있고 한 사람이 먹으면 그만큼 사라지는 빵과는 사뭇 다르다. 경제학에서는 이런 차이를 배제성과 경합성이라는 두 잣대로 설명한다. 이 잣대를 알면 어떤 것은 왜 시장에서 잘 거래되고 어떤 것은 나라가 맡는지 짐작할 수 있다.",
+        "cloze": [
+          "재화의 차이는 배제성과 {{경합성}}이라는 두 잣대로 설명한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "배제성"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "경합성"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "잣대",
+              "기준"
+            ]
+          },
+          {
+            "any": [
+              "재화",
+              "경제"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p2",
+        "text": "배제성은 값을 치르지 않은 사람이 쓰지 못하게 막을 수 있는 성질이고, 경합성은 한 사람이 쓰면 다른 사람의 몫이 줄어드는 성질이다. 빵은 두 성질을 모두 지니며, 이런 것을 사적 재화라고 한다. 반대로 막기도 어렵고 함께 써도 줄지 않는 것을 공공재라고 한다. 국방이나 등대의 불빛이 흔히 드는 예이다.",
+        "cloze": [
+          "{{배제성}}은 값을 치르지 않은 사람을 막을 수 있는 성질이다.",
+          "막기 어렵고 함께 써도 줄지 않는 것을 {{공공재}}라고 한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "공공재"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "막"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "줄지",
+              "줄어"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "배제"
+            ]
+          },
+          {
+            "any": [
+              "경합"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "배제성"
+            ],
+            "is": [
+              "막",
+              "값"
+            ]
+          },
+          {
+            "of": [
+              "경합성"
+            ],
+            "is": [
+              "몫",
+              "줄어"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p3",
+        "text": "공공재에는 까다로운 문제가 따른다. 돈을 내지 않아도 혜택을 누릴 수 있으니, 사람들은 남이 값을 치러 주기를 기다리기 쉽다. 이를 무임승차 문제라고 한다. 모두가 이렇게 생각하면 꼭 필요한 것인데도 충분히 마련되지 않는다. 값을 받아 내기 어려우니 기업으로서는 애써 내놓을 까닭이 적다. 그래서 국방처럼 없어서는 안 될 공공재는 정부가 세금으로 마련하는 경우가 많다.",
+        "cloze": [
+          "남이 값을 치러 주기를 기다리는 것을 {{무임승차}} 문제라고 한다.",
+          "필요한 공공재는 {{정부}}가 {{세금}}으로 마련하는 경우가 많다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "무임승차"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "정부",
+              "세금"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "필요",
+              "충분"
+            ]
+          },
+          {
+            "any": [
+              "공공재"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p4",
+        "text": "두 성질 가운데 하나만 지닌 재화도 있다. 바다의 물고기는 아무나 잡지 못하게 막기는 어렵지만, 한 사람이 잡으면 다른 사람이 잡을 몫이 줄어든다. 이런 것을 공유 자원이라고 한다. 공유 자원은 아끼면 나만 손해라고 여기기 쉬워서 남용되고, 끝내 바닥날 수 있다. 그러므로 잡을 수 있는 양이나 기간을 정하는 규칙이 필요하다.",
+        "cloze": [
+          "{{공유 자원}}은 막기 어렵지만 쓸수록 몫이 {{줄어든다}}.",
+          "공유 자원은 {{남용}}되기 쉬워 규칙이 필요하다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "공유 자원"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "남용",
+              "고갈",
+              "바닥"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "막"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "줄"
+            ]
+          },
+          {
+            "any": [
+              "규칙"
+            ]
+          }
+        ],
+        "pairs": [
+          {
+            "of": [
+              "공유 자원"
+            ],
+            "is": [
+              "줄어",
+              "남용",
+              "고갈",
+              "바닥"
+            ]
+          },
+          {
+            "of": [
+              "공공재"
+            ],
+            "is": [
+              "줄지 않"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p5",
+        "text": "거꾸로 막을 수는 있지만 함께 써도 잘 줄지 않는 것도 있다. 가입자만 볼 수 있는 유료 방송이나 붐비지 않는 유료 도로가 그렇다. 이런 것은 클럽재라고 부른다. 다만 도로가 꽉 막히면 차 한 대가 더 들어올 때마다 다른 차가 느려지므로 경합성이 생긴다.",
+        "cloze": [
+          "{{클럽재}}는 막을 수는 있지만 함께 써도 잘 줄지 않으며, {{유료 방송}}이 그 예이다.",
+          "도로가 꽉 막히면 {{경합성}}이 생긴다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "클럽재"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "막을 수",
+              "배제"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "줄지",
+              "비경합"
+            ]
+          },
+          {
+            "any": [
+              "유료"
+            ]
+          },
+          {
+            "any": [
+              "붐비",
+              "막히"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p6",
+        "text": "이처럼 같은 것도 형편에 따라 성격이 달라질 수 있다. 또 공공재라고 해서 반드시 정부가 손수 만들어야 하는 것은 아니다. 경제학자 코스는 영국의 지난 경험을 살펴, 등대를 민간이 세우고 꾸리기가 불가능하다는 오랜 통념에 의문을 던졌다. 중요한 것은 이름표를 붙이는 일이 아니라, 누가 비용을 내고 누가 혜택을 누리는지에 맞추어 알맞은 공급 방법을 찾는 일이다. 같은 재화라도 사정이 바뀌면 답이 달라질 수 있기 때문이다.",
+        "cloze": [
+          "공공재라고 반드시 {{정부}}가 만들어야 하는 것은 아니다.",
+          "누가 {{비용}}을 내고 누가 {{혜택}}을 누리는지에 맞추어 공급 방법을 찾아야 한다."
+        ],
+        "keys": [
+          {
+            "any": [
+              "비용"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "혜택"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "공급",
+              "방법"
+            ],
+            "must": true
+          },
+          {
+            "any": [
+              "정부"
+            ]
+          },
+          {
+            "any": [
+              "코스",
+              "민간"
+            ]
+          }
+        ]
+      }
+    ],
+    "marks": [
+      {
+        "id": "m01",
+        "p": "p1",
+        "anchor": "불꽃놀이가 열리는 밤에는",
+        "type": "example"
+      },
+      {
+        "id": "m02",
+        "p": "p1",
+        "anchor": "불꽃놀이",
+        "type": "pairA"
+      },
+      {
+        "id": "m03",
+        "p": "p1",
+        "anchor": "빵",
+        "type": "pairB"
+      },
+      {
+        "id": "m04",
+        "p": "p1",
+        "anchor": "배제성",
+        "type": "concept"
+      },
+      {
+        "id": "m05",
+        "p": "p1",
+        "anchor": "경합성",
+        "type": "concept"
+      },
+      {
+        "id": "m06",
+        "p": "p2",
+        "anchor": "값을 치르지 않은 사람이 쓰지 못하게 막을 수 있는 성질",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m07",
+        "p": "p2",
+        "anchor": "한 사람이 쓰면 다른 사람의 몫이 줄어드는 성질",
+        "type": "key",
+        "note": "정의"
+      },
+      {
+        "id": "m08",
+        "p": "p2",
+        "anchor": "반대로",
+        "type": "turn"
+      },
+      {
+        "id": "m09",
+        "p": "p2",
+        "anchor": "사적 재화",
+        "type": "concept"
+      },
+      {
+        "id": "m10",
+        "p": "p2",
+        "anchor": "공공재",
+        "type": "concept"
+      },
+      {
+        "id": "m11",
+        "p": "p3",
+        "anchor": "무임승차",
+        "type": "concept"
+      },
+      {
+        "id": "m12",
+        "p": "p3",
+        "anchor": "남이 값을 치러 주기를 기다리기 쉽다",
+        "type": "key"
+      },
+      {
+        "id": "m13",
+        "p": "p3",
+        "anchor": "어려우니",
+        "type": "cause"
+      },
+      {
+        "id": "m14",
+        "p": "p3",
+        "anchor": "그래서",
+        "type": "cause"
+      },
+      {
+        "id": "m15",
+        "p": "p3",
+        "anchor": "정부가 세금으로 마련하는 경우가 많다",
+        "type": "key"
+      },
+      {
+        "id": "m16",
+        "p": "p4",
+        "anchor": "바다의 물고기는",
+        "type": "example"
+      },
+      {
+        "id": "m17",
+        "p": "p4",
+        "anchor": "공유 자원",
+        "type": "concept",
+        "nth": 1
+      },
+      {
+        "id": "m18",
+        "p": "p4",
+        "anchor": "남용되고, 끝내 바닥날 수 있다",
+        "type": "key"
+      },
+      {
+        "id": "m19",
+        "p": "p4",
+        "anchor": "그러므로",
+        "type": "cause"
+      },
+      {
+        "id": "m20",
+        "p": "p5",
+        "anchor": "거꾸로",
+        "type": "turn"
+      },
+      {
+        "id": "m21",
+        "p": "p5",
+        "anchor": "클럽재",
+        "type": "concept"
+      },
+      {
+        "id": "m22",
+        "p": "p5",
+        "anchor": "가입자만 볼 수 있는 유료 방송",
+        "type": "example"
+      },
+      {
+        "id": "m23",
+        "p": "p5",
+        "anchor": "다만",
+        "type": "turn"
+      },
+      {
+        "id": "m24",
+        "p": "p5",
+        "anchor": "느려지므로",
+        "type": "cause"
+      },
+      {
+        "id": "m25",
+        "p": "p6",
+        "anchor": "누가 비용을 내고 누가 혜택을 누리는지에 맞추어 알맞은 공급 방법을 찾는 일이다",
+        "type": "key",
+        "note": "중심 생각"
+      },
+      {
+        "id": "m26",
+        "p": "p6",
+        "anchor": "때문이다",
+        "type": "cause"
+      }
+    ],
+    "structure": {
+      "type": "tree",
+      "title": "배제성과 경합성으로 본 재화",
+      "root": {
+        "text": "재화를 나누는 잣대: 배제성·경합성",
+        "evidence": {
+          "p": "p1",
+          "anchor": "두 잣대"
+        }
+      },
+      "branches": [
+        {
+          "cell": {
+            "text": "사적 재화",
+            "evidence": {
+              "p": "p2",
+              "anchor": "사적 재화"
+            }
+          },
+          "leaves": [
+            {
+              "text": "막을 수 있고 쓰면 줄어듦",
+              "evidence": {
+                "p": "p2",
+                "anchor": "두 성질을 모두"
+              }
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "공공재",
+            "blank": true,
+            "evidence": {
+              "p": "p2",
+              "anchor": "공공재라고 한다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "공공재"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "leaves": [
+            {
+              "text": "막기 어렵고 함께 써도 안 줌",
+              "blank": true,
+              "evidence": {
+                "p": "p2",
+                "anchor": "함께 써도 줄지 않는"
+              },
+              "keys": [
+                {
+                  "any": [
+                    "어렵",
+                    "어려",
+                    "못 막",
+                    "비배제"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "줄지",
+                    "안 줌",
+                    "안 줄",
+                    "줄어들지",
+                    "비경합"
+                  ],
+                  "must": true
+                }
+              ]
+            },
+            {
+              "text": "무임승차 문제가 따름",
+              "evidence": {
+                "p": "p3",
+                "anchor": "무임승차"
+              }
+            },
+            {
+              "text": "정부가 세금으로 마련하곤 함",
+              "evidence": {
+                "p": "p3",
+                "anchor": "정부가 세금으로"
+              }
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "공유 자원",
+            "blank": true,
+            "evidence": {
+              "p": "p4",
+              "anchor": "공유 자원이라고 한다"
+            },
+            "keys": [
+              {
+                "any": [
+                  "공유"
+                ],
+                "must": true
+              }
+            ]
+          },
+          "leaves": [
+            {
+              "text": "막기 어렵지만 몫이 줄어듦",
+              "evidence": {
+                "p": "p4",
+                "anchor": "잡을 몫이 줄어든다"
+              }
+            },
+            {
+              "text": "남용되기 쉬워 규칙이 필요",
+              "blank": true,
+              "evidence": {
+                "p": "p4",
+                "anchor": "남용되고"
+              },
+              "keys": [
+                {
+                  "any": [
+                    "남용",
+                    "고갈",
+                    "바닥"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "규칙",
+                    "제한"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cell": {
+            "text": "클럽재",
+            "evidence": {
+              "p": "p5",
+              "anchor": "클럽재라고 부른다"
+            }
+          },
+          "leaves": [
+            {
+              "text": "막을 수 있지만 잘 안 줌",
+              "blank": true,
+              "evidence": {
+                "p": "p5",
+                "anchor": "막을 수는 있지만"
+              },
+              "keys": [
+                {
+                  "any": [
+                    "막을 수는",
+                    "막을 수 있",
+                    "배제할 수"
+                  ],
+                  "must": true
+                },
+                {
+                  "any": [
+                    "안 줌",
+                    "안 줄",
+                    "줄지",
+                    "경합하지",
+                    "비경합"
+                  ],
+                  "must": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conclusion": {
+        "text": "비용과 혜택에 맞춰 공급법을 찾음",
+        "evidence": {
+          "p": "p6",
+          "anchor": "알맞은 공급 방법"
+        }
+      }
+    }
+  }
+}
